@@ -1,0 +1,23 @@
+# =========================================================================
+# ROYAL TRAVEL & TOURISM (رويال للسياحة والسفر)
+# Robots.txt - Search Engine Crawling Instructions
+# =========================================================================
+
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /packages.html
+Allow: /custom-trip.html
+Allow: /faq.html
+Allow: /assets/
+Allow: /uploads/
+
+# Disallow private admin interfaces, internal APIs, and configuration
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /api/
+Disallow: /database.sql
+
+# Sitemap location
+Sitemap: https://royaltravel.ps/sitemap.xml
+

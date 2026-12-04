@@ -8,62 +8,73 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="faq.css?v=1.2">
+  <link rel="icon" type="image/png" href="assets/index/logo2.png">
+  <link rel="apple-touch-icon" href="assets/index/logo2.png">
+  <link rel="stylesheet" href="faq.css?v=100.0">
+  <link rel="stylesheet" href="i18n.css?v=100.0">
 </head>
 <body>
 
-  <div class="page-container">
+  <!-- ==================== HERO SECTION & NAVBAR (FULL SCREEN VIEWPORT) ==================== -->
+  <header class="faq-hero" id="faqHero">
+    <!-- Background Layers -->
+    <div class="hero-overlay"></div>
+    <div class="hero-bg-layer" id="heroBgLayer" style="background-image: url('assets/index/faq-section.jpeg');"></div>
 
-    <!-- ==================== HERO SECTION & NAVBAR ==================== -->
-    <header class="faq-hero" id="faqHero">
-      <!-- Background Layers -->
-      <div class="hero-overlay"></div>
-      <div class="hero-bg-layer" id="heroBgLayer" style="background-image: url('assets/faq/faq-hero.avif');"></div>
+    <!-- Top Navbar Inside Hero -->
+    <nav class="faq-top-navbar" aria-label="شريط التنقل العلوي">
+      <!-- Brand Logo (Right side) -->
+      <a href="index.html" class="brand-logo-wrap" title="العودة للصفحة الرئيسية">
+        <img src="assets/index/logo2.png" alt="شعار رويال للسياحة والسفر" class="header-logo-img">
+      </a>
 
-      <!-- Top Navbar Inside Hero -->
-      <nav class="faq-top-navbar" aria-label="شريط التنقل العلوي">
-        <!-- Brand Logo (Right side) -->
-        <a href="index.html" class="brand-logo-wrap" title="العودة للصفحة الرئيسية">
-          <span class="brand-name">رويال للسياحة والسفر</span>
-          <span class="brand-en">ROYAL TRAVEL</span>
+      <!-- Nav Action Buttons (Left side) -->
+      <div class="nav-actions-wrap">
+        <button type="button" class="lang-switch-btn" aria-label="Switch Language / تغيير اللغة" title="Switch Language / تغيير اللغة">
+          <svg class="lang-switch-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span class="lang-switch-code">AR</span>
+        </button>
+
+        <button type="button" class="btn-nav-pill btn-back-countries" id="btnBackCountries" style="display: none;">
+          <span data-i18n="nav.back">العودة</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+
+        <a href="index.html" class="btn-nav-pill btn-home-link">
+          <span data-i18n="nav.home">الرئيسية</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
         </a>
-
-        <!-- Nav Action Buttons (Left side) -->
-        <div class="nav-actions-wrap">
-          <button type="button" class="btn-nav-pill btn-back-countries" id="btnBackCountries" style="display: none;">
-            <span>العودة إلى الدول</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-
-          <a href="packages.html" class="btn-nav-pill btn-packages-link">
-            <span>باقات وعروض</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="5" x2="5" y2="19"></line>
-              <circle cx="6.5" cy="6.5" r="2.5"></circle>
-              <circle cx="17.5" cy="17.5" r="2.5"></circle>
-            </svg>
-          </a>
-
-          <a href="index.html" class="btn-nav-pill btn-home-link">
-            <span>الرئيسية</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-              <polyline points="9 22 9 12 15 12 15 22"></polyline>
-            </svg>
-          </a>
-        </div>
-      </nav>
-
-      <!-- Centered Hero Titles -->
-      <div class="hero-inner-content">
-        <h1 class="hero-main-heading" id="heroMainHeading">الأسئلة الشائعة</h1>
-        <span class="hero-country-badge" id="heroCountryBadge" style="display: none;"></span>
-        <p class="hero-subheading" id="heroSubheading">أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك قبل الانطلاق</p>
       </div>
-    </header>
+    </nav>
+
+    <!-- Centered Hero Titles -->
+    <div class="hero-inner-content">
+      <h1 class="hero-main-heading" id="heroMainHeading" data-i18n="faq.heroTitle">الأسئلة الشائعة</h1>
+      <span class="hero-country-badge" id="heroCountryBadge" style="display: none;"></span>
+      <p class="hero-subheading" id="heroSubheading" data-i18n="faq.heroSub">أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك قبل الانطلاق</p>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#destinationsGridView" class="hero-scroll-down" id="heroScrollDown" aria-label="الانتقال إلى الأسئلة الشائعة">
+      <span class="scroll-down-text" data-i18n="faq.scrollDown">استكشف الوجهات والأسئلة</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </a>
+  </header>
+
+  <!-- ==================== PAGE CONTENT CONTAINER ==================== -->
+  <div class="page-container">
 
     <!-- ==================== MAIN WHITE CONTAINER ==================== -->
     <main class="faq-content-container">
@@ -73,265 +84,315 @@
            ============================================================= -->
       <section class="destinations-grid-view" id="destinationsGridView">
         
-        <!-- The 8 Destinations Grid (4 cols x 2 rows) -->
-        <div class="countries-grid">
+        <!-- The 8 Destinations Horizontal Banner Cards -->
+        <div class="countries-grid" id="countriesGrid">
 
           <!-- 1. بالي -->
-          <article class="dest-card-box" data-dest="bali" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Bali.jpeg" alt="بالي" class="dest-card-img" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">بالي</h2>
-                <p class="dest-card-sub">معابد وشواطئ وحقول أرز</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ بالي">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="bali" tabindex="0">
+            
+            <div class="card-content">
+              <!-- Right side: Text & Action Button -->
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم إندونيسيا">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم إندونيسيا">
+                      <rect width="36" height="12" fill="#CE1126"/>
+                      <rect y="12" width="36" height="12" fill="#FFFFFF"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">بالي</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">معابد وشواطئ وحقول أرز</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 2. تايلند -->
-          <article class="dest-card-box" data-dest="thailand" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Thailand.jpeg" alt="تايلند" class="dest-card-img" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">تايلند</h2>
-                <p class="dest-card-sub">جزر استوائية ومدن نابضة</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ تايلند">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="thailand" tabindex="0">
+            
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم تايلاند">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم تايلاند">
+                      <rect width="36" height="24" fill="#A51931"/>
+                      <rect y="4" width="36" height="16" fill="#FFFFFF"/>
+                      <rect y="8" width="36" height="8" fill="#2D2A4A"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">تايلند</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">جزر استوائية ومدن نابضة</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 3. موريشيوس -->
-          <article class="dest-card-box" data-dest="mauritius" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Mauritius.jpeg" alt="موريشيوس" class="dest-card-img" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">موريشيوس</h2>
-                <p class="dest-card-sub">بحيرات فيروزية وهدوء راقٍ</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ موريشيوس">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="mauritius" tabindex="0">
+            
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم موريشيوس">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم موريشيوس">
+                      <rect y="0" width="36" height="6" fill="#EA2839"/>
+                      <rect y="6" width="36" height="6" fill="#1A206D"/>
+                      <rect y="12" width="36" height="6" fill="#FFD500"/>
+                      <rect y="18" width="36" height="6" fill="#00A551"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">موريشيوس</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">بحيرات فيروزية وهدوء راقٍ</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 4. زنجبار -->
-          <article class="dest-card-box" data-dest="zanzibar" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Zanzibar.jpeg" alt="زنجبار" class="dest-card-img" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">زنجبار</h2>
-                <p class="dest-card-sub">ستون تاون وشواطئ البهارات</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ زنجبار">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="zanzibar" tabindex="0">
+            
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم تنزانيا وزنجبار">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم زنجبار وتنزانيا">
+                      <polygon points="0,0 36,0 0,24" fill="#1EB53A"/>
+                      <polygon points="36,0 36,24 0,24" fill="#00A3DD"/>
+                      <polygon points="0,24 0,15.5 36,0 36,8.5" fill="#FFD500"/>
+                      <polygon points="0,22 0,17.5 36,2 36,6.5" fill="#000000"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">زنجبار</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">ستون تاون وشواطئ البهارات</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 5. دبي -->
-          <article class="dest-card-box" data-dest="dubai" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Dubai.jpeg" alt="دبي" class="dest-card-img card-img-dubai" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">دبي</h2>
-                <p class="dest-card-sub">أفق حديث وصحراء ذهبية</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ دبي">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="dubai" tabindex="0">
+            
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم دولة الإمارات العربية المتحدة">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم الإمارات">
+                      <rect x="9" y="0" width="27" height="8" fill="#00732F"/>
+                      <rect x="9" y="8" width="27" height="8" fill="#FFFFFF"/>
+                      <rect x="9" y="16" width="27" height="8" fill="#000000"/>
+                      <rect x="0" y="0" width="9" height="24" fill="#FF0000"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">دبي</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">أفق حديث وصحراء ذهبية</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 6. سريلانكا -->
-          <article class="dest-card-box" data-dest="srilanka" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Sri Lanka.jpeg" alt="سريلانكا" class="dest-card-img" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">سريلانكا</h2>
-                <p class="dest-card-sub">شاي ومنارات وتراث عريق</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ سريلانكا">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="srilanka" tabindex="0">
+            
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم سريلانكا">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم سريلانكا">
+                      <rect width="36" height="24" fill="#FFBE29"/>
+                      <rect x="1" y="1" width="34" height="22" fill="#000000" opacity="0.1"/>
+                      <rect x="3.2" y="2.2" width="3" height="19.6" rx="0.5" fill="#005F41"/>
+                      <rect x="6.8" y="2.2" width="3" height="19.6" rx="0.5" fill="#EB7A28"/>
+                      <rect x="10.8" y="2.2" width="22" height="19.6" rx="0.5" fill="#8D153A"/>
+                      <circle cx="12.5" cy="4" r="0.9" fill="#FFBE29"/>
+                      <circle cx="31" cy="4" r="0.9" fill="#FFBE29"/>
+                      <circle cx="12.5" cy="20" r="0.9" fill="#FFBE29"/>
+                      <circle cx="31" cy="20" r="0.9" fill="#FFBE29"/>
+                      <path fill="#FFBE29" d="M20 14.5c-.6-1.5 0-3 1.5-3.5 1-.3 2.5.2 3.5 1 .8-.8 1.5-1.8 2-2.5.5.8.5 2-.2 2.8.8.5 1.7 1.2 2.2 2.2.3 0 .7-.3 1-.7v2c-.7.5-1.5.7-2.5.7l.5 1.5-1 .5-.5-1.5c-1.5.2-3-.3-4.5-1l-1 1-1-.5.5-1.5zm7-4.5v-3h1v3h-1z"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">سريلانكا</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">شاي ومنارات وتراث عريق</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 7. أذربيجان -->
-          <article class="dest-card-box" data-dest="azerbaijan" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Azerbaijan.jpeg" alt="أذربيجان" class="dest-card-img card-img-azerbaijan" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">أذربيجان</h2>
-                <p class="dest-card-sub">باكو الحديثة وجبال القوقاز</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ أذربيجان">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="azerbaijan" tabindex="0">
+            
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم أذربيجان">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم أذربيجان">
+                      <rect y="0" width="36" height="8" fill="#00B9E4"/>
+                      <rect y="8" width="36" height="8" fill="#ED1B34"/>
+                      <rect y="16" width="36" height="8" fill="#3F9C35"/>
+                      <circle cx="16.5" cy="12" r="3.2" fill="#FFFFFF"/>
+                      <circle cx="17.3" cy="12" r="2.6" fill="#ED1B34"/>
+                      <polygon fill="#FFFFFF" points="20.5,10.2 21.1,11.3 22.3,11.3 21.4,12 21.8,13.1 20.5,12.5 19.2,13.1 19.6,12 18.7,11.3 19.9,11.3"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">أذربيجان</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">باكو الحديثة وجبال القوقاز</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- 8. جورجيا -->
-          <article class="dest-card-box" data-dest="georgia" tabindex="0">
-            <div class="dest-card-img-wrap">
-              <img src="assets/faq/Georgia.jpeg" alt="جورجيا" class="dest-card-img card-img-georgia" loading="lazy">
-              <div class="dest-card-overlay-grad"></div>
-            </div>
-            <div class="dest-card-body">
-              <div>
-                <h2 class="dest-card-title">جورجيا</h2>
-                <p class="dest-card-sub">أديرة جبلية وطبيعة خضراء</p>
-              </div>
-              <button type="button" class="btn-card-faq" aria-label="عرض الأسئلة الشائعة لـ جورجيا">
-                <span>الأسئلة الشائعة</span>
-                <span class="card-arrow-circle">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="15 18 9 12 15 6"></polyline>
+          <article class="dest-card-box banner-card card-theme-clean-white" data-dest="georgia" tabindex="0">
+            
+            <div class="card-content">
+              <div class="card-info">
+                <div class="card-title-row">
+                  <div class="card-dest-circle-flag" title="علم جورجيا">
+                    <svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم جورجيا">
+                      <rect width="36" height="24" fill="#FFFFFF"/>
+                      <rect x="15" y="0" width="6" height="24" fill="#DA291C"/>
+                      <rect x="0" y="9" width="36" height="6" fill="#DA291C"/>
+                      <path d="M7.5 2.5v4M5.5 4.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
+                      <path d="M28.5 2.5v4M26.5 4.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
+                      <path d="M7.5 17.5v4M5.5 19.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
+                      <path d="M28.5 17.5v4M26.5 19.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
+                    </svg>
+                    <div class="flag-sheen"></div>
+                  </div>
+                  <h2 class="card-title">جورجيا</h2>
+                  <div class="circle-arrow-btn" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="19" y1="12" x2="5" y2="12"></line>
+                      <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                  </div>
+                </div>
+
+                <p class="card-desc">أديرة جبلية وطبيعة خضراء</p>
+
+                <div class="card-action-btn">
+                  <span>الأسئلة الشائعة</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
                   </svg>
-                </span>
-              </button>
+                </div>
+              </div>
             </div>
           </article>
 
         </div>
-
-
-
-        <!-- General Royal FAQ Section -->
-        <section class="general-faq-section">
-          <h2 class="section-centered-title">أسئلة عامة عن رويال</h2>
-
-          <div class="accordion-list" id="generalAccordionList">
-            
-            <!-- Question 1 -->
-            <div class="faq-acc-card">
-              <button type="button" class="faq-acc-header" aria-expanded="false">
-                <span class="faq-acc-title">كيف تبدأون بتصميم رحلتي الخاصة؟</span>
-                <span class="faq-acc-chevron">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </button>
-              <div class="faq-acc-body">
-                <div class="faq-acc-content-box">
-                  <p>نبدأ بالاستماع بعناية لرغباتك وتفضيلاتك (الوجهة المفضلة، مدة الإقامة، عدد المسافرين، نمط السفر، والميزانية)، ثم يتولى مستشار السفر الخاص بك رسم برنامج متكامل ومفصل بدقة متناهية يشمل حجوزات الطيران، الفنادق والمنتجعات الفاخرة، استقبال المطار VIP، والسيارات الخاصة مع مرشدين سياحيين محترفين.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 2 -->
-            <div class="faq-acc-card">
-              <button type="button" class="faq-acc-header" aria-expanded="false">
-                <span class="faq-acc-title">هل يمكن تعديل البرامج والباقات الجاهزة؟</span>
-                <span class="faq-acc-chevron">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </button>
-              <div class="faq-acc-body">
-                <div class="faq-acc-content-box">
-                  <p>بكل تأكيد، جميع برامجنا قابلة للتخصيص بنسبة 100%. يمكنك زيادة أو تقليل عدد الأيام، ترقية نوع الغرف والأجنحة الفندقية، إضافة أنشطة وجولات حصرية، أو تعديل مسار التنقلات بما يناسب جدولكم الخاص تماماً.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 3 -->
-            <div class="faq-acc-card">
-              <button type="button" class="faq-acc-header" aria-expanded="false">
-                <span class="faq-acc-title">ما الخدمات التي تشملها رويال للسياحة والسفر؟</span>
-                <span class="faq-acc-chevron">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </button>
-              <div class="faq-acc-body">
-                <div class="faq-acc-content-box">
-                  <p>نقدم منظومة سفر متكاملة تشمل: تذاكر الطيران على جميع الدرجات العالمية، حجوزات الفنادق والفلل الخاصة، الاستقبال والتوديع VIP في المطارات، توفير سيارات فارهة بسائقين خاصين يتحدثون العربية أو الإنجليزية، تنظيم رحلات اليخوت والجولات الخاصة، وإصدار وثائق التأمين السياحي المعتمدة.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Question 4 -->
-            <div class="faq-acc-card">
-              <button type="button" class="faq-acc-header" aria-expanded="false">
-                <span class="faq-acc-title">هل تساعدون في متطلبات التأشيرة؟</span>
-                <span class="faq-acc-chevron">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </button>
-              <div class="faq-acc-body">
-                <div class="faq-acc-content-box">
-                  <p>نعم، يقدم فريقنا استشارات وإرشادات شاملة حول متطلبات تأشيرات الدخول لمختلف الوجهات العالمية، وتجهيز كافة المستندات الداعمة (حجوزات طيران وفنادق مؤكدة وتأمين سفر معتمد)، وحجز مواعيد السفارات والمراكز الرسمية لضمان سرعة إنجاز المعاملات.</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
 
       </section>
 
@@ -342,19 +403,29 @@
         
         <!-- Country Specific Accordion List (Generated via faq.js) -->
         <div class="accordion-list" id="countryAccordionList">
-          <!-- Populated dynamically with square dark icons and custom questions -->
+          <!-- Populated dynamically with numbered badges and custom questions -->
         </div>
 
+        <!-- Destination Custom Trip CTA Banner -->
+        <div class="destination-cta-card" id="destinationCtaCard">
+          <h3 class="cta-card-title" id="ctaCountryTitle">هل تخطط لزيارة بالي؟</h3>
+          <p class="cta-card-desc" id="ctaCountryDesc" data-i18n="faq.ctaDesc">دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.</p>
+          <a href="https://wa.me/972535950287" class="cta-whatsapp-btn" id="ctaWhatsappBtn" target="_blank" rel="noopener noreferrer">
+            <svg class="cta-whatsapp-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.23-.19-.48-.31z"/>
+            </svg>
+            <span data-i18n="common.contactUs">تواصل معنا</span>
+          </a>
+        </div>
 
-
-        <!-- Action Buttons -->
+        <!-- Back to other destinations button -->
         <div class="country-faq-actions-bar">
-          <button type="button" class="btn-start-planning" id="btnStartPlanning">
-            <span>ابدأ تصميم رحلتك</span>
-          </button>
-          
           <button type="button" class="btn-other-destinations" id="btnOtherDestinations">
-            <span>وجهات أخرى</span>
+            <span data-i18n="faq.exploreOther">استكشاف وجهات أخرى</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
           </button>
         </div>
 
@@ -364,16 +435,15 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="faq-footer">
-      <div class="footer-brand">
-        <span>رويال للسياحة والسفر</span>
-      </div>
-      <div class="footer-slogan">
-        <span>وجهتك علينا... وتجربتك رويال.</span>
-      </div>
+      <div class="footer-sig-brand" data-i18n="brand.sub">ROYAL TRAVEL</div>
+      <div class="footer-sig-en" data-i18n="brand.signature">Your Journey, Our Signature</div>
+      <div class="footer-sig-ar" data-i18n="brand.signatureAr">رحلتك، بصمتنا الخاصة.</div>
+      <div class="footer-dev-credit" data-i18n="brand.devCredit">تصميم وتطوير Growth Upsell</div>
     </footer>
 
   </div> <!-- End page-container -->
 
-  <script src="faq.js?v=1.2"></script>
+  <script src="i18n.js?v=100.0"></script>
+  <script src="faq.js?v=100.0"></script>
 </body>
 </html>

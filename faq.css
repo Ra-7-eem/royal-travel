@@ -1,6 +1,6 @@
 /* ==========================================================================
    ROYAL TRAVEL & TOURISM (رويال للسياحة والسفر)
-   FAQ & Destination Guide Page Styling (صفحة الأسئلة الشائعة)
+   FAQ & Destination Guide Page Styling (صفحة الأسئلة الشائعة) - v6.0
    ========================================================================== */
 
 :root {
@@ -94,12 +94,12 @@ button {
 .page-container {
   max-width: 1380px;
   margin: 0 auto;
-  padding: 18px 22px 36px;
+  padding: 0 22px 48px;
 }
 
 @media (max-width: 768px) {
   .page-container {
-    padding: 12px 14px 28px;
+    padding: 0 14px 32px;
   }
 }
 
@@ -115,12 +115,17 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 36px;
+  padding: 22px max(32px, calc((100% - 1380px) / 2)) 18px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: none;
 }
 
 @media (max-width: 768px) {
   .faq-top-navbar {
-    padding: 16px 18px;
+    padding: 16px 20px 14px;
   }
 }
 
@@ -152,24 +157,35 @@ button {
 
 .brand-logo-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
 }
 
-.brand-name {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--text-white);
-  letter-spacing: -0.2px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+.header-logo-img {
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px rgba(255, 220, 130, 0.9)) drop-shadow(0 0 18px rgba(223, 180, 110, 0.65));
+  transition: transform var(--transition-fast);
 }
 
-.brand-en {
-  font-size: 0.75rem;
-  letter-spacing: 3px;
-  font-weight: 600;
-  color: var(--gold-primary);
-  text-transform: uppercase;
+.brand-logo-wrap:hover .header-logo-img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .brand-logo-wrap {
+    gap: 0;
+  }
+  .header-logo-img {
+    width: 68px;
+    height: 68px;
+  }
 }
 
 .nav-actions-wrap {
@@ -213,117 +229,218 @@ button {
   color: #0b141e;
 }
 
+@media (max-width: 540px) {
+  .faq-top-navbar {
+    padding: 12px 12px;
+  }
+
+  .brand-logo-wrap {
+    max-width: 43%;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 0.72rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .brand-en {
+    font-size: 0.48rem;
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+  }
+
+  .nav-actions-wrap {
+    gap: 5px;
+    max-width: 48%;
+  }
+
+  .btn-nav-pill {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .btn-nav-pill svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 /* ==========================================================================
-   HERO SECTIONS
+   HERO SECTIONS (FULL WIDTH CINEMATIC BANNER)
    ========================================================================== */
 .faq-hero {
   position: relative;
-  min-height: 380px;
-  border-radius: var(--radius-hero);
+  width: 100%;
+  max-width: 100%;
+  min-height: 520px;
+  margin: 0;
+  border-radius: 0;
   overflow: hidden;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 90px 24px 60px;
-  box-shadow: var(--shadow-container);
+  padding: 80px 24px;
+  border-bottom: 1px solid rgba(223, 180, 110, 0.25);
+  box-shadow: none;
   transition: background-image 0.5s ease-in-out;
 }
 
 @media (max-width: 768px) {
   .faq-hero {
-    min-height: 320px;
-    padding: 80px 18px 45px;
-    border-radius: 20px;
+    width: 100%;
+    margin: 0;
+    min-height: 400px;
+    padding: 65px 16px;
+    border-radius: 0;
   }
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(7, 14, 23, 0.72) 0%,
-    rgba(9, 18, 29, 0.65) 50%,
-    rgba(7, 14, 23, 0.92) 100%
-  );
+  background: 
+    radial-gradient(ellipse 900px 420px at center, rgba(6, 13, 22, 0.18) 0%, transparent 80%),
+    linear-gradient(
+      180deg,
+      rgba(6, 13, 22, 0.38) 0%,
+      rgba(8, 16, 26, 0.08) 35%,
+      rgba(6, 12, 20, 0.18) 65%,
+      rgba(6, 12, 20, 0.45) 88%,
+      rgba(6, 12, 20, 0.65) 100%
+    );
   z-index: 1;
 }
 
 .hero-bg-layer {
   position: absolute;
   inset: 0;
+  background-image: url('assets/index/faq-section.jpeg');
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   transform: scale(1.02);
-  transition: transform 1.2s ease, filter 0.5s ease;
+  transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
   z-index: 0;
 }
 
 .faq-hero:hover .hero-bg-layer {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .hero-inner-content {
   position: relative;
   z-index: 2;
-  max-width: 780px;
+  max-width: 860px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
 }
 
 .hero-main-heading {
-  font-size: 3.4rem;
+  font-size: clamp(2.5rem, 5.2vw, 3.8rem);
   font-weight: 900;
-  color: var(--text-white);
-  line-height: 1.15;
-  margin-bottom: 12px;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-top: 14px;
+  margin-bottom: 18px;
+  padding: 8px 16px;
   letter-spacing: -0.5px;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.35);
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 5px 14px rgba(0, 0, 0, 0.95),
+    0 10px 28px rgba(0, 0, 0, 0.9),
+    0 18px 45px rgba(0, 0, 0, 0.85);
+  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (max-width: 768px) {
   .hero-main-heading {
-    font-size: 2.3rem;
+    font-size: clamp(1.95rem, 6.8vw, 2.35rem);
+    margin-top: 12px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    line-height: 1.34;
   }
 }
 
 .hero-country-badge {
-  display: block;
-  font-size: 2.5rem;
-  color: var(--gold-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 24px;
+  border-radius: 999px;
+  background: rgba(8, 16, 26, 0.72);
+  border: 1px solid rgba(223, 180, 110, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  color: #f1cf88;
   font-weight: 800;
   margin-top: 4px;
-  margin-bottom: 8px;
-  text-shadow: 0 2px 14px var(--gold-glow);
+  margin-bottom: 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 16px rgba(223, 180, 110, 0.5);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 18px rgba(223, 180, 110, 0.25);
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
 @media (max-width: 768px) {
   .hero-country-badge {
-    font-size: 1.85rem;
+    font-size: 1.5rem;
+    padding: 5px 18px;
   }
 }
 
 .hero-subheading {
-  font-size: 1.15rem;
-  color: var(--text-muted);
-  font-weight: 400;
-  line-height: 1.6;
-  max-width: 620px;
+  font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.65;
+  max-width: 700px;
   margin: 0 auto;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 4px 14px rgba(0, 0, 0, 0.95),
+    0 8px 26px rgba(0, 0, 0, 0.85);
+  animation: heroFadeUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
 }
 
 @media (max-width: 768px) {
   .hero-subheading {
-    font-size: 0.96rem;
+    font-size: 1rem;
   }
+}
+
+/* Animations */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Bottom Scroll Indicator */
+.hero-scroll-down {
+  display: none !important;
 }
 
 /* ==========================================================================
    MAIN WHITE CONTENT CONTAINER
    ========================================================================== */
 .faq-content-container {
-  background: var(--bg-card-white);
+  background: #f7f9fc;
+  border: 1px solid #edf2f7;
   border-radius: var(--radius-card-container);
   padding: 38px;
   margin-top: 24px;
@@ -340,7 +457,7 @@ button {
 }
 
 /* ==========================================================================
-   VIEW 1: COUNTRIES CARDS GRID (4 Columns x 2 Rows)
+   VIEW 1: COUNTRIES HORIZONTAL BANNER CARDS
    ========================================================================== */
 .destinations-grid-view {
   display: block;
@@ -351,163 +468,457 @@ button {
 }
 
 .countries-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-  margin-bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 38px;
 }
 
-@media (max-width: 1150px) {
-  .countries-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-}
-
-@media (max-width: 600px) {
-  .countries-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
-/* Single Destination Card */
+/* Individual Destination Banner Card */
 .dest-card-box {
-  background: var(--navy-card);
+  position: relative;
+  min-height: 172px;
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-card);
   transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
-  display: flex;
-  flex-direction: column;
   cursor: pointer;
-  position: relative;
-}
-
-.dest-card-box:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.dest-card-img-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 3.9;
-  overflow: hidden;
-  background: #0b141e;
-}
-
-.dest-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  transition: transform var(--transition-smooth);
+  background: var(--navy-card);
   display: block;
 }
 
-/* Individual Focus Adjustments for Portrait Photos */
-.card-img-dubai {
-  object-position: center 10%;
+.dest-card-box:hover,
+.dest-card-box:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
-.card-img-azerbaijan {
-  object-position: center 25%;
+/* Card Content Layout (RTL: Info on Right, Icon on Left) */
+.card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 40px;
+  min-height: 172px;
+  box-sizing: border-box;
 }
 
-.card-img-georgia {
-  object-position: center 35%;
+@media (max-width: 768px) {
+  .card-content {
+    padding: 22px 20px;
+    min-height: 150px;
+  }
 }
 
-.dest-card-box:hover .dest-card-img {
-  transform: scale(1.05);
+@media (max-width: 540px) {
+  .card-content {
+    padding: 18px 16px;
+    gap: 12px;
+  }
 }
 
-.dest-card-overlay-grad {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0,0,0,0) 65%,
-    rgba(11, 20, 30, 0.95) 100%
-  );
-  pointer-events: none;
-}
-
-/* Card Body (Dark navy lower section) */
-.dest-card-body {
-  padding: 20px 20px 22px;
+.card-info {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  flex-grow: 1;
-  justify-content: space-between;
-  background: #0b141e;
+  gap: 8px;
+  max-width: 640px;
 }
 
-.dest-card-title {
-  font-size: 1.55rem;
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.card-title {
+  font-size: 1.85rem;
   font-weight: 800;
   color: var(--text-white);
-  margin-bottom: 5px;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.3px;
+  margin: 0;
 }
 
-.dest-card-sub {
-  font-size: 0.88rem;
-  color: rgba(220, 230, 242, 0.72);
-  font-weight: 400;
-  margin-bottom: 18px;
-  line-height: 1.45;
+@media (max-width: 768px) {
+  .card-title {
+    font-size: 1.45rem;
+  }
 }
 
-/* Card Action Button: "الأسئلة الشائعة ←" */
-.btn-card-faq {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 10px 18px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-white);
-  font-size: 0.92rem;
-  font-weight: 600;
-  transition: all var(--transition-fast);
-}
-
-.dest-card-box:hover .btn-card-faq,
-.dest-card-box:focus-within .btn-card-faq {
-  background: var(--gold-primary);
-  border-color: var(--gold-primary);
-  color: #0b141e;
-  box-shadow: 0 4px 16px rgba(223, 180, 110, 0.35);
-}
-
-.card-arrow-circle {
+/* Circle arrow next to card title */
+.circle-arrow-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  min-width: 26px;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
-  color: inherit;
-  transition: transform var(--transition-fast), background var(--transition-fast);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--text-white);
+  background: rgba(255, 255, 255, 0.05);
+  transition: all var(--transition-fast);
 }
 
-.dest-card-box:hover .card-arrow-circle,
-.dest-card-box:focus-within .card-arrow-circle {
-  background: rgba(0, 0, 0, 0.22);
-  transform: translateX(-3px);
+.dest-card-box:hover .circle-arrow-btn {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #0b141e;
+  transform: translateX(-4px);
+}
+
+.card-desc {
+  font-size: 0.96rem;
+  color: rgba(235, 240, 248, 0.88);
+  font-weight: 400;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .card-desc {
+    font-size: 0.85rem;
+  }
+}
+
+/* Card Action Button: "الأسئلة الشائعة ←" */
+.card-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--text-white);
+  font-size: 0.86rem;
+  font-weight: 600;
+  width: fit-content;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: all var(--transition-fast);
+}
+
+.dest-card-box:hover .card-action-btn {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #0b141e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(223, 180, 110, 0.3);
+}
+
+.card-action-btn svg {
+  transition: transform var(--transition-fast);
+}
+
+.dest-card-box:hover .card-action-btn svg {
+  transform: translateX(-4px);
+}
+
+/* Circular Flag Badge next to Destination Name (Larger & More Prominent) */
+.card-dest-circle-flag {
+  width: 82px;
+  height: 82px;
+  min-width: 82px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(223, 180, 110, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #0d1b2a;
+  flex-shrink: 0;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  isolation: isolate;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.dest-card-box:hover .card-dest-circle-flag {
+  transform: scale(1.06) translateZ(0);
+  -webkit-transform: scale(1.06) translateZ(0);
+  border-color: var(--gold-primary);
+  box-shadow: 0 8px 30px rgba(223, 180, 110, 0.65), 0 0 0 2px var(--gold-primary);
+}
+
+.card-dest-circle-flag svg {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.3);
+  -webkit-transform: scale(1.3);
+  transform-origin: center;
+  display: block;
+}
+
+.card-dest-circle-flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.card-dest-circle-flag .flag-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 45%, transparent 46%, transparent 100%);
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+  .card-dest-circle-flag {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    border-width: 2.5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-dest-circle-flag {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    border-width: 2px;
+  }
+}
+
+/* Left Icon / Flag Box: Gold Border Framed */
+.card-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  min-width: 82px;
+  border-radius: 18px;
+  background: rgba(12, 22, 32, 0.75);
+  border: 1px solid rgba(223, 180, 110, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all var(--transition-fast);
+}
+
+.dest-card-box:hover .card-icon-box {
+  border-color: var(--gold-primary);
+  box-shadow: 0 6px 24px rgba(223, 180, 110, 0.3);
+  transform: scale(1.04);
+}
+
+/* Luxury Country Flag Badge */
+.card-flag-badge {
+  position: relative;
+  width: 64px;
+  height: 42px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(223, 180, 110, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.country-flag-svg,
+.card-flag-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 3D Glass / Silk Sheen for a Royal Diplomatic Emblem Finish */
+.flag-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.1) 40%, transparent 41%, transparent 100%);
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.dest-card-box:hover .card-flag-badge {
+  transform: scale(1.12);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 0 1.5px var(--gold-primary), 0 0 16px rgba(223, 180, 110, 0.35);
+}
+
+@media (max-width: 600px) {
+  .card-icon-box {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 14px;
+  }
+  .card-flag-badge {
+    width: 42px;
+    height: 28px;
+    border-radius: 5px;
+  }
 }
 
 
 
 
+
+/* ==========================================================================
+   CLEAN WHITE LUXURY THEME FOR DESTINATION CARDS WITHOUT BACKGROUND IMAGE
+   Identical to user specification media_1794495998719_4d7f7610.png:
+   pure white, sleek, compact, prominent flag and typography
+   ========================================================================== */
+.dest-card-box.card-theme-clean-white {
+  min-height: unset !important;
+  height: auto !important;
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  border: 1.5px solid #edf2f7 !important;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04) !important;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.dest-card-box.card-theme-clean-white:hover,
+.dest-card-box.card-theme-clean-white:focus-visible {
+  border-color: #dfb46e !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(223, 180, 110, 0.3) !important;
+}
+
+.dest-card-box.card-theme-clean-white .card-content {
+  min-height: unset !important;
+  padding: 16px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .dest-card-box.card-theme-clean-white .card-content {
+    padding: 14px 16px !important;
+    gap: 12px;
+  }
+}
+
+.dest-card-box.card-theme-clean-white .faq-dest-row-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 0;
+}
+
+.dest-card-box.card-theme-clean-white .faq-dest-circle-flag {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  background: #f8fafc !important;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  isolation: isolate;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .dest-card-box.card-theme-clean-white .faq-dest-circle-flag {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+  }
+}
+
+.dest-card-box.card-theme-clean-white:hover .faq-dest-circle-flag {
+  border-color: #dfb46e !important;
+  transform: scale(1.05) translateZ(0);
+  -webkit-transform: scale(1.05) translateZ(0);
+}
+
+.dest-card-box.card-theme-clean-white .faq-dest-circle-flag svg,
+.dest-card-box.card-theme-clean-white .faq-dest-circle-flag img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.dest-card-box.card-theme-clean-white .faq-dest-row-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  text-align: right !important;
+}
+
+.dest-card-box.card-theme-clean-white .faq-dest-row-name {
+  font-size: 1.32rem !important;
+  font-weight: 800 !important;
+  color: #1e293b !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.2px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .dest-card-box.card-theme-clean-white .faq-dest-row-name {
+    font-size: 1.15rem !important;
+  }
+}
+
+.dest-card-box.card-theme-clean-white .faq-dest-row-sub {
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .dest-card-box.card-theme-clean-white .faq-dest-row-sub {
+    font-size: 0.8rem !important;
+  }
+}
+
+.dest-card-box.card-theme-clean-white .faq-dest-circle-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
+  color: #64748b !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  flex-shrink: 0 !important;
+}
+
+.dest-card-box.card-theme-clean-white:hover .faq-dest-circle-btn {
+  background: #dfb46e !important;
+  border-color: #dfb46e !important;
+  color: #08101a !important;
+  box-shadow: 0 3px 10px rgba(223, 180, 110, 0.4) !important;
+  transform: scale(1.06) !important;
+}
 
 /* ==========================================================================
    GENERAL ROYAL FAQ ACCORDION (أسئلة عامة عن رويال)
@@ -579,7 +990,8 @@ button {
   flex-grow: 1;
 }
 
-/* Square Dark Icon for Specific Country Questions */
+/* Number Badge for Specific Country & General Questions */
+.faq-number-badge,
 .faq-square-icon {
   display: inline-flex;
   align-items: center;
@@ -590,7 +1002,30 @@ button {
   border-radius: 10px;
   background: var(--navy-card);
   color: var(--gold-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(223, 180, 110, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: all var(--transition-fast);
+}
+
+.faq-acc-card:hover .faq-number-badge,
+.faq-acc-card:hover .faq-square-icon {
+  border-color: var(--gold-primary);
+  box-shadow: 0 3px 12px rgba(223, 180, 110, 0.25);
+  transform: scale(1.05);
+}
+
+.faq-acc-card.open .faq-number-badge,
+.faq-acc-card.open .faq-square-icon {
+  background: var(--gold-primary);
+  color: #0b141e;
+  border-color: var(--gold-primary);
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(223, 180, 110, 0.35);
+  transform: scale(1.05);
 }
 
 .faq-square-icon svg {
@@ -608,6 +1043,14 @@ button {
 @media (max-width: 600px) {
   .faq-acc-title {
     font-size: 0.95rem;
+  }
+  .faq-number-badge,
+  .faq-square-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 0.85rem;
+    border-radius: 8px;
   }
 }
 
@@ -668,35 +1111,76 @@ button {
   display: none;
 }
 
+/* Destination Bottom CTA Card (هل تخطط لزيارة ...) */
+.destination-cta-card {
+  max-width: 960px;
+  margin: 32px auto 0;
+  padding: 42px 32px 38px;
+  border-radius: 20px;
+  background: #1c2740;
+  box-shadow: 0 10px 32px rgba(10, 20, 35, 0.12);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-card-title {
+  font-family: var(--font-primary);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+  letter-spacing: -0.3px;
+}
+
+.cta-card-desc {
+  font-family: var(--font-primary);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.8;
+  max-width: 660px;
+  margin: 0 auto 26px;
+}
+
+.cta-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #c69a54;
+  color: #ffffff !important;
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 13px 36px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  transition: all var(--transition-fast);
+}
+
+.cta-whatsapp-btn:hover {
+  background: #d4a75f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(198, 154, 84, 0.45);
+  color: #ffffff !important;
+}
+
+.cta-whatsapp-icon {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
 .country-faq-actions-bar {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  margin-top: 32px;
+  margin-top: 24px;
   flex-wrap: wrap;
-}
-
-.btn-start-planning {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 34px;
-  border-radius: var(--radius-pill);
-  background: var(--navy-card);
-  color: var(--text-white);
-  font-size: 0.98rem;
-  font-weight: 700;
-  box-shadow: 0 6px 20px rgba(10, 20, 30, 0.25);
-  transition: all var(--transition-fast);
-}
-
-.btn-start-planning:hover {
-  background: #152436;
-  color: var(--gold-light);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(10, 20, 30, 0.35);
 }
 
 .btn-other-destinations {
@@ -704,12 +1188,12 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 32px;
+  padding: 12px 28px;
   border-radius: var(--radius-pill);
   background: #ffffff;
   border: 1px solid #cbd5e1;
   color: #1e293b;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 600;
   transition: all var(--transition-fast);
 }
@@ -718,7 +1202,28 @@ button {
   border-color: var(--gold-primary);
   color: var(--gold-dark);
   background: #fdfbf7;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .destination-cta-card {
+    padding: 30px 18px 26px;
+    border-radius: 16px;
+    margin-top: 24px;
+  }
+  .cta-card-title {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+  }
+  .cta-card-desc {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .cta-whatsapp-btn {
+    padding: 11px 28px;
+    font-size: 0.95rem;
+  }
 }
 
 /* ==========================================================================
@@ -726,29 +1231,137 @@ button {
    ========================================================================== */
 .faq-footer {
   margin-top: 36px;
-  padding: 16px 12px;
+  padding: 32px 16px 20px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
   border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-@media (max-width: 600px) {
-  .faq-footer {
-    flex-direction: column;
+.faq-footer .footer-sig-brand {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  font-weight: 800;
+  color: #dfb46e;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.faq-footer .footer-sig-en {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+  font-size: clamp(1.35rem, 4.5vw, 2.35rem);
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+  margin: 2px 0;
+}
+
+.faq-footer .footer-sig-ar {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(1.1rem, 3.5vw, 1.55rem);
+  font-weight: 700;
+  color: #556575;
+  line-height: 1.35;
+}
+
+.faq-footer .footer-dev-credit {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #8c9ba9;
+  margin-top: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================================================
+   MOBILE & IOS SAFARI COMPATIBILITY ENHANCEMENTS
+   ========================================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.page-container {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 480px) {
+  .dest-card-box.banner-card {
+    min-height: 135px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+  .card-content {
+    padding: 16px 14px;
+    min-height: 135px;
+  }
+  .card-title-row {
     gap: 10px;
-    text-align: center;
+  }
+  .card-title {
+    font-size: 1.3rem;
+  }
+  .card-dest-circle-flag {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+  .circle-arrow-btn {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+  }
+  .card-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .card-action-btn {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+  }
+  .faq-acc-header {
+    padding: 16px 14px;
+  }
+  .faq-acc-title {
+    font-size: 0.96rem;
+  }
+  .faq-acc-num-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 0.82rem;
+  }
+  .faq-acc-body {
+    padding: 0 14px 16px;
+  }
+  .faq-acc-content-box p {
+    font-size: 0.9rem;
+    line-height: 1.7;
   }
 }
 
-.footer-brand {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--text-dark);
-}
-
-.footer-slogan {
-  font-size: 0.92rem;
-  color: #728090;
-  font-weight: 500;
+@media (max-width: 360px) {
+  .card-content {
+    padding: 14px 12px;
+  }
+  .card-title {
+    font-size: 1.18rem;
+  }
+  .card-title-row {
+    gap: 8px;
+  }
 }

@@ -17,27 +17,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const slideData = [
     {
-      titleAccent: "نصنع من السفر تجربة",
-      titleSub: "استثنائية",
-      description: "في رويال للسياحة والسفر نؤمن أن السفر ليس مجرد وجهة، بل تجربة تبدأ من اللحظة التي تقرر فيها الانطلاق. نختار لك الوجهات بعناية، ونصمم رحلتك وفق احتياجاتك، لنمنحك تجربة تجمع بين الراحة، الفخامة، والدقة في كل التفاصيل. من الرحلات السياحية الفاخرة والعطلات الخاصة، إلى حجوزات الطيران والفنادق وتنظيم برامج السفر المتكاملة، نرافقك بخبرة واهتمام يليقان بك. وجهتك علينا... وتجربتك رويال."
+      image: "assets/index/slide-1.jpeg",
+      tagline: "Royal Travel",
+      title: "من نحن؟",
+      description: "نحن محمد دويك ومحمد شويكي، مؤسسين Royal Travel، جمعنا شغفنا بالسفر واكتشاف العالم لنقدم لكم تجارب استثنائية. بخبرة شخصية في زيارة أكثر من 18 دولة، وشهادة وكيل سياحة معتمدة، نعمل على تحويل أحلام السفر إلى واقع. نمنحكم حرية تصميم رحلاتكم يوماً بيوم، واختيار وجهاتكم ومغامراتكم وتجاربكم الخاصة. معنا، لا تكتفي باختيار وجهتك، بل تصنع رحلتك بأسلوبك الخاص."
     },
     {
-      titleAccent: "عواصم ساحرة وتجارب",
-      titleSub: "ملكية لا تُنسى",
-      description: "اكتشف أرقى العواصم الأوروبية وقمم جبال الألب السويسرية والريفييرا الفرنسية بأعلى معايير الرفاهية والخصوصية مع سيارات خاصة وخدمات كونسيرج على مدار الساعة تلبي أدق تطلعاتك."
+      image: "assets/index/slide-2.jpeg",
+      tagline: "Royal Travel",
+      title: "رؤيتنا",
+      description: "أن نعيد تعريف مفهوم السفر، ونجعل من كل رحلة تجربة شخصية فريدة تتجاوز حدود زيارة الأماكن إلى اكتشاف العالم بكل ما يحمله من ثقافات ومغامرات ولحظات استثنائية. نطمح إلى أن تصبح Royal Travel اسماً يرتبط بالثقة والتميز والابتكار، ووجهة أولى لكل من يبحث عن رحلة تشبه أحلامه وتعكس شخصيته"
     },
     {
-      titleAccent: "استجمام استوائي وفلل خاصة",
-      titleSub: "فوق الماء",
-      description: "عش سحر جزر المالديف وبالي في أجنحة وفلل عائمة خاصة مع مسابح لا متناهية وشواطئ بيضاء منعزلة صُممت خصيصاً لمن يبحثون عن أقصى درجات الهدوء والتميز."
+      image: "assets/index/slide-3.jpeg",
+      tagline: "Royal Travel",
+      title: "لماذا تختار Royal Travel؟",
+      description: "لأننا نمنحك حرية تصميم رحلتك كما تحلم بها، وليس الاختيار من بين برامج سياحية تقليدية جاهزة. من خلال موقعنا، يمكنك بناء رحلتك يوماً بيوم، واختيار الوجهات والأنشطة والتجارب التي تناسب اهتماماتك، لتصنع برنامجاً سياحياً متكاملاً مليئاً بالمغامرات والخصوصية واللحظات المميزة."
     }
   ];
 
+  const taglineEl = document.getElementById('heroTagline');
   const titleAccentEl = document.querySelector('.title-accent');
-  const titleSubEl = document.querySelector('.title-sub');
   const heroDescEl = document.getElementById('heroDesc');
 
-  function goToSlide(index) {
+  // Enforce high-definition JPEG background images for slides
+  slides.forEach((slide, idx) => {
+    const imgEl = slide.querySelector('.slide-image');
+    if (imgEl && slideData[idx] && slideData[idx].image) {
+      imgEl.style.backgroundImage = `url('${slideData[idx].image}')`;
+    }
+  });
+
+  function getSlideData(index) {
+    const keys = [
+      { title: 'index.slide1.title', desc: 'index.slide1.desc' },
+      { title: 'index.slide2.title', desc: 'index.slide2.desc' },
+      { title: 'index.slide3.title', desc: 'index.slide3.desc' }
+    ];
+    const item = slideData[index];
+    const keyPair = keys[index] || keys[0];
+    const isI18n = typeof window.RoyalI18n !== 'undefined';
+    return {
+      image: item ? item.image : '',
+      tagline: 'Royal Travel',
+      title: isI18n ? window.RoyalI18n.t(keyPair.title, item.title) : item.title,
+      description: isI18n ? window.RoyalI18n.t(keyPair.desc, item.description) : item.description
+    };
+  }
+
+  function goToSlide(index, immediate = false) {
     if (!slides.length) return;
     slides[currentSlideIndex].classList.remove('active');
     currentSlideIndex = (index + totalSlides) % totalSlides;
@@ -49,25 +77,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Smoothly update texts if available
-    const data = slideData[currentSlideIndex];
-    if (data && titleAccentEl && titleSubEl && heroDescEl) {
+    const data = getSlideData(currentSlideIndex);
+    if (data && titleAccentEl && heroDescEl) {
+      const keys = [
+        { title: 'index.slide1.title', desc: 'index.slide1.desc' },
+        { title: 'index.slide2.title', desc: 'index.slide2.desc' },
+        { title: 'index.slide3.title', desc: 'index.slide3.desc' }
+      ];
+      const kp = keys[currentSlideIndex] || keys[0];
+      titleAccentEl.setAttribute('data-i18n', kp.title);
+      heroDescEl.setAttribute('data-i18n', kp.desc);
+
+      if (immediate) {
+        if (taglineEl) taglineEl.textContent = data.tagline || 'Royal Travel';
+        titleAccentEl.textContent = data.title;
+        heroDescEl.textContent = data.description;
+        titleAccentEl.style.opacity = '1';
+        heroDescEl.style.opacity = '1';
+        return;
+      }
+
+      if (taglineEl) taglineEl.style.opacity = '0';
       titleAccentEl.style.opacity = '0';
-      titleSubEl.style.opacity = '0';
       heroDescEl.style.opacity = '0';
 
       setTimeout(() => {
-        titleAccentEl.textContent = data.titleAccent;
-        titleSubEl.textContent = data.titleSub;
+        if (taglineEl) {
+          taglineEl.textContent = data.tagline || 'Royal Travel';
+          taglineEl.style.transition = 'opacity 0.4s ease';
+          taglineEl.style.opacity = '1';
+        }
+        titleAccentEl.textContent = data.title;
         heroDescEl.textContent = data.description;
         titleAccentEl.style.transition = 'opacity 0.4s ease';
-        titleSubEl.style.transition = 'opacity 0.4s ease';
         heroDescEl.style.transition = 'opacity 0.4s ease';
         titleAccentEl.style.opacity = '1';
-        titleSubEl.style.opacity = '1';
         heroDescEl.style.opacity = '1';
       }, 250);
     }
   }
+
+  // Force first slide update immediately on load with correct language
+  goToSlide(0, true);
+
+  // Listen to language switch to re-render slide in target language
+  window.addEventListener('royal:lang-change', () => {
+    goToSlide(currentSlideIndex, true);
+  });
 
   function nextSlide() {
     goToSlide(currentSlideIndex + 1);
@@ -75,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function startAutoSlide() {
     stopAutoSlide();
-    slideInterval = setInterval(nextSlide, 7500);
+    slideInterval = setInterval(nextSlide, 14000);
   }
 
   function stopAutoSlide() {
@@ -184,14 +240,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Card 4 Navigation to Reviews
+  const cardReviews = document.getElementById('cardReviews');
+  if (cardReviews) {
+    cardReviews.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) {
+        window.location.href = 'reviews.html';
+      }
+    });
+  }
+
   // ==========================================
   // 4. SUPPORT & CONTACT WHATSAPP FORM
   // ==========================================
   const supportForm = document.getElementById('supportWhatsappForm');
   const supportName = document.getElementById('supportName');
   const supportPhone = document.getElementById('supportPhone');
+  const supportVisitDate = document.getElementById('supportVisitDate');
+  const supportVisitTime = document.getElementById('supportVisitTime');
   const supportMessage = document.getElementById('supportMessage');
   const btnSubmitSupport = document.getElementById('btnSubmitSupport');
+
+  // Set min date to today for visit date input
+  if (supportVisitDate) {
+    try {
+      const todayStr = new Date().toISOString().split('T')[0];
+      supportVisitDate.min = todayStr;
+    } catch (e) {}
+  }
 
   if (supportForm) {
     supportForm.addEventListener('submit', (e) => {
@@ -199,6 +275,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const nameVal = supportName ? supportName.value.trim() : '';
       const phoneVal = supportPhone ? supportPhone.value.trim() : '';
+      const visitDateVal = supportVisitDate ? supportVisitDate.value.trim() : '';
+      const visitTimeVal = supportVisitTime ? supportVisitTime.value.trim() : '';
       const messageVal = supportMessage ? supportMessage.value.trim() : '';
 
       // Validation
@@ -220,20 +298,54 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      const isEn = typeof window.RoyalI18n !== 'undefined' && window.RoyalI18n.lang === 'en';
+
+      // Format appointment / visit line if specified
+      let appointmentWaLine = '';
+      if (visitDateVal && visitTimeVal) {
+        appointmentWaLine = isEn
+          ? `📅 Preferred Consultation: ${visitDateVal} at ${visitTimeVal}`
+          : `📅 موعد الزيارة المفضل: ${visitDateVal} في تمام الساعة ${visitTimeVal}`;
+      } else if (visitDateVal) {
+        appointmentWaLine = isEn
+          ? `📅 Preferred Date: ${visitDateVal}`
+          : `📅 اليوم المفضل للزيارة: ${visitDateVal}`;
+      } else if (visitTimeVal) {
+        appointmentWaLine = isEn
+          ? `⏰ Preferred Time: ${visitTimeVal}`
+          : `⏰ الوقت المفضل للزيارة / التواصل: ${visitTimeVal}`;
+      }
+
       // Format clean luxury message
-      const formattedMessage = 
-`مرحباً رويال للسياحة والسفر،
-لدي استفسار عبر الموقع الإلكتروني:
-
-👤 الاسم: ${nameVal}
-📱 رقم التواصل: ${phoneVal || 'غير محدد'}
-
-💬 نص الاستفسار:
-${messageVal}`;
+      const formattedMessage = isEn
+        ? `Hello Royal Travel & Tourism,\nI would like to request a travel consultation via the website:\n\n👤 Name: ${nameVal}\n📱 Contact Number: ${phoneVal || 'Not specified'}\n${appointmentWaLine ? `${appointmentWaLine}\n` : ''}💬 Inquiries & Details:\n${messageVal}`
+        : `مرحباً رويال للسياحة والسفر،\nأود حجز استشارة سياحية عبر الموقع الإلكتروني:\n\n👤 الاسم: ${nameVal}\n📱 رقم التواصل: ${phoneVal || 'غير محدد'}\n${appointmentWaLine ? `${appointmentWaLine}\n` : ''}💬 تفاصيل الاستفسار والزيارة:\n${messageVal}`;
 
       // Open in WhatsApp with official business phone number
-      const whatsappUrl = `https://wa.me/972502400674?text=${encodeURIComponent(formattedMessage)}`;
+      const whatsappUrl = `https://wa.me/972535950287?text=${encodeURIComponent(formattedMessage)}`;
       window.open(whatsappUrl, '_blank');
+
+      const inquiryCode = 'RY-INQ-' + Math.floor(1000 + Math.random() * 9000);
+      const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+
+      // Record lead in MySQL backend
+      if (typeof fetch === 'function') {
+        fetch('api/requests.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: inquiryCode,
+            type: 'inquiry',
+            destination: 'استفسارات واستشارات سياحية',
+            customerName: nameVal,
+            customerPhone: phoneVal || 'واتساب',
+            dateFrom: visitDateVal || null,
+            visitDate: visitDateVal || '',
+            visitTime: visitTimeVal || '',
+            notes: messageVal
+          })
+        }).catch(() => {});
+      }
 
       // Visual feedback
       if (btnSubmitSupport) {
@@ -252,4 +364,3 @@ ${messageVal}`;
   }
 
 });
-

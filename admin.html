@@ -3,12 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>لوحة تحكم باقات وعروض | رويال للسياحة والسفر</title>
-  <meta name="description" content="لوحة تحكم إدارة باقات وعروض رويال للسياحة والسفر. أضف، عدل، واحذف العروض السياحية بسهولة.">
+  <title>لوحة التحكم والإدارة | رويال للسياحة والسفر</title>
+  <meta name="description" content="لوحة تحكم إدارة باقات وعروض وتخصيص رحلتك الخاصة رويال للسياحة والسفر. أضف، عدل، وخصص بيانات الوجهات والفنادق والجولات بسهولة.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css?v=1.4">
+  <link rel="icon" type="image/png" href="assets/index/logo2.png">
+  <link rel="apple-touch-icon" href="assets/index/logo2.png">
+  <link rel="stylesheet" href="admin.css?v=102.0">
+  <style id="authGuardStyle">body { display: none !important; }</style>
+  <script>
+    // Immediate Admin Authentication Guard: Redirects to login.html if not logged in
+    (function() {
+      function allowAccess() {
+        var s = document.getElementById('authGuardStyle');
+        if (s) s.remove();
+        document.body.style.display = '';
+      }
+
+      function blockAccess() {
+        sessionStorage.removeItem('royal_admin_auth');
+        window.location.replace('login.html');
+      }
+
+      fetch('api/auth.php?action=status', { credentials: 'same-origin' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(res) {
+          if (res && res.success && res.data && res.data.authenticated) {
+            sessionStorage.setItem('royal_admin_auth', 'true');
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', allowAccess);
+            } else {
+              allowAccess();
+            }
+          } else {
+            blockAccess();
+          }
+        })
+        .catch(function() {
+          if (sessionStorage.getItem('royal_admin_auth') === 'true') {
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', allowAccess);
+            } else {
+              allowAccess();
+            }
+          } else {
+            blockAccess();
+          }
+        });
+    })();
+  </script>
 </head>
 <body class="admin-dark-theme">
 
@@ -18,21 +62,13 @@
       <!-- Brand Logo (Right side in RTL) -->
       <div class="admin-brand-wrap">
         <a href="index.html" class="brand-link" title="الرئيسية">
-          <span class="brand-name">رويال للسياحة والسفر</span>
-          <span class="brand-sub">ROYAL TRAVEL & TOURISM</span>
+          <img src="assets/index/logo2.png" alt="شعار رويال للسياحة والسفر" class="admin-logo-img">
         </a>
         <span class="admin-badge">لوحة التحكم</span>
       </div>
 
       <!-- Action Navigation Links (Left side in RTL) -->
       <div class="admin-nav-actions">
-        <a href="packages.html" class="nav-btn nav-btn-outline" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-          <span>معاينة صفحة العروض</span>
-        </a>
         <a href="index.html" class="nav-btn nav-btn-outline" target="_blank" rel="noopener">
           <span>الموقع الرئيسي</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -40,6 +76,14 @@
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
         </a>
+        <button type="button" class="nav-btn nav-btn-outline" id="btnAdminLogout" style="border-color: rgba(248, 113, 113, 0.4); color: #fca5a5;" title="تسجيل الخروج">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>خروج</span>
+        </button>
       </div>
     </div>
   </header>
@@ -49,50 +93,294 @@
 
     <!-- Header Section (Matching Exact Screenshot) -->
     <section class="admin-header-section">
-      <h1 class="admin-page-title">لوحة تحكم باقات وعروض</h1>
-      <p class="admin-page-subtitle">رويال للسياحة والسفر – أضف عرضاً جديداً وسيظهر في قسم الباقات</p>
-    </section>
+      <div class="admin-header-text-wrap">
+        <h1 class="admin-page-title" id="adminMainPageTitle">لوحة تحكم باقات وعروض</h1>
+        <p class="admin-page-subtitle" id="adminMainPageSubtitle">رويال للسياحة والسفر – أضف عرضاً جديداً وسيظهر في قسم الباقات</p>
+      </div>
 
-    <!-- ==================== SECTION: العروض المنشورة (PUBLISHED OFFERS) ==================== -->
-    <section class="admin-section-card published-offers-section" id="publishedOffersSection">
-      
-      <!-- Section Header -->
-      <div class="section-card-header">
-        <div class="card-header-right">
-          <div class="badge-icon-circle badge-star">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-          </div>
-          <h2 class="card-header-title">العروض المنشورة (<span id="offersCountNumber">3</span>)</h2>
-        </div>
-        
-        <!-- Add New Offer Quick Button -->
-        <button type="button" class="btn-quick-add" id="btnScrollToAddForm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
+      <!-- Module Navigation Tabs (Matching the 2 Core Sections on Homepage) -->
+      <div class="admin-main-tabs-nav" role="tablist" aria-label="أقسام لوحة التحكم">
+        <button type="button" class="admin-main-tab-btn active" id="tabBtnPackages" data-tab="packages" role="tab" aria-selected="true" onclick="window.switchAdminTab('packages')">
+          <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+            <circle cx="6.5" cy="6.5" r="2.5"></circle>
+            <circle cx="17.5" cy="17.5" r="2.5"></circle>
           </svg>
-          <span>إضافة عرض جديد</span>
+          <span class="tab-label" style="pointer-events: none;">باقات وعروض</span>
+          <span class="tab-counter-badge tab-badge-gold" id="tabOffersCountBadge" style="pointer-events: none;">3 وجهات</span>
+        </button>
+
+        <button type="button" class="admin-main-tab-btn" id="tabBtnCustomTrips" data-tab="custom-trips" role="tab" aria-selected="false" onclick="window.switchAdminTab('custom-trips')">
+          <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span class="tab-label" style="pointer-events: none;">صمّم رحلتك الخاصة</span>
+          <span class="tab-counter-badge tab-badge-gold" id="tabCustomDestCountBadge" style="pointer-events: none;">4 وجهات</span>
+        </button>
+
+        <button type="button" class="admin-main-tab-btn" id="tabBtnFaq" data-tab="faq" role="tab" aria-selected="false" onclick="window.switchAdminTab('faq')">
+          <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span class="tab-label" style="pointer-events: none;">الأسئلة الشائعة</span>
+          <span class="tab-counter-badge tab-badge-gold" id="tabFaqCountBadge" style="pointer-events: none;">جارٍ التحميل...</span>
+        </button>
+
+        <button type="button" class="admin-main-tab-btn" id="tabBtnOrders" data-tab="orders" role="tab" aria-selected="false" onclick="window.switchAdminTab('orders')">
+          <svg class="tab-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span class="tab-label" style="pointer-events: none;">طلبات وحجوزات العملاء</span>
+          <span class="tab-counter-badge tab-badge-gold" id="tabOrdersCountBadge" style="pointer-events: none;">0 طلب</span>
         </button>
       </div>
-
-      <!-- Published Offers Grid / List -->
-      <div class="published-offers-grid" id="publishedOffersGrid">
-        <!-- Rendered dynamically via JavaScript with Edit & Delete options for each offer -->
-      </div>
-
-      <!-- Empty State (Matching Exact Screenshot 1) -->
-      <div class="offers-empty-state" id="offersEmptyState" style="display: none;">
-        <p class="empty-state-text">لا توجد عروض بعد – أضف أول عرض من الأعلى</p>
-      </div>
-
-      <!-- Bottom Note (Matching Screenshot 1) -->
-      <div class="section-bottom-note">
-        <span class="note-text">وضع تجريبي: العروض محفوظة على هذا الجهاز فقط.</span>
-      </div>
-
     </section>
+
+    <!-- ==================== TAB 1: باقات وعروض (PACKAGES TAB PANE) ==================== -->
+    <div class="admin-tab-pane active" id="tabPanePackages" role="tabpanel">
+
+      <!-- ==================== SECTION: العروض المنشورة (PUBLISHED OFFERS) ==================== -->
+      <section class="admin-section-card published-offers-section" id="publishedOffersSection">
+        
+        <!-- Section Header -->
+        <div class="section-card-header">
+          <div class="card-header-right">
+            <div class="badge-icon-circle badge-star">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h2 class="card-header-title">العروض المنشورة (<span id="offersCountNumber">3</span>)</h2>
+          </div>
+          
+          <!-- Add New Offer Quick Button -->
+          <button type="button" class="btn-quick-add" id="btnScrollToAddForm" onclick="window.openNewOfferModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span style="pointer-events: none;">إضافة عرض جديد</span>
+          </button>
+        </div>
+
+        <!-- Published Offers Grid / List -->
+        <div class="published-offers-grid" id="publishedOffersGrid">
+          <!-- Rendered dynamically via JavaScript with Edit & Delete options for each offer -->
+        </div>
+
+        <!-- Empty State (Matching Exact Screenshot 1) -->
+        <div class="offers-empty-state" id="offersEmptyState" style="display: none;">
+          <p class="empty-state-text">لا توجد عروض بعد – أضف أول عرض من الأعلى</p>
+        </div>
+
+        <!-- Bottom Note & Customer Page Preview -->
+        <div class="section-bottom-note" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <a href="packages.html" target="_blank" class="btn-preview-custom-page" style="margin: 0;">
+            <span>معاينة صفحة العميل</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+      </section>
+
+    </div> <!-- End tabPanePackages -->
+
+
+    <!-- ==================== TAB 2: صمّم رحلتك الخاصة (CUSTOM TRIPS BUILDER TAB PANE) ==================== -->
+    <div class="admin-tab-pane" id="tabPaneCustomTrips" role="tabpanel" style="display: none;">
+      
+      <!-- ==================== SECTION: وجهات صمّم رحلتك (CUSTOM DESTINATIONS) ==================== -->
+      <section class="admin-section-card published-offers-section" id="customDestSection">
+        
+        <!-- Section Header -->
+        <div class="section-card-header">
+          <div class="card-header-right">
+            <div class="badge-icon-circle badge-compass">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            </div>
+            <h2 class="card-header-title">الوجهات المتاحة (<span id="customDestCountNumber">4</span>)</h2>
+          </div>
+          
+          <!-- Add New Destination Quick Button -->
+          <button type="button" class="btn-quick-add" id="btnAddNewDestination">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>إضافة وجهة جديدة</span>
+          </button>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div class="published-offers-grid" id="customDestGrid">
+          <!-- Rendered dynamically via JavaScript with Edit & Delete options for each destination -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="offers-empty-state" id="customDestEmptyState" style="display: none;">
+          <p class="empty-state-text">لا توجد وجهات مضافة بعد – أضف أول وجهة بالضغط على زر "إضافة وجهة جديدة" بالأعلى</p>
+        </div>
+
+        <!-- Bottom Note & Customer Page Preview -->
+        <div class="section-bottom-note" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <a href="custom-trip.html" target="_blank" class="btn-preview-custom-page" style="margin: 0;">
+            <span>معاينة صفحة العميل</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+      </section>
+
+    </div> <!-- End tabPaneCustomTrips -->
+
+    <!-- ==================== TAB: الأسئلة الشائعة (FAQ KNOWLEDGE BASE MANAGER) ==================== -->
+    <div class="admin-tab-pane" id="tabPaneFaq" role="tabpanel" style="display: none;">
+
+      <!-- ==================== واجهات ووجهات الأسئلة الشائعة ==================== -->
+      <section class="admin-section-card published-offers-section" id="faqDestinationsSection">
+        
+        <div class="section-card-header">
+          <div class="card-header-right">
+            <div class="badge-icon-circle badge-compass">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h2 class="card-header-title">واجهات الأسئلة الشائعة (<span id="faqDestCountNumber">...</span>)</h2>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-quick-add" id="btnAddNewFaqDest" onclick="if(window.openFaqDestModal)window.openFaqDestModal(null);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>إضافة وجهة جديدة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Destinations Cards List (Horizontal Rows matching Design) -->
+        <div class="faq-dest-rows-list" id="faqDestGrid">
+          <!-- Rendered dynamically via JavaScript -->
+        </div>
+
+        <!-- Bottom Note & Client Page Preview -->
+        <div class="section-bottom-note" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <a href="faq.html" target="_blank" class="btn-preview-custom-page" style="margin: 0;">
+            <span>معاينة صفحة العميل</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+      </section>
+
+    </div> <!-- End tabPaneFaq -->
+
+    <!-- ==================== TAB 3: طلبات وحجوزات العملاء (CUSTOMER BOOKING REQUESTS) ==================== -->
+    <div class="admin-tab-pane" id="tabPaneOrders" role="tabpanel" style="display: none;">
+      <section class="admin-section-card published-offers-section" id="ordersSection">
+        <div class="section-card-header">
+          <div class="card-header-right">
+            <div class="badge-icon-circle badge-step">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h2 class="card-header-title">طلبات وحجوزات العملاء (<span id="ordersCountNumber">0</span>)</h2>
+          </div>
+          <button type="button" class="btn-quick-add" id="btnRefreshOrders" style="background: rgba(223, 180, 110, 0.15); border: 1px solid var(--gold); color: var(--gold);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            <span>تحديث الطلبات</span>
+          </button>
+        </div>
+
+        <!-- Orders Search & Status Filter Toolbar -->
+        <div class="orders-toolbar">
+          <!-- Filter Dropdown: Status -->
+          <div class="orders-filter-select-wrap">
+            <label for="ordersStatusSelectFilter" class="orders-filter-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              <span>تصفية بالحالة:</span>
+            </label>
+            <div class="orders-select-wrapper">
+              <select id="ordersStatusSelectFilter" class="orders-status-select-filter">
+                <option value="all">جميع الحالات (0)</option>
+                <option value="new">طلبات جديدة (0)</option>
+                <option value="in_progress">قيد المتابعة (0)</option>
+                <option value="confirmed">تم التأكيد (0)</option>
+                <option value="cancelled">طلبات ملغية (0)</option>
+              </select>
+              <svg class="orders-select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Filter Dropdown: Source -->
+          <div class="orders-filter-select-wrap">
+            <label for="ordersSourceSelectFilter" class="orders-filter-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h7"></path>
+              </svg>
+              <span>مصدر الطلب:</span>
+            </label>
+            <div class="orders-select-wrapper">
+              <select id="ordersSourceSelectFilter" class="orders-status-select-filter">
+                <option value="all">جميع المصادر (0)</option>
+                <option value="custom">صمّم رحلتك الخاصة (0)</option>
+                <option value="package">حجز باقات وعروض (0)</option>
+                <option value="inquiry">استفسارات سياحية (0)</option>
+              </select>
+              <svg class="orders-select-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Search Box -->
+          <div class="orders-search-wrapper">
+            <svg class="orders-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="ordersSearchInput" class="orders-search-input" placeholder="بحث باسم العميل، الهاتف، كود الحجز، الوجهة..." autocomplete="off">
+            <button type="button" id="ordersSearchClear" class="orders-search-clear" title="مسح البحث" style="display: none;">✕</button>
+          </div>
+        </div>
+
+        <!-- Orders Container -->
+        <div id="ordersListContainer" class="published-offers-grid" style="display: grid; grid-template-columns: 1fr; gap: 16px;">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="offers-empty-state" id="ordersEmptyState" style="display: none;">
+          <p class="empty-state-text">لا توجد طلبات حجز مسجلة حتى الآن – ستظهر هنا تلقائياً فور إرسال العملاء لطلباتهم</p>
+        </div>
+
+        <div class="offers-empty-state" id="ordersFilterEmptyState" style="display: none;">
+          <p class="empty-state-text">لا توجد طلبات حجز مطابقة للبحث أو الفلتر المختار</p>
+          <button type="button" id="btnResetOrdersFilter" class="btn-quick-add" style="margin-top: 14px; background: rgba(223,180,110,0.15); border: 1px solid var(--gold); color: var(--gold); cursor: pointer;">
+            <span>عرض جميع الطلبات</span>
+          </button>
+        </div>
+      </section>
+    </div> <!-- End tabPaneOrders -->
 
   </main>
 
@@ -116,281 +404,2110 @@
           <!-- Hidden input to track whether editing or adding new -->
           <input type="hidden" id="editingOfferId" value="">
 
-          <!-- ==================== CARD 1: إضافة عرض جديد (BASIC INFO & DATES) ==================== -->
-          <section class="admin-section-card form-step-card" id="formCardStep1">
-        
-        <div class="section-card-header">
-          <div class="card-header-right">
-            <div class="badge-icon-circle badge-step">
-              <span class="step-num">١</span>
-            </div>
-            <h2 class="card-header-title" id="formHeaderTitle">إضافة عرض جديد</h2>
-          </div>
-          <span class="card-header-badge" id="formModeBadge">عرض جديد</span>
-        </div>
-
-        <div class="card-fields-body">
-          
-          <!-- Field: اسم الوجهة -->
-          <div class="form-group">
-            <label class="form-label" for="destNameInput">اسم الوجهة</label>
-            <input type="text" class="form-input" id="destNameInput" placeholder="مثال: إسطنبول، تركيا" required>
-          </div>
-
-          <!-- Field: صورة خلفية الوجهة (Dashed Upload Box) -->
-          <div class="form-group">
-            <label class="form-label">صورة خلفية الوجهة</label>
-            <div class="dashed-upload-box" id="destImageUploadBox" tabindex="0" role="button" aria-label="اضغط لاختيار صورة خلفية الوجهة">
-              <input type="file" id="destImageFileInput" accept="image/*" class="file-hidden-input">
-              <div class="upload-box-content" id="destUploadContent">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                  <polyline points="21 15 16 10 5 21"></polyline>
+          <!-- Modal Header Banner -->
+          <div class="section-card-header" style="margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid rgba(223, 180, 110, 0.2);">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-star" style="width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, rgba(223, 180, 110, 0.25) 0%, rgba(223, 180, 110, 0.08) 100%); border: 1.5px solid var(--gold-primary); color: var(--gold-primary);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                 </svg>
-                <span class="upload-text">اضغط لاختيار صورة</span>
               </div>
-              <div class="upload-preview-wrap" id="destImagePreviewWrap" style="display: none;">
-                <img src="" alt="معاينة خلفية الوجهة" class="upload-preview-img" id="destImagePreviewImg">
-                <button type="button" class="btn-remove-preview" id="btnRemoveDestImg" aria-label="حذف الصورة">✕</button>
+              <div>
+                <h2 class="card-header-title" id="formHeaderTitle" style="font-size: 1.25rem; margin-bottom: 3px;">إضافة عرض جديد</h2>
+                <span class="form-step-sub" style="font-size: 0.82rem; color: var(--text-muted); display: block;">التحكم في بيانات الباقة، الطيران، الفندق، الأسعار والخدمات</span>
               </div>
             </div>
+            <span class="card-header-badge" id="formModeBadge">عرض جديد</span>
           </div>
 
-          <!-- Row: تاريخ الرحلة - من & تاريخ الرحلة - إلى -->
-          <div class="form-row-2">
-            <div class="form-group">
-              <label class="form-label" for="dateFromInput">تاريخ الرحلة – من</label>
-              <div class="input-with-icon">
-                <input type="date" class="form-input" id="dateFromInput" required>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="dateToInput">تاريخ الرحلة – إلى</label>
-              <div class="input-with-icon">
-                <input type="date" class="form-input" id="dateToInput" required>
-              </div>
-            </div>
-          </div>
-
-          <!-- Row: عدد الأيام & عدد الليالي -->
-          <div class="form-row-2">
-            <div class="form-group">
-              <label class="form-label" for="daysCountInput">عدد الأيام</label>
-              <input type="number" min="1" max="99" class="form-input" id="daysCountInput" placeholder="مثال: 6" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="nightsCountInput">عدد الليالي</label>
-              <input type="number" min="1" max="99" class="form-input" id="nightsCountInput" placeholder="مثال: 5" required>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- ==================== CARD 2: الفندق والإقامة ==================== -->
-      <section class="admin-section-card form-step-card" id="formCardStep2">
-        
-        <div class="section-card-header">
-          <div class="card-header-right">
-            <div class="badge-icon-circle badge-step">
-              <span class="step-num">٢</span>
-            </div>
-            <h2 class="card-header-title">الفندق والإقامة</h2>
-          </div>
-        </div>
-
-        <div class="card-fields-body">
-          
-          <!-- Row: اسم الفندق & نوع الغرفة -->
-          <div class="form-row-2">
-            <div class="form-group">
-              <label class="form-label" for="hotelNameInput">اسم الفندق</label>
-              <input type="text" class="form-input" id="hotelNameInput" placeholder="مثال: فندق إيفوريا باتومي" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="roomTypeInput">نوع الغرفة</label>
-              <input type="text" class="form-input" id="roomTypeInput" placeholder="مثال: غرفة مزدوجة مطلة على البحر" required>
-            </div>
-          </div>
-
-          <!-- Field: تقييم الفندق (Interactive Golden Stars) -->
-          <div class="form-group">
-            <label class="form-label">تقييم الفندق</label>
-            <div class="star-rating-picker" id="hotelStarPicker" role="radiogroup" aria-label="اختيار عدد نجوم الفندق">
-              <button type="button" class="star-btn active" data-rating="1" aria-label="نجمة واحدة">★</button>
-              <button type="button" class="star-btn active" data-rating="2" aria-label="نجمتان">★</button>
-              <button type="button" class="star-btn active" data-rating="3" aria-label="3 نجوم">★</button>
-              <button type="button" class="star-btn active" data-rating="4" aria-label="4 نجوم">★</button>
-              <button type="button" class="star-btn active" data-rating="5" aria-label="5 نجوم">★</button>
-              <span class="star-count-label" id="starCountLabel">5 نجوم</span>
-            </div>
-            <input type="hidden" id="hotelStarsVal" value="5">
-          </div>
-
-          <!-- Field: صور الفندق (Multiple Upload Box) -->
-          <div class="form-group">
-            <label class="form-label">صور الفندق</label>
-            <div class="dashed-upload-box" id="hotelImagesUploadBox" tabindex="0" role="button" aria-label="اضغط لإضافة صور الفندق">
-              <input type="file" id="hotelImagesFileInput" accept="image/*" multiple class="file-hidden-input">
-              <div class="upload-box-content">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="17 8 12 3 7 8"></polyline>
-                  <line x1="12" y1="3" x2="12" y2="15"></line>
-                </svg>
-                <span class="upload-text">اضغط لإضافة صور (يمكن اختيار أكثر من صورة)</span>
-              </div>
-            </div>
-            <!-- Thumbnails Container for multiple uploaded hotel images -->
-            <div class="hotel-thumbnails-grid" id="hotelThumbnailsGrid"></div>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- ==================== CARD 3: الطيران والخدمات ==================== -->
-      <section class="admin-section-card form-step-card" id="formCardStep3">
-        
-        <div class="section-card-header">
-          <div class="card-header-right">
-            <div class="badge-icon-circle badge-step">
-              <span class="step-num">٣</span>
-            </div>
-            <h2 class="card-header-title">الطيران والخدمات</h2>
-          </div>
-        </div>
-
-        <div class="card-fields-body">
-          
-            <!-- Row: نوع الطيران & اسم شركة الطيران -->
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="flightTypeSelect">نوع الطيران</label>
-                <div class="select-wrapper">
-                  <select class="form-input form-select" id="flightTypeSelect">
-                    <option value="مباشر" selected>مباشر</option>
-                    <option value="ترانزيت">ترانزيت</option>
-                  </select>
-                  <span class="select-chevron">▾</span>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="airlineNameInput">اسم شركة الطيران</label>
-                <input type="text" class="form-input" id="airlineNameInput" placeholder="مثال: الخطوط الجوية التركية / إل عال">
+          <!-- ==================== CARD 1: البيانات الأساسية وتواريخ الرحلة ==================== -->
+          <section class="form-step-group form-step-card dest-step-card" id="formCardStep1">
+            <div class="dest-step-card-header">
+              <div class="dest-step-badge">١</div>
+              <div>
+                <h3 class="form-step-title">البيانات الأساسية وتواريخ الرحلة</h3>
+                <p class="form-step-sub">اسم الوجهة، صورة الخلفية الرئيسية، مواعيد السفر وعدد الأيام والليالي</p>
               </div>
             </div>
 
-            <!-- Section Subtitle: موعد الرحلة (اكتب الوقت الذي تريده) -->
-            <div class="form-subheading-wrap">
-              <span class="form-subheading-text">موعد الرحلة (اكتب الوقت الذي تريده)</span>
-            </div>
-
-            <!-- Row: من الساعة & إلى الساعة -->
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="flightTimeFromInput">من الساعة</label>
-                <input type="time" class="form-input" id="flightTimeFromInput" value="07:45">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="flightTimeToInput">إلى الساعة</label>
-                <input type="time" class="form-input" id="flightTimeToInput" value="12:00">
-              </div>
-            </div>
-
-            <!-- ==================== TRANSIT DETAILS BLOCK (Shown when نوع الطيران is ترانزيت) ==================== -->
-            <div class="transit-details-block" id="transitDetailsBlock" style="display: none;">
-              
-              <div class="form-subheading-wrap">
-                <span class="form-subheading-text">تفاصيل الترانزيت</span>
-              </div>
-
-              <!-- Row: مطار الإقلاع & مطار الهبوط -->
+            <div class="card-fields-body">
+              <!-- Row: اسم الوجهة بالعربية والإنجليزية -->
               <div class="form-row-2">
                 <div class="form-group">
-                  <label class="form-label" for="transitDepAirportInput">مطار الإقلاع</label>
-                  <input type="text" class="form-input" id="transitDepAirportInput" placeholder="مطار الإقلاع">
+                  <label class="form-label" for="destNameInput">اسم الوجهة (بالعربية) *</label>
+                  <input type="text" class="form-input" id="destNameInput" placeholder="مثال: إسطنبول، تركيا" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="transitArrAirportInput">مطار الهبوط</label>
-                  <input type="text" class="form-input" id="transitArrAirportInput" placeholder="مطار الهبوط">
+                  <label class="form-label" for="destNameEnInput">اسم الوجهة (بالإنجليزية - English)</label>
+                  <input type="text" class="form-input" id="destNameEnInput" placeholder="e.g. Istanbul, Turkey" dir="ltr">
                 </div>
               </div>
 
-              <!-- Row: مدة الرحلة & مدة الانتظار بالمطار -->
+              <!-- Row: المنطقة أو الدولة بالعربية والإنجليزية -->
               <div class="form-row-2">
                 <div class="form-group">
-                  <label class="form-label" for="transitFlightDurationInput">مدة الرحلة</label>
-                  <input type="text" class="form-input" id="transitFlightDurationInput" placeholder="مثال: 5 ساعات 30 دقيقة">
+                  <label class="form-label" for="regionInput">المنطقة أو الدولة (بالعربية)</label>
+                  <input type="text" class="form-input" id="regionInput" placeholder="مثال: تركيا">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="transitLayoverDurationInput">مدة الانتظار بالمطار</label>
-                  <input type="text" class="form-input" id="transitLayoverDurationInput" placeholder="مثال: 2 ساعات 50 دقيقة">
+                  <label class="form-label" for="regionEnInput">المنطقة أو الدولة (بالإنجليزية - English)</label>
+                  <input type="text" class="form-input" id="regionEnInput" placeholder="e.g. Turkey" dir="ltr">
                 </div>
               </div>
 
+              <!-- Field: صورة خلفية الوجهة (Dashed Upload Box) -->
+              <div class="form-group">
+                <label class="form-label">صورة خلفية الوجهة</label>
+                <div class="dashed-upload-box" id="destImageUploadBox" tabindex="0" role="button" aria-label="اضغط لاختيار صورة خلفية الوجهة">
+                  <input type="file" id="destImageFileInput" accept="image/*" class="file-hidden-input">
+                  <div class="upload-box-content" id="destUploadContent">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span class="upload-text">اضغط لاختيار صورة</span>
+                  </div>
+                  <div class="upload-preview-wrap" id="destImagePreviewWrap" style="display: none;">
+                    <img src="" alt="معاينة خلفية الوجهة" class="upload-preview-img" id="destImagePreviewImg">
+                    <button type="button" class="btn-remove-preview" id="btnRemoveDestImg" aria-label="حذف الصورة">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row: تاريخ الرحلة - من & تاريخ الرحلة - إلى -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="dateFromInput">تاريخ الرحلة – من *</label>
+                  <div class="input-with-icon">
+                    <input type="date" class="form-input" id="dateFromInput" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="dateToInput">تاريخ الرحلة – إلى *</label>
+                  <div class="input-with-icon">
+                    <input type="date" class="form-input" id="dateToInput" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row: عدد الأيام & عدد الليالي -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="daysCountInput">عدد الأيام *</label>
+                  <input type="number" min="1" max="99" class="form-input" id="daysCountInput" placeholder="مثال: 6" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="nightsCountInput">عدد الليالي *</label>
+                  <input type="number" min="1" max="99" class="form-input" id="nightsCountInput" placeholder="مثال: 5" required>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CARD 2: الفندق ومكان الإقامة ==================== -->
+          <section class="form-step-group form-step-card dest-step-card" id="formCardStep2">
+            <div class="dest-step-card-header">
+              <div class="dest-step-badge">٢</div>
+              <div>
+                <h3 class="form-step-title">الفنادق وأماكن الإقامة</h3>
+                <p class="form-step-sub">إضافة فندق أو عدة فنادق للباقة، مع تفاصيل كل فندق وصوره وتصنيفه</p>
+              </div>
             </div>
 
-            <!-- Row: وزن الحقيبة & التوصيل من وإلى المطار -->
-            <div class="form-row-2">
-              <div class="form-group">
-                <label class="form-label" for="baggageWeightInput">وزن الحقيبة (كغ)</label>
-                <input type="text" class="form-input" id="baggageWeightInput" placeholder="مثال: 23" value="23">
+            <div class="card-fields-body">
+              <!-- Dynamic Multiple Hotels Container -->
+              <div class="admin-hotels-container" id="adminHotelsListContainer"></div>
+
+              <!-- Button to Add Another Hotel -->
+              <div class="add-hotel-btn-wrap" style="margin-top: 14px; text-align: center;">
+                <button type="button" class="btn-add-hotel-block" id="btnAddHotelBlock">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>+ إضافة فندق آخر للباقة</span>
+                </button>
               </div>
-              
+
+              <!-- Hidden inputs to maintain legacy compatibility if needed -->
+              <input type="hidden" id="hotelNameInput" value="">
+              <input type="hidden" id="hotelNameEnInput" value="">
+              <input type="hidden" id="roomTypeInput" value="">
+              <input type="hidden" id="roomTypeEnInput" value="">
+              <input type="hidden" id="hotelStarsVal" value="5">
+              <input type="file" id="hotelImagesMultipleInput" accept="image/*" multiple style="display:none;">
+            </div>
+          </section>
+
+          <!-- ==================== CARD 3: مواصفات وتفاصيل الطيران ==================== -->
+          <section class="form-step-group form-step-card dest-step-card" id="formCardStep3">
+            <div class="dest-step-card-header">
+              <div class="dest-step-badge">٣</div>
+              <div>
+                <h3 class="form-step-title">مواصفات وتفاصيل الطيران</h3>
+                <p class="form-step-sub">نوع الطيران (مباشر أو ترانزيت)، شركة الطيران، ومسارات الرحلات</p>
+              </div>
+            </div>
+
+            <div class="card-fields-body">
+              <!-- Row 1: نوع الطيران & اسم شركة الطيران بالعربية والإنجليزية -->
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="flightTypeSelect">نوع الطيران</label>
+                  <div class="select-wrapper">
+                    <select class="form-input form-select" id="flightTypeSelect">
+                      <option value="مباشر" selected>مباشر (Direct)</option>
+                      <option value="ترانزيت">ترانزيت (Transit)</option>
+                    </select>
+                    <span class="select-chevron">▾</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="airlineNameInput">شركة الطيران (بالعربية)</label>
+                  <input type="text" class="form-input" id="airlineNameInput" placeholder="مثال: الخطوط الجورجية">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="airlineNameEnInput">شركة الطيران (بالإنجليزية)</label>
+                  <input type="text" class="form-input" id="airlineNameEnInput" placeholder="e.g. Georgian Airways" dir="ltr">
+                </div>
+              </div>
+
+              <!-- ==================== 1. DIRECT FLIGHT BLOCK (يظهر عند اختيار مباشر) ==================== -->
+              <div class="flight-type-section" id="directFlightBlock">
+                <div class="form-subheading-wrap">
+                  <span class="form-subheading-text">✈ كروت مسار وتوقيت الطيران المباشر (رحلة الذهاب والعودة)</span>
+                </div>
+
+                <!-- رحلة الذهاب المباشرة -->
+                <div class="flight-leg-card-admin">
+                  <div class="flight-leg-header">
+                    <span class="leg-tag-badge leg-tag-gold">رحلة الذهاب</span>
+                    <span class="leg-sub-hint">المسار: مطار الإقلاع ← مطار الهبوط</span>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label">مطار الإقلاع (كود)</label>
+                      <input type="text" class="form-input uppercase-code" id="directDeptFromAirport" placeholder="مثال: TLV" value="TLV">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">مطار الهبوط (كود)</label>
+                      <input type="text" class="form-input uppercase-code" id="directDeptToAirport" placeholder="مثال: BUS أو ZNZ">
+                    </div>
+                  </div>
+                  <div class="form-row-2" style="margin-top: 8px;">
+                    <div class="form-group">
+                      <label class="form-label">تاريخ الرحلة (بالعربية)</label>
+                      <input type="text" class="form-input" id="directDeptDate" placeholder="مثال: 2 ديسمبر">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">تاريخ الرحلة (English)</label>
+                      <input type="text" class="form-input" id="directDeptDateEn" placeholder="e.g. 2 Dec" dir="ltr">
+                    </div>
+                  </div>
+                  <div class="form-row-3" style="margin-top: 8px;">
+                    <div class="form-group">
+                      <label class="form-label">توقيت الرحلة (أرقام موحدة)</label>
+                      <input type="text" class="form-input" id="directDeptTime" placeholder="مثال: 07:45 - 12:00" dir="ltr">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">مدة طيران الرحلة (بالعربية)</label>
+                      <input type="text" class="form-input" id="directDeptDuration" placeholder="مثال: ساعتان">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">مدة طيران الرحلة (English)</label>
+                      <input type="text" class="form-input" id="directDeptDurationEn" placeholder="e.g. 2h" dir="ltr">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- رحلة العودة المباشرة -->
+                <div class="flight-leg-card-admin">
+                  <div class="flight-leg-header">
+                    <span class="leg-tag-badge leg-tag-blue">رحلة العودة</span>
+                    <span class="leg-sub-hint">المسار: مطار الإقلاع ← مطار الهبوط</span>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label">مطار الإقلاع (كود)</label>
+                      <input type="text" class="form-input uppercase-code" id="directRetFromAirport" placeholder="مثال: BUS أو ZNZ">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">مطار الهبوط (كود)</label>
+                      <input type="text" class="form-input uppercase-code" id="directRetToAirport" placeholder="مثال: TLV" value="TLV">
+                    </div>
+                  </div>
+                  <div class="form-row-2" style="margin-top: 8px;">
+                    <div class="form-group">
+                      <label class="form-label">تاريخ الرحلة (بالعربية)</label>
+                      <input type="text" class="form-input" id="directRetDate" placeholder="مثال: 7 ديسمبر">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">تاريخ الرحلة (English)</label>
+                      <input type="text" class="form-input" id="directRetDateEn" placeholder="e.g. 7 Dec" dir="ltr">
+                    </div>
+                  </div>
+                  <div class="form-row-3" style="margin-top: 8px;">
+                    <div class="form-group">
+                      <label class="form-label">توقيت الرحلة (أرقام موحدة)</label>
+                      <input type="text" class="form-input" id="directRetTime" placeholder="مثال: 13:25 - 13:55" dir="ltr">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">مدة طيران الرحلة (بالعربية)</label>
+                      <input type="text" class="form-input" id="directRetDuration" placeholder="مثال: ساعتان">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">مدة طيران الرحلة (English)</label>
+                      <input type="text" class="form-input" id="directRetDurationEn" placeholder="e.g. 2h" dir="ltr">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- مدة الرحلة المباشرة الإجمالية -->
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="directFlightDurationInput">مدة الرحلة المباشرة (بالعربية - جدول المواصفات)</label>
+                    <input type="text" class="form-input" id="directFlightDurationInput" placeholder="مثال: ساعتان أو 5 ساعات">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="directFlightDurationEnInput">مدة الرحلة المباشرة (English - Specs Table)</label>
+                    <input type="text" class="form-input" id="directFlightDurationEnInput" placeholder="e.g. 2h or 5 hours" dir="ltr">
+                  </div>
+                </div>
+              </div>
+
+              <!-- ==================== 2. TRANSIT DETAILS BLOCK (يظهر عند اختيار ترانزيت) ==================== -->
+              <div class="transit-details-block" id="transitDetailsBlock" style="display: none;">
+                <div class="form-subheading-wrap">
+                  <span class="form-subheading-text">⏱ ملخص أوقات الترانزيت (تظهر في جدول مواصفات الطيران بالأسفل)</span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="transitTotalLayoverDuration">إجمالي مدة الترانزيت - الانتظار (بالعربية)</label>
+                    <input type="text" class="form-input" id="transitTotalLayoverDuration" placeholder="مثال: 8 ساعات و 25 دقيقة">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="transitTotalLayoverDurationEn">إجمالي مدة الترانزيت - الانتظار (English)</label>
+                    <input type="text" class="form-input" id="transitTotalLayoverDurationEn" placeholder="e.g. 8h 25m" dir="ltr">
+                  </div>
+                </div>
+                <div class="form-row-2" style="margin-top: 8px;">
+                  <div class="form-group">
+                    <label class="form-label" for="transitTotalFlightDuration">إجمالي مدة الطيران الفعلية (بالعربية)</label>
+                    <input type="text" class="form-input" id="transitTotalFlightDuration" placeholder="مثال: 11 ساعات">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="transitTotalFlightDurationEn">إجمالي مدة الطيران الفعلية (English)</label>
+                    <input type="text" class="form-input" id="transitTotalFlightDurationEn" placeholder="e.g. 11h" dir="ltr">
+                  </div>
+                </div>
+
+                <div class="form-subheading-wrap" style="margin-top: 6px;">
+                  <span class="form-subheading-text">🛫 كروت وصلات الترانزيت الأربعة (المعروضة للعميل بالتفصيل)</span>
+                </div>
+
+                <!-- 4 Transit Legs Cards -->
+                <div class="transit-legs-admin-grid">
+                  <!-- Leg 1: الذهاب - الرحلة الأولى -->
+                  <div class="flight-leg-card-admin">
+                    <div class="flight-leg-header">
+                      <span class="leg-tag-badge leg-tag-gold">الذهاب - الرحلة الأولى</span>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label class="form-label">مطار الإقلاع (كود)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg1From" placeholder="مثال: TLV" value="TLV">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مطار الهبوط (ترانزيت)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg1To" placeholder="مثال: ADD">
+                      </div>
+                    </div>
+                    <div class="form-row-2" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg1Date" placeholder="مثال: 23 ديسمبر">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg1DateEn" placeholder="e.g. 23 Dec" dir="ltr">
+                      </div>
+                    </div>
+                    <div class="form-row-3" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">توقيت الرحلة (أرقام موحدة)</label>
+                        <input type="text" class="form-input" id="transitLeg1Time" placeholder="مثال: 00:45 - 05:00" dir="ltr">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg1Duration" placeholder="مثال: 4 ساعات و 15 دقيقة">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg1DurationEn" placeholder="e.g. 4h 15m" dir="ltr">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Leg 2: الذهاب - الرحلة الثانية -->
+                  <div class="flight-leg-card-admin">
+                    <div class="flight-leg-header">
+                      <span class="leg-tag-badge leg-tag-gold">الذهاب - الرحلة الثانية</span>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label class="form-label">مطار الإقلاع (ترانزيت)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg2From" placeholder="مثال: ADD">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مطار الهبوط (الوجهة)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg2To" placeholder="مثال: MRU">
+                      </div>
+                    </div>
+                    <div class="form-row-2" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg2Date" placeholder="مثال: 23 ديسمبر">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg2DateEn" placeholder="e.g. 23 Dec" dir="ltr">
+                      </div>
+                    </div>
+                    <div class="form-row-3" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">توقيت الرحلة (أرقام موحدة)</label>
+                        <input type="text" class="form-input" id="transitLeg2Time" placeholder="مثال: 08:50 - 15:20" dir="ltr">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg2Duration" placeholder="مثال: 5 ساعات و 30 دقيقة">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg2DurationEn" placeholder="e.g. 5h 30m" dir="ltr">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Leg 3: العودة - الرحلة الأولى -->
+                  <div class="flight-leg-card-admin">
+                    <div class="flight-leg-header">
+                      <span class="leg-tag-badge leg-tag-blue">العودة - الرحلة الأولى</span>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label class="form-label">مطار الإقلاع (الوجهة)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg3From" placeholder="مثال: MRU">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مطار الهبوط (ترانزيت)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg3To" placeholder="مثال: ADD">
+                      </div>
+                    </div>
+                    <div class="form-row-2" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg3Date" placeholder="مثال: 30 ديسمبر">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg3DateEn" placeholder="e.g. 30 Dec" dir="ltr">
+                      </div>
+                    </div>
+                    <div class="form-row-3" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">توقيت الرحلة (أرقام موحدة)</label>
+                        <input type="text" class="form-input" id="transitLeg3Time" placeholder="مثال: 16:20 - 20:20" dir="ltr">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg3Duration" placeholder="مثال: 5 ساعات">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg3DurationEn" placeholder="e.g. 5h" dir="ltr">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Leg 4: العودة - الرحلة الثانية -->
+                  <div class="flight-leg-card-admin">
+                    <div class="flight-leg-header">
+                      <span class="leg-tag-badge leg-tag-blue">العودة - الرحلة الثانية</span>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label class="form-label">مطار الإقلاع (ترانزيت)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg4From" placeholder="مثال: ADD">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مطار الهبوط (العودة للوطن)</label>
+                        <input type="text" class="form-input uppercase-code" id="transitLeg4To" placeholder="مثال: TLV" value="TLV">
+                      </div>
+                    </div>
+                    <div class="form-row-2" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg4Date" placeholder="مثال: 30 ديسمبر — 31 ديسمبر">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">تاريخ الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg4DateEn" placeholder="e.g. 30 Dec — 31 Dec" dir="ltr">
+                      </div>
+                    </div>
+                    <div class="form-row-3" style="margin-top: 8px;">
+                      <div class="form-group">
+                        <label class="form-label">توقيت الرحلة (أرقام موحدة)</label>
+                        <input type="text" class="form-input" id="transitLeg4Time" placeholder="مثال: 23:55 - 03:00" dir="ltr">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (بالعربية)</label>
+                        <input type="text" class="form-input" id="transitLeg4Duration" placeholder="مثال: 4 ساعات و 5 دقائق">
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label">مدة طيران الرحلة (English)</label>
+                        <input type="text" class="form-input" id="transitLeg4DurationEn" placeholder="e.g. 4h 5m" dir="ltr">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CARD 4: الأمتعة، التوصيل والتسعير ==================== -->
+          <section class="form-step-group form-step-card dest-step-card" id="formCardStepBaggagePrice">
+            <div class="dest-step-card-header">
+              <div class="dest-step-badge">٤</div>
+              <div>
+                <h3 class="form-step-title">الأمتعة، التوصيل والتسعير</h3>
+                <p class="form-step-sub">أوزان الحقائب، خدمة النقل من وإلى المطار، والسعر للفرد مع العملة</p>
+              </div>
+            </div>
+
+            <div class="card-fields-body">
+              <!-- Row: وزن الحقيبة المسجلة & حقيبة اليد -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="baggageWeightInput">وزن الحقيبة المسجلة (كغ)</label>
+                  <input type="text" class="form-input" id="baggageWeightInput" placeholder="مثال: 20 أو 23 أو 25" value="23">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="handBaggageInput">حقيبة اليد (كغ)</label>
+                  <input type="text" class="form-input" id="handBaggageInput" placeholder="مثال: 7" value="7">
+                </div>
+              </div>
+
+              <!-- Row: التوصيل من وإلى المطار -->
               <div class="form-group">
                 <label class="form-label">التوصيل من وإلى المطار</label>
-                <!-- 3 Pill Toggle Buttons (Matching Exact Screenshot 4) -->
                 <div class="pill-toggle-group" id="transferToggleGroup" role="radiogroup" aria-label="خيارات التوصيل من وإلى المطار">
                   <button type="button" class="pill-btn active" data-val="ذهاب وإياب">ذهاب وإياب</button>
+                  <button type="button" class="pill-btn" data-val="متوفر">متوفر</button>
                   <button type="button" class="pill-btn" data-val="ذهاب فقط">ذهاب فقط</button>
-                  <button type="button" class="pill-btn" data-val="لا يوجد">لا يوجد</button>
+                  <button type="button" class="pill-btn" data-val="غير متوفر">غير متوفر</button>
                 </div>
                 <input type="hidden" id="airportTransferVal" value="ذهاب وإياب">
               </div>
-            </div>
 
-            <!-- Field: السعر ابتداءً من (With Currency Selector) -->
-            <div class="form-group">
-              <label class="form-label" for="packagePriceInput">السعر ابتداءً من</label>
-              <div class="price-input-group">
-                <div class="currency-select-wrap">
-                  <select class="currency-select" id="currencySelect" aria-label="العملة">
-                    <option value="₪" selected>₪ (شيكل)</option>
-                    <option value="$">$ (دولار)</option>
-                    <option value="€">€ (يورو)</option>
-                  </select>
-                  <span class="currency-chevron">▾</span>
+              <!-- Row: السعر ابتداءً من & النص التوضيحي للسعر بالعربية والإنجليزية -->
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="form-label" for="packagePriceInput">السعر للفرد / ابتداءً من *</label>
+                  <div class="price-input-group">
+                    <div class="currency-select-wrap">
+                      <select class="currency-select" id="currencySelect" aria-label="العملة">
+                        <option value="₪" selected>₪ (شيكل)</option>
+                        <option value="$">$ (دولار)</option>
+                        <option value="€">€ (يورو)</option>
+                      </select>
+                      <span class="currency-chevron">▾</span>
+                    </div>
+                    <input type="number" min="0" step="50" class="form-input price-num-input" id="packagePriceInput" placeholder="0" value="2000" required>
+                  </div>
                 </div>
-                <input type="number" min="0" step="50" class="form-input price-num-input" id="packagePriceInput" placeholder="0" value="2000" required>
+
+                <div class="form-group">
+                  <label class="form-label" for="packagePriceSubInput">نص السعر (بالعربية)</label>
+                  <input type="text" class="form-input" id="packagePriceSubInput" placeholder="مثال: للفرد الواحد بالغرفة الزوجية">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="packagePriceSubEnInput">نص السعر (بالإنجليزية - English)</label>
+                  <input type="text" class="form-input" id="packagePriceSubEnInput" placeholder="e.g. Per person in double room" dir="ltr">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CARD 5: خدمات أخرى ==================== -->
+          <section class="form-step-group form-step-card dest-step-card" id="formCardStep4">
+            <div class="dest-step-card-header">
+              <div class="dest-step-badge">٥</div>
+              <div>
+                <h3 class="form-step-title">الخدمات الإضافية والمميزات المشمولة</h3>
+                <p class="form-step-sub">المميزات والخدمات المشمولة في الباقة — تم فصل الخدمات العربية عن الإنجليزية لترتيب وتنسيق أسهل</p>
               </div>
             </div>
 
+            <div class="card-fields-body">
+              <div class="dual-lang-services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+                
+                <!-- عمود الخدمات بالعربية -->
+                <div class="lang-services-column" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px;">
+                    <span style="font-weight: 700; color: #fff; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                      <span style="color: var(--gold-primary);">🇸🇦</span> الخدمات المشمولة (بالعربية)
+                    </span>
+                    <span style="font-size: 0.8rem; color: var(--gold-primary); font-weight: 600;" id="countServicesAr">0 خدمة</span>
+                  </div>
+
+                  <div class="add-service-input-row" style="display: flex; gap: 8px; margin-bottom: 10px;">
+                    <input type="text" class="form-input" id="newServiceTextInput" placeholder="مثال: فطور بوفيه فاخر يومياً" style="flex: 1;" onkeydown="if(event.key==='Enter'){event.preventDefault();window.addAdminServiceAr();}">
+                    <button type="button" class="btn-add-service-item" id="btnAddServiceItemAr" onclick="window.addAdminServiceAr()" style="white-space: nowrap; padding: 0 16px;">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="pointer-events: none;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <span style="pointer-events: none;">إضافة</span>
+                    </button>
+                  </div>
+
+                  <div class="services-quick-suggestions" style="margin-bottom: 14px;">
+                    <span class="quick-suggest-label" style="font-size: 0.78rem; margin-bottom: 6px; display: block; color: var(--text-muted);">اقتراحات سريعة بنقرة واحدة:</span>
+                    <div class="quick-suggest-chips" style="gap: 6px;">
+                      <button type="button" class="chip-suggest-btn" data-suggest="الوجبات: إفطار وعشاء شاملان" onclick="window.addAdminServiceAr(this.getAttribute('data-suggest'))">+ إفطار وعشاء شاملان</button>
+                      <button type="button" class="chip-suggest-btn" data-suggest="الوجبات: جميع الوجبات مشمولة All-Inclusive" onclick="window.addAdminServiceAr(this.getAttribute('data-suggest'))">+ جميع الوجبات All-Inclusive</button>
+                      <button type="button" class="chip-suggest-btn" data-suggest="فطور بوفيه فاخر يومياً" onclick="window.addAdminServiceAr(this.getAttribute('data-suggest'))">+ فطور بوفيه يومياً</button>
+                      <button type="button" class="chip-suggest-btn" data-suggest="رحلة سياحة مع الدلافين هدية" onclick="window.addAdminServiceAr(this.getAttribute('data-suggest'))">+ رحلة مع الدلافين هدية</button>
+                      <button type="button" class="chip-suggest-btn" data-suggest="شريحة إنترنت محلي مجانية (SIM)" onclick="window.addAdminServiceAr(this.getAttribute('data-suggest'))">+ شريحة SIM مجانية</button>
+                      <button type="button" class="chip-suggest-btn" data-suggest="تأمين سفر دولي متكامل" onclick="window.addAdminServiceAr(this.getAttribute('data-suggest'))">+ تأمين سفر متكامل</button>
+                    </div>
+                  </div>
+
+                  <div class="admin-services-list" id="adminServicesListAr">
+                    <!-- Rendered dynamically via JS -->
+                  </div>
+                </div>
+
+                <!-- عمود الخدمات بالإنجليزية -->
+                <div class="lang-services-column" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px;" dir="ltr">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px;">
+                    <span style="font-weight: 700; color: #fff; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                      <span style="color: var(--gold-primary);">🇬🇧</span> Included Services (English)
+                    </span>
+                    <span style="font-size: 0.8rem; color: var(--gold-primary); font-weight: 600;" id="countServicesEn">0 items</span>
+                  </div>
+
+                  <div class="add-service-input-row" style="display: flex; gap: 8px; margin-bottom: 10px;">
+                    <input type="text" class="form-input" id="newServiceEnTextInput" placeholder="e.g. Daily buffet breakfast included" style="flex: 1;" dir="ltr" onkeydown="if(event.key==='Enter'){event.preventDefault();window.addAdminServiceEn();}">
+                    <button type="button" class="btn-add-service-item" id="btnAddServiceItemEn" onclick="window.addAdminServiceEn()" style="white-space: nowrap; padding: 0 16px;">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="pointer-events: none;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <span style="pointer-events: none;">Add</span>
+                    </button>
+                  </div>
+
+                  <div class="services-quick-suggestions" style="margin-bottom: 14px;">
+                    <span class="quick-suggest-label" style="font-size: 0.78rem; margin-bottom: 6px; display: block; text-align: left; color: var(--text-muted);">Quick Suggestions:</span>
+                    <div class="quick-suggest-chips" style="gap: 6px;">
+                      <button type="button" class="chip-suggest-btn chip-suggest-btn-en" data-suggest="Meals: Half Board (Breakfast & Dinner)" onclick="window.addAdminServiceEn(this.getAttribute('data-suggest'))">+ Half Board</button>
+                      <button type="button" class="chip-suggest-btn chip-suggest-btn-en" data-suggest="Meals: All-Inclusive (Breakfast, Lunch, Dinner)" onclick="window.addAdminServiceEn(this.getAttribute('data-suggest'))">+ All-Inclusive</button>
+                      <button type="button" class="chip-suggest-btn chip-suggest-btn-en" data-suggest="Daily luxury buffet breakfast" onclick="window.addAdminServiceEn(this.getAttribute('data-suggest'))">+ Daily buffet</button>
+                      <button type="button" class="chip-suggest-btn chip-suggest-btn-en" data-suggest="Complimentary dolphin tour trip" onclick="window.addAdminServiceEn(this.getAttribute('data-suggest'))">+ Dolphin tour</button>
+                      <button type="button" class="chip-suggest-btn chip-suggest-btn-en" data-suggest="Free local SIM card with 4G data" onclick="window.addAdminServiceEn(this.getAttribute('data-suggest'))">+ Free SIM Card</button>
+                      <button type="button" class="chip-suggest-btn chip-suggest-btn-en" data-suggest="Comprehensive international travel insurance" onclick="window.addAdminServiceEn(this.getAttribute('data-suggest'))">+ Travel Insurance</button>
+                    </div>
+                  </div>
+
+                  <div class="admin-services-list" id="adminServicesListEn">
+                    <!-- Rendered dynamically via JS -->
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== CARD 6: شروط الإلغاء ==================== -->
+          <section class="form-step-group form-step-card dest-step-card" id="formCardStep5">
+            <div class="dest-step-card-header">
+              <div class="dest-step-badge">٦</div>
+              <div>
+                <h3 class="form-step-title">سياسة وشروط الإلغاء</h3>
+                <p class="form-step-sub">الشروط والسياسات المعروضة للعميل للإلغاء والاسترجاع بالتفصيل — منفصلة بالعربية والإنجليزية</p>
+              </div>
+            </div>
+
+            <div class="card-fields-body">
+              <div class="dual-lang-cancel-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+                
+                <!-- عمود شروط الإلغاء بالعربية -->
+                <div class="lang-cancel-column" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px;">
+                    <span style="font-weight: 700; color: #fff; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                      <span style="color: var(--gold-primary);">🇸🇦</span> شروط الإلغاء (بالعربية)
+                    </span>
+                    <span style="font-size: 0.8rem; color: var(--gold-primary); font-weight: 600;" id="countCancelAr">0 شرط</span>
+                  </div>
+
+                  <div class="add-service-input-row" style="display: flex; gap: 8px; margin-bottom: 10px;">
+                    <input type="text" class="form-input" id="newCancelTermInput" placeholder="مثال: إلغاء مجاني حتى 14 يوماً قبل موعد الرحلة" style="flex: 1;" onkeydown="if(event.key==='Enter'){event.preventDefault();window.addAdminCancelTermAr();}">
+                    <button type="button" class="btn-add-service-item" id="btnAddCancelTermBtnAr" onclick="window.addAdminCancelTermAr()" style="white-space: nowrap; padding: 0 16px;">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="pointer-events: none;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <span style="pointer-events: none;">إضافة شرط</span>
+                    </button>
+                  </div>
+
+                  <div class="admin-cancel-terms-list" id="adminCancelTermsListAr">
+                    <!-- Rendered dynamically via JS -->
+                  </div>
+                </div>
+
+                <!-- عمود شروط الإلغاء بالإنجليزية -->
+                <div class="lang-cancel-column" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 16px;" dir="ltr">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px;">
+                    <span style="font-weight: 700; color: #fff; font-size: 0.95rem; display: flex; align-items: center; gap: 8px;">
+                      <span style="color: var(--gold-primary);">🇬🇧</span> Cancellation Policy (English)
+                    </span>
+                    <span style="font-size: 0.8rem; color: var(--gold-primary); font-weight: 600;" id="countCancelEn">0 terms</span>
+                  </div>
+
+                  <div class="add-service-input-row" style="display: flex; gap: 8px; margin-bottom: 10px;">
+                    <input type="text" class="form-input" id="newCancelTermEnInput" placeholder="e.g. Free cancellation up to 14 days before trip" style="flex: 1;" dir="ltr" onkeydown="if(event.key==='Enter'){event.preventDefault();window.addAdminCancelTermEn();}">
+                    <button type="button" class="btn-add-service-item" id="btnAddCancelTermBtnEn" onclick="window.addAdminCancelTermEn()" style="white-space: nowrap; padding: 0 16px;">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="pointer-events: none;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <span style="pointer-events: none;">Add Term</span>
+                    </button>
+                  </div>
+
+                  <div class="admin-cancel-terms-list" id="adminCancelTermsListEn">
+                    <!-- Rendered dynamically via JS -->
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== FORM ACTIONS BAR ==================== -->
+          <div class="form-actions-bar dest-form-actions-bar" style="margin-top: 26px;">
+            <div class="dest-stage-actions">
+              <button type="button" class="btn-cancel-dest-stage" id="btnCancelEdit">
+                <span>إلغاء</span>
+              </button>
+              <button type="submit" class="btn-save-dest" id="btnSubmitOffer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="btnSubmitText">حفظ ونشر العرض</span>
+              </button>
+            </div>
           </div>
-
-        </section>
-
-        <!-- ==================== FORM ACTIONS BAR ==================== -->
-        <div class="form-actions-bar">
-          <button type="submit" class="btn-submit-offer" id="btnSubmitOffer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <span id="btnSubmitText">حفظ ونشر العرض</span>
-          </button>
-
-          <button type="button" class="btn-cancel-edit" id="btnCancelEdit">
-            إلغاء
-          </button>
-        </div>
 
         </form>
       </div> <!-- End admin-modal-scroll -->
 
     </div> <!-- End admin-modal-dialog -->
   </div> <!-- End admin-modal -->
+
+  <!-- ==================== ADD NEW FULL DESTINATION MODAL (إضافة واجهة وجهة متكاملة) ==================== -->
+  <div class="admin-modal" id="addDestinationModal" aria-hidden="true" role="dialog" aria-labelledby="addDestModalTitle">
+    <div class="admin-modal-backdrop" id="addDestModalBackdrop"></div>
+    <div class="admin-modal-dialog add-dest-modal-dialog">
+      <!-- Modal Close Button -->
+      <button type="button" class="btn-close-modal" id="btnCloseAddDestModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-compass">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="addDestModalTitle">إضافة وجهة جديدة متكاملة</h2>
+                <p class="card-header-sub" id="addDestModalSub">إنشاء واجهة وجهة كاملة مثل بالي وموريشيوس وزنجبار مع لوحة تحكم ببياناتها وفنادقها وجولاتها</p>
+              </div>
+            </div>
+            <span class="card-header-badge" id="addDestModeBadge">وجهة كاملة</span>
+          </div>
+
+          <form id="addDestinationForm" class="admin-offer-form" novalidate>
+            <input type="hidden" id="editingDestKey" value="">
+            
+            <!-- Container for Stage 1 Steps (1 through 9) -->
+            <div id="destBaseStepsWrap">
+            <!-- Step 1: Basic Information -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">١</div>
+                <div>
+                  <h3 class="form-step-title">البيانات الأساسية للوجهة</h3>
+                  <p class="form-step-sub">اسم الوجهة السياحية، الدولة أو الإقليم، وصورة الغلاف الرئيسية</p>
+                </div>
+              </div>
+              
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="newDestName">اسم الوجهة (عربي) *</label>
+                  <input type="text" class="form-input" id="newDestName" placeholder="مثال: المالديف" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newDestNameEn">اسم الوجهة (English)</label>
+                  <input type="text" class="form-input" id="newDestNameEn" placeholder="e.g. Maldives" dir="ltr">
+                </div>
+              </div>
+              <div class="form-row-2" style="margin-top: 10px;">
+                <div class="form-group">
+                  <label class="form-label" for="newDestRegion">الدولة أو الإقليم (عربي) *</label>
+                  <input type="text" class="form-input" id="newDestRegion" placeholder="مثال: المحيط الهندي" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newDestRegionEn">الدولة أو الإقليم (English)</label>
+                  <input type="text" class="form-input" id="newDestRegionEn" placeholder="e.g. Indian Ocean" dir="ltr">
+                </div>
+              </div>
+
+              <!-- Cover Image Selection & Upload -->
+              <div class="form-group" style="margin-top: 14px;">
+                <label class="form-label">صورة غلاف الوجهة</label>
+                <div class="new-dest-cover-selector">
+                  <div class="new-dest-cover-preview">
+                    <img src="assets/index/ocean-img.avif" id="newDestCoverImgPreview" alt="معاينة الغلاف">
+                  </div>
+                  <div class="new-dest-cover-controls">
+                    <input type="file" id="newDestCoverFileInput" accept="image/*" style="display:none;">
+                    <button type="button" class="btn-cover-action-alt" id="btnUploadNewDestCover">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                      <span>رفع صورة من الجهاز</span>
+                    </button>
+                    <span class="upload-hint">أبعاد الصورة الموصى بها: 1200×800 بكسل (JPG, WebP, AVIF)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Available Durations (Days and Nights Fields) -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٢</div>
+                <div>
+                  <h3 class="form-step-title">مدة الرحلة (الأيام والليالي)</h3>
+                  <p class="form-step-sub">أدخل عدد الأيام والليالي ثم اضغط إضافة مدة لإدراجها في قائمة مدد الرحلة</p>
+                </div>
+              </div>
+              
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="newDestDays">عدد الأيام</label>
+                  <input type="number" class="form-input" id="newDestDays" min="1" max="90" placeholder="مثال: 7" value="">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="newDestNights">عدد الليالي</label>
+                  <input type="number" class="form-input" id="newDestNights" min="0" max="90" placeholder="مثال: 6" value="">
+                </div>
+              </div>
+
+              <!-- Button to add more durations if desired + list of added durations -->
+              <div class="new-dest-duration-actions" style="margin-top: 10px;">
+                <button type="button" class="btn-label-action" id="btnAddExtraDestDuration">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>+ إضافة مدة</span>
+                </button>
+              </div>
+              <div class="custom-durations-pills-wrap" id="newDestDurationsPillsWrap" style="margin-top: 10px; display: none;"></div>
+            </div>
+
+            <!-- Step 3: Proposed Travel Dates & Flex -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٣</div>
+                <div>
+                  <h3 class="form-step-title">موعد السفر المقترح وخيار المرونة</h3>
+                  <p class="form-step-sub">تواريخ السفر الافتراضية مع إتاحة خيار المرونة للعميل</p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="newDestDateFrom" style="font-size: 0.78rem;">تاريخ الذهاب المقترح</label>
+                  <input type="date" class="form-input" id="newDestDateFrom" value="">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="newDestDateTo" style="font-size: 0.78rem;">تاريخ العودة المقترح</label>
+                  <input type="date" class="form-input" id="newDestDateTo" value="">
+                </div>
+              </div>
+
+              <div class="custom-toggle-box" style="margin-top: 14px;">
+                <div class="custom-toggle-info">
+                  <span class="toggle-title">أنا مرن في موعد السفر</span>
+                  <span class="toggle-desc">تفعيل ظهور خيار "أنا مرن في موعد السفر" للعميل في واجهة الحجز</span>
+                </div>
+                <label class="custom-switch-ui">
+                  <input type="checkbox" id="newDestAllowFlexToggle" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 4: Budget Tiers (مرونة إضافة وتعديل وحذف باقات) -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٤</div>
+                <div style="flex: 1;">
+                  <div class="form-label-with-action" style="margin: 0;">
+                    <div>
+                      <h3 class="form-step-title">مستوى الميزانية التقديرية للفرد (بالشيكل ₪)</h3>
+                      <p class="form-step-sub">حدد نطاق الأسعار التقديرية للفرد الواحد في كل باقة مع إمكانية إضافة أو حذف باقات</p>
+                    </div>
+                    <button type="button" class="btn-label-action" id="btnModalAddTier">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <span>إضافة باقة</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-tiers-grid" id="newDestTiersContainer" style="margin-top: 10px;">
+                <!-- Rendered dynamically via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Step 5: Passports Options -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٥</div>
+                <div style="flex: 1;">
+                  <div class="form-label-with-action" style="margin: 0;">
+                    <div>
+                      <h3 class="form-step-title">خيارات جوازات السفر المتاحة</h3>
+                      <p class="form-step-sub">قائمة جوازات السفر المعتمدة للعميل في هذه الوجهة</p>
+                    </div>
+                    <button type="button" class="btn-label-action" id="btnModalAddPassport">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      <span>إضافة جواز</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="custom-passports-list" id="newDestPassportsContainer">
+                <!-- Rendered dynamically -->
+              </div>
+
+              <!-- Toggle: تفعيل خيار "جواز سفر آخر" -->
+              <div class="custom-toggle-box" style="margin-top: 14px;">
+                <div class="custom-toggle-info">
+                  <span class="toggle-title">تفعيل خيار "جواز سفر آخر"</span>
+                  <span class="toggle-desc">السماح للعميل بكتابة نوع جواز سفر مخصص غير موجود ضمن الاختيارات</span>
+                </div>
+                <label class="custom-switch-ui">
+                  <input type="checkbox" id="newDestAllowOtherPassportToggle" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 6: Trip Variants (أنواع الرحلة للوجهة) -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٦</div>
+                <div style="flex: 1;">
+                  <div class="form-label-with-action" style="margin: 0;">
+                    <div>
+                      <h3 class="form-step-title">أنواع الرحلة للوجهة</h3>
+                      <p class="form-step-sub">القوالب المعروضة للعميل في واجهة صمم رحلتك (عائلية، استجمام، شهر عسل...)</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <button type="button" class="btn-label-action" id="btnModalAddNewVariant">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>إضافة نوع رحلة</span>
+                      </button>
+                      <button type="button" class="btn-delete-passport" id="btnModalClearAllVariants" title="حذف جميع أنواع الرحلات" style="display:none; padding: 4px 10px; font-size: 0.8rem;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <span>حذف الكل</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="custom-variants-grid modal-variants-grid" id="modalVariantsContainer">
+                <!-- Rendered dynamically via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Step 7: Accommodations & Hotels (مكان الإقامة والفنادق) -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٧</div>
+                <div style="flex: 1;">
+                  <div class="form-label-with-action" style="margin: 0;">
+                    <div>
+                      <h3 class="form-step-title">مكان الإقامة والفنادق المتاحة</h3>
+                      <p class="form-step-sub">الفنادق والمنتجعات المتاحة للعميل مع تصنيفها ومستوى باقة الميزانية</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <button type="button" class="btn-label-action" id="btnModalAddNewHotel">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>إضافة فندق أو منتجع</span>
+                      </button>
+                      <button type="button" class="btn-delete-passport" id="btnModalClearAllHotels" title="حذف جميع الفنادق المضافة" style="display:none; padding: 4px 10px; font-size: 0.8rem;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <span>حذف الكل</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="custom-hotels-grid modal-hotels-grid" id="modalHotelsContainer">
+                <!-- Rendered dynamically via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Step 8: Daily Tours & Activities (جدول الرحلات والفعاليات اليومية) -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٨</div>
+                <div style="flex: 1;">
+                  <div class="form-label-with-action" style="margin: 0;">
+                    <div>
+                      <h3 class="form-step-title">جدول الرحلات والفعاليات اليومية</h3>
+                      <p class="form-step-sub">الفعاليات والجولات اليومية المتاحة للعميل في جدول الأيام للاختيار أو الاستبدال</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <button type="button" class="btn-label-action" id="btnModalAddNewActivity">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <span>إضافة فعالية جديدة</span>
+                      </button>
+                      <button type="button" class="btn-delete-passport" id="btnModalClearAllActivities" title="حذف جميع الفعاليات المضافة" style="display:none; padding: 4px 10px; font-size: 0.8rem;">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        <span>حذف الكل</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="custom-activities-grid modal-activities-grid" id="modalActivitiesContainer">
+                <!-- Rendered dynamically via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Step 9: Program Notes (إجراءات الوصول والمغادرة - اليوم الأول والأخير) -->
+            <div class="form-step-group dest-step-card">
+              <div class="dest-step-card-header">
+                <div class="dest-step-badge">٩</div>
+                <div style="flex: 1;">
+                  <div class="form-label-with-action" style="margin: 0;">
+                    <div>
+                      <h3 class="form-step-title">إجراءات الوصول والمغادرة (اليوم الأول والأخير)</h3>
+                      <p class="form-step-sub">النصوص المعروضة للعميل في بداية ونهاية جدول الرحلة تلقائياً</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="custom-program-notes-grid" id="modalProgramNotesGrid" style="margin-top: 12px;">
+                <div class="program-note-box">
+                  <div class="program-note-header">
+                    <span class="program-step-badge">اليوم 1</span>
+                    <button type="button" class="btn-edit-program-note" id="btnModalEditArrivalNote" onclick="window.openProgramNoteModal('first', 'newDestModal')" title="تعديل نص إجراءات الوصول">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                      <span>تعديل</span>
+                    </button>
+                  </div>
+                  <div class="program-note-body">
+                    <h4 class="program-note-title" id="modalProgramFirstTitle">الوصول</h4>
+                    <div class="program-note-sub-en" id="modalProgramFirstTitleEn" dir="ltr"></div>
+                    <div class="program-note-desc-block">
+                      <p class="program-note-desc" id="modalProgramFirstDesc">الاستقبال في المطار والنقل إلى الفندق بسيارة خاصة.</p>
+                      <p class="program-note-desc-en" id="modalProgramFirstDescEn" dir="ltr"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="program-note-box">
+                  <div class="program-note-header">
+                    <span class="program-step-badge">اليوم الأخير</span>
+                    <button type="button" class="btn-edit-program-note" id="btnModalEditDepartureNote" onclick="window.openProgramNoteModal('last', 'newDestModal')" title="تعديل نص إجراءات المغادرة">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                      <span>تعديل</span>
+                    </button>
+                  </div>
+                  <div class="program-note-body">
+                    <h4 class="program-note-title" id="modalProgramLastTitle">العودة إلى الوطن</h4>
+                    <div class="program-note-sub-en" id="modalProgramLastTitleEn" dir="ltr"></div>
+                    <div class="program-note-desc-block">
+                      <p class="program-note-desc" id="modalProgramLastDesc">التوصيل من الفندق إلى المطار للعودة إلى الوطن.</p>
+                      <p class="program-note-desc-en" id="modalProgramLastDescEn" dir="ltr"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div> <!-- /#destBaseStepsWrap -->
+
+            <!-- ==================== STEP 10: إعدادات البرنامج المقترح (الإقامة والرحلات) ==================== -->
+            <div class="form-group-offer suggested-stage-wrap" id="step10SuggestedGroup" hidden>
+              
+              <!-- بطاقة أ: أماكن الإقامة للبرنامج المقترح -->
+              <div class="dest-step-card suggested-program-subgroup">
+                <div class="dest-step-card-header">
+                  <div class="dest-step-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M21 18v-5a3 3 0 0 0-3-3h-8v6M3 15h18M7 12.5a1.8 1.8 0 1 0 0-.01"/></svg>
+                  </div>
+                  <div style="flex: 1;">
+                    <h3 class="form-step-title">أماكن الإقامة للبرنامج المقترح (حسب كل باقة)</h3>
+                    <p class="form-step-sub">حدد الفنادق أو المنتجعات التي ستظهر للعميل في البرنامج المقترح لكل باقة ميزانية</p>
+                  </div>
+                </div>
+
+                <div id="modalSuggestedTiersHotelsContainer" class="suggested-tiers-hotels-list">
+                  <!-- Rendered dynamically via JavaScript -->
+                </div>
+              </div>
+
+              <!-- بطاقة ب: جدول الرحلات والفعاليات اليومية للبرنامج المقترح -->
+              <div class="dest-step-card suggested-program-subgroup" style="margin-top: 20px;">
+                <div class="dest-step-card-header">
+                  <div class="dest-step-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  </div>
+                  <div style="flex: 1;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                      <div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                          <h3 class="form-step-title" style="margin: 0;">جدول الرحلات والفعاليات اليومية للبرنامج المقترح</h3>
+                          <span class="suggested-acts-count-badge" id="modalSuggestedActsCountBadge">٠ رحلات مختارة</span>
+                        </div>
+                        <p class="form-step-sub" style="margin-top: 4px;">حدد الفعاليات والجولات المضمنة ورتب تسلسلها يوماً بيوم</p>
+                      </div>
+                      <div class="suggested-acts-quick-actions" style="display: flex; gap: 8px;">
+                        <button type="button" class="btn-label-action" id="btnModalSelectAllSuggestedActs" style="font-size: 0.82rem; padding: 5px 12px;">تحديد الكل</button>
+                        <button type="button" class="btn-label-action" id="btnModalDeselectAllSuggestedActs" style="font-size: 0.82rem; padding: 5px 12px;">إلغاء التحديد</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="modalSuggestedActsContainer" class="suggested-acts-checklist-grid">
+                  <!-- Rendered dynamically via JavaScript -->
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Template Notice -->
+            <div class="template-prefill-box">
+              <div class="template-box-icon">✨</div>
+              <div>
+                <strong>إنشاء وتخصيص الوجهة من الصفر</strong>
+                <p>يتم حفظ جميع الباقات والفنادق والفعاليات والجوازات التي تدخلها هنا مباشرة لتصبح جاهزة وفورية لعملائك.</p>
+              </div>
+            </div>
+
+            <div class="form-actions-bar dest-form-actions-bar">
+              <!-- المرحلة 1: أزرار بيانات الوجهة (خطوات 1 إلى 9) -->
+              <div class="dest-stage-actions" id="destStage1Actions">
+                <button type="button" class="btn-cancel-dest-stage" id="btnCancelAddDestModal">
+                  <span>إلغاء</span>
+                </button>
+                <button type="button" class="btn-proceed-stage" id="btnProceedToSuggestedProgram">
+                  <span>الانتقال إلى إعداد البرنامج المقترح</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- المرحلة 2: أزرار البرنامج المقترح (الإقامة والرحلات) -->
+              <div class="dest-stage-actions" id="destStage2Actions" style="display: none;">
+                <div class="dest-stage2-left-actions">
+                  <button type="button" class="btn-cancel-dest-stage" id="btnCancelAddDestModal2">
+                    <span>إلغاء</span>
+                  </button>
+                  <button type="button" class="btn-back-stage" id="btnBackToDestinationData">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>العودة إلى بيانات الوجهة</span>
+                  </button>
+                </div>
+                <button type="submit" class="btn-save-dest" id="btnCreateFullDestination">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span id="btnCreateDestText">حفظ التعديلات على الوجهة</span>
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SUGGESTED HOTEL PICKER MODAL ==================== -->
+  <div class="admin-modal" id="suggestedHotelPickerModal" aria-hidden="true" role="dialog" aria-labelledby="suggestedHotelPickerTitle" style="z-index: 100080;">
+    <div class="admin-modal-backdrop" id="suggestedHotelPickerBackdrop"></div>
+    <div class="admin-modal-dialog admin-modal-dialog-sm">
+      <button type="button" class="btn-close-modal" id="btnCloseSuggestedHotelPicker" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="admin-modal-scroll" style="padding: 26px 28px;">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header" style="margin-bottom: 18px;">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-star">★</div>
+              <div>
+                <h2 class="card-header-title" id="suggestedHotelPickerTitle">إضافة مكان للبرنامج المقترح</h2>
+                <p class="card-header-sub">حدد مكانًا أو أكثر ليظهر للعميل داخل هذه الباقة.</p>
+              </div>
+            </div>
+          </div>
+          <div id="suggestedHotelPickerList" class="suggested-hotel-picker-list"></div>
+          <div class="form-actions-bar" style="margin-top: 20px;">
+            <button type="button" class="btn-submit-offer" id="btnApplySuggestedHotels">إضافة الأماكن المحددة</button>
+            <button type="button" class="btn-cancel-edit" id="btnCancelSuggestedHotelPicker">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOTEL / ACCOMMODATION MODAL (إضافة وتعديل مكان الإقامة والفندق) ==================== -->
+  <div class="admin-modal" id="hotelFormModal" aria-hidden="true" role="dialog" aria-labelledby="hotelFormModalTitle">
+    <div class="admin-modal-backdrop" id="hotelFormModalBackdrop"></div>
+    <div class="admin-modal-dialog">
+      <!-- Modal Close Button -->
+      <button type="button" class="btn-close-modal" id="btnCloseHotelModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-star">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18V7M21 18v-5a3 3 0 0 0-3-3h-8v6M3 15h18M7 12.5a1.8 1.8 0 1 0 0-.01"></path>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="hotelFormModalTitle">إضافة فندق أو منتجع جديد</h2>
+                <p class="card-header-sub">بيانات مكان الإقامة المتوافقة مع واجهة العميل (التصنيف، النجوم، أنواع الغرف، والمميزات)</p>
+              </div>
+            </div>
+            <span class="card-header-badge">مكان الإقامة</span>
+          </div>
+
+          <form id="hotelFormModalForm" class="admin-offer-form">
+            <input type="hidden" id="hotelFormContext" value="destination">
+            <input type="hidden" id="hotelFormEditId" value="">
+            <input type="hidden" id="hotelFormEditIndex" value="-1">
+
+            <div class="card-fields-body">
+              <!-- Field 1: Name (Arabic & English) -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="hotelFormName">اسم الفندق أو المنتجع (عربي) *</label>
+                  <input type="text" class="form-input" id="hotelFormName" placeholder="مثال: فندق أيانا بالي" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hotelFormNameEn">اسم الفندق (English)</label>
+                  <input type="text" class="form-input" id="hotelFormNameEn" placeholder="e.g. AYANA Resort Bali" dir="ltr">
+                </div>
+              </div>
+
+              <!-- Row 1: Type & Stars -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="hotelFormType">التصنيف أو النوع (فندق، منتجع، فيلا...) *</label>
+                  <select class="form-select" id="hotelFormType" required>
+                    <option value="" disabled selected>اختر نوع أو تصنيف مكان الإقامة...</option>
+                    <option value="hotel">فندق (Hotel)</option>
+                    <option value="resort">منتجع (Resort)</option>
+                    <option value="villa">فيلا خاصة (Private Villa)</option>
+                    <option value="chalet">شاليه (Chalet)</option>
+                    <option value="apartments">شقق فندقية (Hotel Apartments)</option>
+                    <option value="bungalow">أكواخ / بنغالو (Bungalow)</option>
+                    <option value="lodge">نزل ريفي / كوخ جبلي (Lodge)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">تقييم الفندق *</label>
+                  <div class="star-rating-picker" id="hotelModalStarPicker" role="radiogroup" aria-label="اختيار عدد نجوم الفندق" style="min-height: 46px; align-items: center;">
+                    <button type="button" class="star-btn active" data-rating="1" aria-label="نجمة واحدة">★</button>
+                    <button type="button" class="star-btn active" data-rating="2" aria-label="نجمتان">★</button>
+                    <button type="button" class="star-btn active" data-rating="3" aria-label="3 نجوم">★</button>
+                    <button type="button" class="star-btn active" data-rating="4" aria-label="4 نجوم">★</button>
+                    <button type="button" class="star-btn active" data-rating="5" aria-label="5 نجوم">★</button>
+                    <span class="star-count-label" id="hotelModalStarCountLabel">5 نجوم</span>
+                  </div>
+                  <input type="hidden" id="hotelFormStars" value="5">
+                </div>
+              </div>
+
+              <!-- Row 2: Area (Arabic & English) & Tier -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="hotelFormArea">المنطقة أو الحي (عربي) *</label>
+                  <input type="text" class="form-input" id="hotelFormArea" placeholder="مثال: بورت لويس، جيمباران، أوبود" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="hotelFormAreaEn">المنطقة أو الحي (English)</label>
+                  <input type="text" class="form-input" id="hotelFormAreaEn" placeholder="e.g. Jimbaran, Ubud" dir="ltr">
+                </div>
+              </div>
+                <div class="form-group">
+                  <label class="form-label" for="hotelFormTier">ربط بمستوى الميزانية (شارة المستوى بالواجهة)</label>
+                  <select class="form-select" id="hotelFormTier">
+                    <option value="eco">مستوى اقتصادي</option>
+                    <option value="mid">مستوى متوسط</option>
+                    <option value="lux">مستوى فاخر</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Field 3: Rooms (Managed with Add Button & Sub-Modal) -->
+              <div class="form-group" style="margin-top: 14px;">
+                <div class="form-label-with-action">
+                  <label class="form-label">أنواع الغرف المتاحة للعميل *</label>
+                  <button type="button" class="btn-label-action" id="btnAddHotelRoom">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>إضافة نوع غرفة</span>
+                  </button>
+                </div>
+                
+                <div class="variant-bullets-manager" id="hotelRoomsList">
+                  <!-- Rendered dynamically via JavaScript -->
+                </div>
+                <span class="field-hint" style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;display:block;">تظهر هذه الخيارات في قائمة (نوع الغرفة) المنسدلة للعميل عند اختيار هذا الفندق</span>
+              </div>
+
+              <!-- Field 4: Features / Highlights with Add Button & Popup Modal -->
+              <div class="form-group" style="margin-top: 14px;">
+                <div class="form-label-with-action">
+                  <label class="form-label">المميزات والخدمات البارزة</label>
+                  <button type="button" class="btn-label-action" id="btnAddHotelFeature">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>إضافة ميزة</span>
+                  </button>
+                </div>
+                
+                <div class="variant-bullets-manager" id="hotelFeaturesList">
+                  <!-- Rendered dynamically via JavaScript -->
+                </div>
+              </div>
+
+              <!-- Field 5: صور الفندق المتعددة -->
+              <div class="form-group">
+                <div class="form-label-with-action">
+                  <label class="form-label">صور الفندق أو المنتجع (يمكن اختيار صور متعددة معاً)</label>
+                  <button type="button" class="btn-label-action" id="btnUploadHotelImg">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>إضافة صور</span>
+                  </button>
+                </div>
+                <div class="dashed-upload-box" id="hotelFormUploadBox" tabindex="0" role="button" aria-label="اضغط لإضافة صور الفندق">
+                  <input type="file" id="hotelFormFileInput" accept="image/*" multiple class="file-hidden-input">
+                  <div class="upload-box-content">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span class="upload-text">اضغط لاختيار صور من جهازك (يمكن تحديد عدة صور معاً)</span>
+                  </div>
+                </div>
+                <div class="hotel-thumbnails-grid" id="hotelFormThumbnailsGrid"></div>
+              </div>
+            </div>
+
+            <!-- Modal Actions -->
+            <div class="form-actions-bar" style="margin-top: 24px;">
+              <button type="submit" class="btn-submit-offer" id="btnSaveHotelSubmit">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="btnSaveHotelText">حفظ الفندق</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelHotelModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM TRIP ITEM MODAL (POPUP FOR HOTELS, ACTIVITIES, VARIANTS) ==================== -->
+  <div class="admin-modal" id="customItemModal" aria-hidden="true" role="dialog" aria-labelledby="customModalTitle">
+    <div class="admin-modal-backdrop" id="customModalBackdrop"></div>
+    <div class="admin-modal-dialog">
+      <!-- Modal Close Button -->
+      <button type="button" class="btn-close-modal" id="btnCloseCustomModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-star" id="customModalIconBadge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <h2 class="card-header-title" id="customModalTitle">تعديل بيانات العنصر</h2>
+            </div>
+            <span class="card-header-badge" id="customModalTypeBadge">صمّم رحلتك</span>
+          </div>
+
+          <form id="customItemForm" class="admin-offer-form">
+            <input type="hidden" id="customItemFormType" value="activity">
+            <input type="hidden" id="customItemFormId" value="">
+            <input type="hidden" id="customItemFormContext" value="destination">
+            <input type="hidden" id="customItemFormEditIndex" value="-1">
+
+            <div class="card-fields-body" id="customModalDynamicFields">
+              <!-- Dynamically populated or default inputs -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="customItemInputName">الاسم / العنوان (عربي) *</label>
+                  <input type="text" class="form-input" id="customItemInputName" placeholder="مثال: جولة جزيرة نوسا بينيدا أو سفاري بالي" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="customItemInputNameEn">الاسم / العنوان (English)</label>
+                  <input type="text" class="form-input" id="customItemInputNameEn" placeholder="e.g. Nusa Penida Island Tour" dir="ltr">
+                </div>
+              </div>
+
+              <div class="form-row-2" style="margin-top: 10px;">
+                <div class="form-group">
+                  <label class="form-label" for="customItemInputCategory">التصنيف أو النوع (عربي)</label>
+                  <input type="text" class="form-input" id="customItemInputCategory" placeholder="مثال: جولة سياحية، نشاط بحري، مغامرة...">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="customItemInputCategoryEn">التصنيف أو النوع (English)</label>
+                  <input type="text" class="form-input" id="customItemInputCategoryEn" placeholder="e.g. Sightseeing, Adventure..." dir="ltr">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 14px;">
+                <div class="form-label-with-action">
+                  <label class="form-label">الوصف أو المميزات والبنود المشمولة</label>
+                  <button type="button" class="btn-label-action" id="btnAddCustomItemFeature">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>إضافة ميزة</span>
+                  </button>
+                </div>
+                
+                <div class="variant-bullets-manager" id="customItemFeaturesList">
+                  <!-- Rendered dynamically via JavaScript -->
+                </div>
+                <input type="hidden" id="customItemInputDesc" value="">
+              </div>
+
+              <!-- Field: صور الفعالية أو الجولة المتعددة -->
+              <div class="form-group">
+                <div class="form-label-with-action">
+                  <label class="form-label" id="customModalImgLabel">صور الفعالية أو الجولة (يمكن اختيار صور متعددة معاً)</label>
+                  <button type="button" class="btn-label-action" id="btnUploadModalImg">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>إضافة صور</span>
+                  </button>
+                </div>
+                <div class="dashed-upload-box" id="customModalUploadBox" tabindex="0" role="button" aria-label="اضغط لإضافة صور العنصر">
+                  <input type="file" id="customModalFileInput" accept="image/*" multiple class="file-hidden-input">
+                  <div class="upload-box-content">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="upload-icon">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <span class="upload-text">اضغط لاختيار صور من جهازك (يمكن تحديد عدة صور معاً)</span>
+                  </div>
+                </div>
+                <div class="hotel-thumbnails-grid" id="customModalThumbnailsGrid"></div>
+              </div>
+            </div>
+
+            <div class="form-actions-bar">
+              <button type="submit" class="btn-submit-offer" id="btnSaveCustomItem">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>حفظ التعديلات (معاينة)</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelCustomModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DURATION MODAL (POPUP FOR ADDING TRIP DURATION) ==================== -->
+  <div class="admin-modal" id="durationModal" aria-hidden="true" role="dialog" aria-labelledby="durationModalTitle">
+    <div class="admin-modal-backdrop" id="durationModalBackdrop"></div>
+    <div class="admin-modal-dialog admin-modal-dialog-sm">
+      <button type="button" class="btn-close-modal" id="btnCloseDurationModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll" style="padding: 26px 28px;">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header" style="margin-bottom: 20px;">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-step">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="durationModalTitle" style="font-size: 1.15rem; margin-bottom: 3px;">إضافة مدة رحلة جديدة</h2>
+                <span class="form-step-sub" style="font-size: 0.8rem; color: var(--text-muted); display: block;">حدد عدد الأيام والليالي المتاحة لهذه الوجهة</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="durationModalForm" class="admin-offer-form">
+            <div class="card-fields-body">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="durationModalDays">عدد الأيام</label>
+                  <input type="number" min="1" max="99" class="form-input" id="durationModalDays" placeholder="مثال: 9" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="durationModalNights">عدد الليالي</label>
+                  <input type="number" min="0" max="99" class="form-input" id="durationModalNights" placeholder="مثال: 8" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions-bar" style="margin-top: 22px;">
+              <button type="submit" class="btn-submit-offer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>إضافة المدة</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelDurationModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROGRAM NOTE MODAL (تعديل نص إجراءات الوصول أو المغادرة) ==================== -->
+  <div class="admin-modal" id="programNoteModal" aria-hidden="true" role="dialog" aria-labelledby="programNoteModalTitle" style="z-index: 100050;">
+    <div class="admin-modal-backdrop" id="programNoteModalBackdrop"></div>
+    <div class="admin-modal-dialog admin-modal-dialog-sm">
+      <button type="button" class="btn-close-modal" id="btnCloseProgramNoteModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll" style="padding: 26px 28px;">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header" style="margin-bottom: 20px;">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-flight" id="programNoteModalIconWrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"></path>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="programNoteModalTitle" style="font-size: 1.15rem; margin-bottom: 3px;">تعديل نص الوصول</h2>
+                <span class="form-step-sub" id="programNoteModalSubtitle" style="font-size: 0.8rem; color: var(--text-muted); display: block;">تعديل العنوان والتفاصيل المعروضة للعميل في جدول الرحلة</span>
+              </div>
+            </div>
+            <span class="card-header-badge" id="programNoteModalBadge">اليوم 1</span>
+          </div>
+
+          <form id="programNoteModalForm" class="admin-offer-form">
+            <input type="hidden" id="programNoteTargetType" value="first">
+            <input type="hidden" id="programNoteContext" value="destination">
+
+            <div class="card-fields-body">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="programNoteInputTitle" id="programNoteLabelTitle">العنوان الرئيسي (بالعربية) *</label>
+                  <input type="text" class="form-input" id="programNoteInputTitle" placeholder="مثال: الوصول إلى بالي" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="programNoteInputTitleEn" id="programNoteLabelTitleEn">العنوان الرئيسي (English)</label>
+                  <input type="text" class="form-input" id="programNoteInputTitleEn" placeholder="e.g. Arrival in Bali" dir="ltr">
+                </div>
+              </div>
+
+              <div class="form-row-2" style="margin-bottom: 0;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="programNoteInputDesc" id="programNoteLabelDesc">نص الإجراءات والتفاصيل (بالعربية) *</label>
+                  <textarea class="form-input" id="programNoteInputDesc" rows="3" placeholder="مثال: الاستقبال في المطار والنقل إلى الفندق بسيارة خاصة..." style="resize: vertical; min-height: 85px;" required></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="programNoteInputDescEn" id="programNoteLabelDescEn">نص الإجراءات والتفاصيل (English)</label>
+                  <textarea class="form-input" id="programNoteInputDescEn" rows="3" placeholder="e.g. Airport reception and private transfer to the hotel..." style="resize: vertical; min-height: 85px;" dir="ltr"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions-bar" style="margin-top: 22px;">
+              <button type="submit" class="btn-submit-offer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="btnSaveProgramNoteText">حفظ التعديلات</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelProgramNoteModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PASSPORT MODAL (POPUP FOR ADDING PASSPORT TYPE) ==================== -->
+  <div class="admin-modal" id="passportModal" aria-hidden="true" role="dialog" aria-labelledby="passportModalTitle">
+    <div class="admin-modal-backdrop" id="passportModalBackdrop"></div>
+    <div class="admin-modal-dialog admin-modal-dialog-sm">
+      <button type="button" class="btn-close-modal" id="btnClosePassportModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll" style="padding: 26px 28px;">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header" style="margin-bottom: 20px;">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-step">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="passportModalTitle" style="font-size: 1.15rem; margin-bottom: 3px;">إضافة نوع جواز سفر</h2>
+                <span class="form-step-sub" style="font-size: 0.8rem; color: var(--text-muted); display: block;">أدخل مسمى وثيقة السفر المعتمدة للعملاء في هذه الوجهة</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="passportModalForm" class="admin-offer-form">
+            <input type="hidden" id="passportModalContext" value="card1">
+            <div class="card-fields-body">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="passportModalName">اسم نوع جواز السفر (عربي) *</label>
+                  <input type="text" class="form-input" id="passportModalName" placeholder="مثال: جواز سفر فلسطيني أو أردني" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="passportModalNameEn">اسم نوع الجواز (English)</label>
+                  <input type="text" class="form-input" id="passportModalNameEn" placeholder="e.g. Jordanian Passport + Laissez-Passer" dir="ltr">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions-bar" style="margin-top: 22px;">
+              <button type="submit" class="btn-submit-offer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <span>إضافة الجواز</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelPassportModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TIER MODAL (POPUP FOR ADDING / EDITING BUDGET TIERS) ==================== -->
+  <div class="admin-modal" id="tierModal" aria-hidden="true" role="dialog" aria-labelledby="tierModalTitle">
+    <div class="admin-modal-backdrop" id="tierModalBackdrop"></div>
+    <div class="admin-modal-dialog admin-modal-dialog-sm">
+      <button type="button" class="btn-close-modal" id="btnCloseTierModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll" style="padding: 26px 28px;">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header" style="margin-bottom: 20px;">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-step">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="tierModalTitle" style="font-size: 1.15rem; margin-bottom: 3px;">إضافة باقة ميزانية</h2>
+                <span class="form-step-sub" style="font-size: 0.8rem; color: var(--text-muted); display: block;">حدد اسم الباقة ونطاق الأسعار للشخص الواحد</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="tierModalForm" class="admin-offer-form">
+            <input type="hidden" id="tierModalEditIndex" value="-1">
+            <input type="hidden" id="tierModalContext" value="card1">
+            <div class="card-fields-body">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="tierModalName">اسم الباقة (عربي) *</label>
+                  <input type="text" class="form-input" id="tierModalName" placeholder="مثال: عادي، برو، اقتصادي، فاخر" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="tierModalNameEn">اسم الباقة (English)</label>
+                  <input type="text" class="form-input" id="tierModalNameEn" placeholder="e.g. Standard, Pro, Economy" dir="ltr">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="tierModalMin">الحد الأدنى للسعر (من ₪)</label>
+                  <input type="number" min="0" step="50" class="form-input" id="tierModalMin" placeholder="مثال: 6000" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="tierModalMax">الحد الأقصى للسعر (إلى ₪)</label>
+                  <input type="number" min="0" step="50" class="form-input" id="tierModalMax" placeholder="مثال: 8000" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions-bar" style="margin-top: 22px;">
+              <button type="submit" class="btn-submit-offer" id="btnSubmitTierModal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span id="tierModalSubmitText">حفظ الباقة</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelTierModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TRIP VARIANT MODAL (تعديل وإضافة نوع الرحلة مع المميزات) ==================== -->
+  <div class="admin-modal" id="variantModal" aria-hidden="true" role="dialog" aria-labelledby="variantModalTitle">
+    <div class="admin-modal-backdrop" id="variantModalBackdrop"></div>
+    <div class="admin-modal-dialog variant-modal-dialog">
+      <!-- Modal Close Button -->
+      <button type="button" class="btn-close-modal" id="btnCloseVariantModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll variant-modal-scroll">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-variant">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="variantModalTitle">إضافة نوع رحلة جديد</h2>
+                <p class="card-header-sub">تخصيص القوالب المعروضة للعميل في واجهة صمم رحلتك (العنوان، الشارات، والمميزات)</p>
+              </div>
+            </div>
+            <span class="card-header-badge">أنواع الرحلة</span>
+          </div>
+
+          <form id="variantModalForm" class="admin-offer-form">
+            <input type="hidden" id="variantModalContext" value="card2">
+            <input type="hidden" id="variantModalEditId" value="">
+            <input type="hidden" id="variantModalEditIndex" value="-1">
+
+            <div class="card-fields-body">
+              <!-- Field 1: Title (Arabic & English) -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="variantModalTitleInput">عنوان نوع الرحلة (عربي) *</label>
+                  <input type="text" class="form-input" id="variantModalTitleInput" placeholder="مثال: بالي فقط، أو بالي + جزر جيلي" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="variantModalTitleEnInput">عنوان نوع الرحلة (English)</label>
+                  <input type="text" class="form-input" id="variantModalTitleEnInput" placeholder="e.g. Bali Only, or Bali + Gili Islands" dir="ltr">
+                </div>
+              </div>
+
+              <!-- Field 2 & 3: Tag & Label (Arabic & English) -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="variantModalTagInput">شارة نوع الرحلة (التاج العلوي - عربي)</label>
+                  <input type="text" class="form-input" id="variantModalTagInput" placeholder="مثال: مرونة أكبر، مميزة، باقة عادية">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="variantModalTagEnInput">شارة نوع الرحلة (English)</label>
+                  <input type="text" class="form-input" id="variantModalTagEnInput" placeholder="e.g. Featured, Standard, Adventure" dir="ltr">
+                </div>
+              </div>
+              <div class="form-row-2" style="margin-top: 10px;">
+                <div class="form-group">
+                  <label class="form-label" for="variantModalLabelInput">شارة توضيحية إضافية (عربي)</label>
+                  <input type="text" class="form-input" id="variantModalLabelInput" placeholder="مثال: أهرامات، سياحة ترفيهية، الأكثر طلباً">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="variantModalLabelEnInput">شارة توضيحية إضافية (English)</label>
+                  <input type="text" class="form-input" id="variantModalLabelEnInput" placeholder="e.g. Pyramids, Leisure, Popular" dir="ltr">
+                </div>
+              </div>
+
+              <!-- Field 4: Bullets / Features list with Add Button -->
+              <div class="form-group" style="margin-top: 14px;">
+                <div class="form-label-with-action">
+                  <label class="form-label">المميزات والبنود المشمولة</label>
+                  <button type="button" class="btn-label-action" id="btnAddVariantBullet">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>إضافة ميزة</span>
+                  </button>
+                </div>
+                
+                <div class="variant-bullets-manager" id="variantBulletsList">
+                  <!-- Rendered dynamically via JavaScript -->
+                </div>
+              </div>
+
+              <!-- Field: البرنامج الثابت المشمول (مثل سفاري) -->
+              <div class="form-group fixed-program-admin-panel" style="margin-top: 18px; padding: 18px 20px; background: linear-gradient(180deg, rgba(16, 28, 45, 0.82) 0%, rgba(10, 18, 30, 0.92) 100%); border: 1px solid rgba(223, 180, 110, 0.32); border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 8px;">
+                  <div>
+                    <label class="form-label" style="margin-bottom: 3px; font-weight: 800; color: var(--gold-primary); font-size: 0.96rem;">تضمين برنامج ثابت / سفاري محجوز الأيام</label>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); display: block; line-height: 1.45;">عند التفعيل، يتم حجز وتثبيت أيام محددة للعميل (مثل جولات ومبيت السفاري) ويقفل اختيار الرحلات فيها</span>
+                  </div>
+                  <label class="custom-switch-ui" style="margin-inline-start: auto; flex-shrink: 0;" title="تفعيل أو تعطيل البرنامج الثابت">
+                    <input type="checkbox" id="variantModalFixedToggle">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div id="variantFixedConfigContainer" style="display: none; padding-top: 14px; border-top: 1px dashed rgba(223, 180, 110, 0.2);">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label" for="variantFixedStartDay">يبدأ البرنامج من اليوم رقم</label>
+                      <input type="number" min="2" max="30" class="form-input" id="variantFixedStartDay" value="2" placeholder="مثال: 2 (بعد يوم الوصول)">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="variantFixedNights">عدد الأيام المخصصة للبرنامج</label>
+                      <input type="number" min="1" max="15" class="form-input" id="variantFixedNights" value="2" placeholder="مثال: 2">
+                    </div>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label class="form-label" for="variantFixedProgTitle">عنوان البرنامج (عربي)</label>
+                      <input type="text" class="form-input" id="variantFixedProgTitle" placeholder="مثال: سفاري تنزانيا - محمية سيرينغيتي">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="variantFixedProgTitleEn">عنوان البرنامج (English)</label>
+                      <input type="text" class="form-input" id="variantFixedProgTitleEn" placeholder="e.g. Tanzania Safari - Serengeti" dir="ltr">
+                    </div>
+                  </div>
+
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">تفاصيل كل يوم في البرنامج (تظهر للعميل بدلاً من قائمة الرحلات):</label>
+                    <div id="variantFixedDaysListContainer" style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+                      <!-- Populated dynamically via JS based on variantFixedNights -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Field 5: Cover Image -->
+              <div class="form-group" style="margin-top: 14px;">
+                <label class="form-label">صورة نوع الرحلة</label>
+                <div class="custom-modal-img-preview-box">
+                  <img src="" alt="صورة نوع الرحلة" id="variantModalImgPreview" class="modal-thumb-preview" style="display: none;">
+                  <div class="modal-thumb-empty-placeholder" id="variantModalImgPlaceholder">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    <span>لم يتم اختيار صورة</span>
+                  </div>
+                  <div class="modal-img-btns">
+                    <input type="file" id="variantModalFileInput" accept="image/*" style="display:none;">
+                    <button type="button" class="btn-cover-action-alt" id="btnUploadVariantImg">رفع صورة جديدة</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Action Buttons -->
+            <div class="form-actions-bar" style="margin-top: 24px;">
+              <button type="submit" class="btn-submit-offer" id="btnSaveVariantModal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="btnSaveVariantText">حفظ نوع الرحلة</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelVariantModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BULLET / FEATURE MODAL (نافذة منبثقة لإضافة أو تعديل الميزة) ==================== -->
+  <div class="admin-modal" id="variantBulletModal" aria-hidden="true" role="dialog" aria-labelledby="variantBulletModalTitle" style="z-index: 100050;">
+    <div class="admin-modal-backdrop" id="variantBulletModalBackdrop"></div>
+    <div class="admin-modal-dialog admin-modal-dialog-sm">
+      <button type="button" class="btn-close-modal" id="btnCloseVariantBulletModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll" style="padding: 26px 28px;">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header" style="margin-bottom: 20px;">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-step">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="variantBulletModalTitle" style="font-size: 1.15rem; margin-bottom: 3px;">إضافة ميزة للرحلة</h2>
+                <span class="form-step-sub" style="font-size: 0.8rem; color: var(--text-muted); display: block;">أدخل نص الميزة المشمولة الذي سيظهر للعميل بعلامة (✓)</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="variantBulletModalForm" class="admin-offer-form">
+            <input type="hidden" id="variantBulletModalContext" value="variant">
+            <input type="hidden" id="variantBulletModalEditIdx" value="-1">
+            <div class="card-fields-body">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="variantBulletTextInput">نص الميزة أو البند (عربي) *</label>
+                  <input type="text" class="form-input" id="variantBulletTextInput" placeholder="مثال: طيران + فندق + نقل VIP من وإلى المطار" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="variantBulletTextInputEn">نص الميزة (English)</label>
+                  <input type="text" class="form-input" id="variantBulletTextInputEn" placeholder="e.g. Flight + Hotel + VIP Airport Transfers" dir="ltr">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions-bar" style="margin-top: 22px;">
+              <button type="submit" class="btn-submit-offer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span id="btnSaveBulletText">حفظ الميزة</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="btnCancelVariantBulletModal">إلغاء</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER DETAILS MODAL (نافذة عرض تفاصيل الطلب الكاملة) ==================== -->
+  <div class="admin-modal" id="orderDetailsModal" aria-hidden="true" role="dialog" aria-labelledby="orderDetailsModalTitle" style="z-index: 100060;">
+    <div class="admin-modal-backdrop" id="orderDetailsModalBackdrop"></div>
+    <div class="admin-modal-dialog" style="max-width: 920px;">
+      <button type="button" class="btn-close-modal" id="btnCloseOrderDetailsModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll" id="orderDetailsModalContent" style="padding: 28px 32px;">
+        <!-- Populated dynamically via openOrderDetailsModal() in admin.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FAQ DESTINATION & QUESTIONS MODAL (نافذة إضافة وتعديل الواجهة والأسئلة) ==================== -->
+  <div class="admin-modal" id="faqDestModal" aria-hidden="true" role="dialog" aria-labelledby="faqDestModalTitle" style="z-index: 100060;">
+    <div class="admin-modal-backdrop" id="faqDestModalBackdrop"></div>
+    <div class="admin-modal-dialog" style="max-width: 860px; width: 95%;">
+      <button type="button" class="btn-close-modal" id="btnCloseFaqDestModal" aria-label="إغلاق النافذة">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="admin-modal-scroll" style="padding: 28px 32px;">
+        <div class="custom-modal-content-wrap">
+          <div class="section-card-header" style="margin-bottom: 20px;">
+            <div class="card-header-right">
+              <div class="badge-icon-circle badge-compass">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              </div>
+              <div>
+                <h2 class="card-header-title" id="faqDestModalTitle" style="font-size: 1.25rem; margin-bottom: 3px;">إضافة واجهة جديدة وأسئلتها</h2>
+                <span class="form-step-sub" id="faqDestModalSubtitle" style="font-size: 0.82rem; color: var(--text-muted); display: block;">التحكم في بيانات الواجهة والأسئلة الشائعة الخاصة بها</span>
+              </div>
+            </div>
+            <span class="card-header-badge" id="faqDestModalBadge">الأسئلة الشائعة</span>
+          </div>
+
+          <form id="faqDestModalForm" class="admin-offer-form">
+            <input type="hidden" id="faqDestModalEditKey" value="">
+
+            <div class="card-fields-body">
+              <!-- الخانة الأولى: اسم الواجهة والمنطقة والعلم -->
+              <div class="form-step-group faq-modal-info-box dest-step-card">
+                <div class="dest-step-card-header">
+                  <div class="dest-step-badge">١</div>
+                  <div>
+                    <h3 class="form-step-title">البيانات الأساسية للواجهة</h3>
+                    <p class="form-step-sub">اسم الواجهة السياحية، الدولة أو الإقليم، والعلم أو الأيقونة الرسمية</p>
+                  </div>
+                </div>
+                
+                <!-- Row 1: اسم الواجهة (عربي & English) -->
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label" for="faqDestModalNameAr">اسم الواجهة (عربي) *</label>
+                    <input type="text" class="form-input" id="faqDestModalNameAr" placeholder="مثال: بالي أو تايلاند" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="faqDestModalNameEn">اسم الواجهة (English)</label>
+                    <input type="text" class="form-input" id="faqDestModalNameEn" placeholder="e.g. Bali or Thailand" dir="ltr">
+                  </div>
+                </div>
+
+                <!-- Row 1b: المنطقة / الدولة (عربي & English) -->
+                <div class="form-row-2" style="margin-top: 12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="faqDestModalRegion">المنطقة / الدولة (عربي) *</label>
+                    <input type="text" class="form-input" id="faqDestModalRegion" placeholder="مثال: إندونيسيا أو جنوب شرق آسيا" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="faqDestModalRegionEn">المنطقة / الدولة (English)</label>
+                    <input type="text" class="form-input" id="faqDestModalRegionEn" placeholder="e.g. Indonesia or Southeast Asia" dir="ltr">
+                  </div>
+                </div>
+
+                <!-- Row 2: أيقونة أو علم الواجهة (رفع مخصص أو رابط/إيموجي) -->
+                <div class="form-group" style="margin-top: 14px;">
+                  <label class="form-label" style="margin-bottom: 8px;">العلم أو أيقونة الواجهة</label>
+
+                  <!-- Direct Flag Upload & URL / Emoji -->
+                  <div id="faqCustomFlagContainer" class="faq-custom-flag-container">
+                    <div class="faq-dest-circle-flag" id="faqDestModalFlagPreview" title="معاينة العلم">
+                      <!-- Rendered dynamically -->
+                    </div>
+                    
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+                      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <input type="file" id="faqDestFlagFileInput" accept="image/*,.svg" style="display: none;">
+                        <button type="button" class="btn-flag-upload-action" id="btnTriggerFlagUpload">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="17" x2="12" y2="15"></line></svg>
+                          <span>اختر صورة أو أيقونة العلم من جهازك</span>
+                        </button>
+                        <button type="button" class="btn-flag-remove-action" id="btnRemoveCustomFlag" style="display: none;" title="إزالة العلم المخصص">✕ إزالة</button>
+                      </div>
+                      <input type="text" class="form-input" id="faqDestCustomFlagInput" placeholder="أو ضع رابط / مسار صورة العلم (SVG / PNG / JPG) أو إيموجي العلم (مثال: 🇲🇦 أو 🇯🇵)">
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- الخانة الثانية: الأسئلة الشائعة للواجهة -->
+              <div class="form-step-group faq-modal-questions-box dest-step-card">
+                <div class="dest-step-card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+                  <div style="display: flex; align-items: center; gap: 14px;">
+                    <div class="dest-step-badge">٢</div>
+                    <div>
+                      <h3 class="form-step-title">الأسئلة الشائعة للواجهة (<span id="faqModalQuestionsCount">0</span>)</h3>
+                      <p class="form-step-sub">أضف الأسئلة وعدلها وأعد ترتيبها بكل سهولة لتظهر للعميل</p>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-quick-add" id="btnToggleAddFaqQuestion">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>إضافة سؤال</span>
+                  </button>
+                </div>
+
+                <!-- حقل لوضع السؤال وحقل لوضع الإجابة (Inline Form) -->
+                <div class="faq-inline-q-box" id="faqInlineQBox" style="display: none;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 1px solid rgba(223, 180, 110, 0.2); padding-bottom: 8px;">
+                    <span id="faqInlineQTitle" style="color: var(--gold-primary); font-weight: 800; font-size: 0.95rem;">إضافة سؤال جديد</span>
+                    <button type="button" id="btnCancelInlineQTop" class="btn-close-inline-q" title="إغلاق">✕</button>
+                  </div>
+
+                  <input type="hidden" id="faqInlineQEditIdx" value="-1">
+
+                  <div class="form-row-2" style="margin-bottom: 14px;">
+                    <div class="form-group">
+                      <label class="form-label" for="faqInlineInputQ">نص السؤال (عربي) *</label>
+                      <input type="text" class="form-input" id="faqInlineInputQ" placeholder="اكتب نص السؤال بالعربية (مثال: هل يتوفر طيران مباشر إلى بالي؟)">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="faqInlineInputQEn">نص السؤال (English)</label>
+                      <input type="text" class="form-input" id="faqInlineInputQEn" placeholder="e.g. Are there direct flights to Bali?" dir="ltr">
+                    </div>
+                  </div>
+
+                  <div class="form-row-2" style="margin-bottom: 16px;">
+                    <div class="form-group">
+                      <label class="form-label" for="faqInlineInputA">نص الإجابة (عربي) *</label>
+                      <textarea class="form-input" id="faqInlineInputA" rows="3" placeholder="اكتب نص الإجابة التفصيلية بالعربية هنا..."></textarea>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="faqInlineInputAEn">نص الإجابة (English)</label>
+                      <textarea class="form-input" id="faqInlineInputAEn" rows="3" placeholder="Write detailed answer in English here..." dir="ltr"></textarea>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <button type="button" class="btn-proceed-stage" id="btnSaveInlineQ" style="padding: 10px 22px; font-size: 0.88rem;">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <span id="btnSaveInlineQText">إضافة السؤال للقائمة</span>
+                    </button>
+                    <button type="button" class="btn-cancel-dest-stage" id="btnCancelInlineQ" style="padding: 10px 18px; font-size: 0.86rem;">إلغاء</button>
+                  </div>
+                </div>
+
+                <!-- List of Questions inside modal -->
+                <div class="admin-faq-questions-list" id="faqModalQuestionsList">
+                  <!-- Rendered dynamically via JavaScript -->
+                </div>
+              </div>
+
+            </div>
+
+            <div class="form-actions-bar dest-form-actions-bar" style="margin-top: 24px;">
+              <div class="dest-stage-actions">
+                <button type="button" class="btn-cancel-dest-stage" id="btnCancelFaqDestModal">
+                  <span>إلغاء</span>
+                </button>
+                <button type="submit" class="btn-save-dest" id="btnSaveFaqDestModalSubmit">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span id="btnSaveFaqDestText">حفظ الوجهة والأسئلة</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== FLOATING NOTIFICATION TOAST ==================== -->
   <div class="admin-toast" id="adminToast" role="alert" aria-live="polite">
@@ -399,6 +2516,6 @@
   </div>
 
   <!-- JavaScript -->
-  <script src="admin.js?v=1.4"></script>
+  <script src="admin.js?v=102.0"></script>
 </body>
 </html>

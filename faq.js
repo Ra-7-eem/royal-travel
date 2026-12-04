@@ -1,385 +1,609 @@
 /**
  * ROYAL TRAVEL & TOURISM (رويال للسياحة والسفر)
- * FAQ Page Interactive Engine & Destination Knowledge Base
+ * FAQ Page Interactive Engine & Knowledge Base Controller
+ * Dynamic client engine connected directly to the MySQL FAQ API
  */
 
 document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================================================
-  // 1. DATA STORE: ALL 8 DESTINATIONS & FAQ ITEMS
+  // 1. DEFAULT KNOWLEDGE BASE (used only as in-memory structure before API load)
   // =========================================================================
-  const destinationData = {
+  // Static dictionary completely removed in favor of direct database fields and live translations
+  const DEFAULT_FAQ_DESTINATIONS = {};
+  /*
+  const UNUSED_DEFAULT_FAQ_DESTINATIONS = {
     bali: {
       id: "bali",
       nameAr: "بالي",
       nameEn: "Bali",
       tagline: "معابد وشواطئ وحقول أرز",
+      taglineEn: "Temples, beaches, and rice terraces",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى بالي",
-      image: "assets/faq/Bali.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Bali",
+      countryCode: "indonesia",
+      ctaTitle: "هل تخطط لزيارة بالي؟",
+      ctaTitleEn: "Planning a Visit to Bali?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "document",
           q: "ما هي إجراءات الدخول إلى بالي؟",
-          a: "يتطلب الدخول جواز سفر ساري المفعول لمدة لا تقل عن 6 أشهر من تاريخ السفر، وتعبئة الإقرار الجمركي الإلكتروني الإندونيسي (e-CD) عبر الإنترنت قبل الوصول بـ 3 أيام، مع سداد ضريبة السياحة في بالي (حوالي 150,000 روبية) عبر البوابة الرسمية Love Bali."
+          qEn: "What are the entry requirements for Bali?",
+          a: "يتطلب الدخول جواز سفر ساري المفعول لمدة لا تقل عن 6 أشهر من تاريخ السفر، وتعبئة الإقرار الجمركي الإلكتروني الإندونيسي (e-CD) عبر الإنترنت قبل الوصول بـ 3 أيام، مع سداد ضريبة السياحة في بالي (حوالي 150,000 روبية) عبر البوابة الرسمية Love Bali.",
+          aEn: "Entry requires a passport valid for at least 6 months from the date of travel, completing the Indonesian electronic customs declaration (e-CD) online within 3 days prior to arrival, and paying the Bali tourism levy (approx. 150,000 IDR) via the official Love Bali portal."
         },
         {
-          icon: "plane",
           q: "هل يوجد طيران مباشر إلى بالي؟",
-          a: "تتوفر رحلات موسمية مباشرة من بعض مطارات الخليج، بالإضافة إلى رحلات ترانزيت منتظمة ويومية ممتازة ومريحة جداً عبر الخطوط القطرية، طيران الإمارات، أو الخطوط السنغافورية بتوقف قصير وخدمات فاخرة."
+          qEn: "Are there direct flights to Bali?",
+          a: "تتوفر رحلات موسمية مباشرة من بعض مطارات الخليج، بالإضافة إلى رحلات ترانزيت منتظمة ويومية ممتازة ومريحة جداً عبر الخطوط القطرية، طيران الإمارات، أو الخطوط السنغافورية بتوقف قصير وخدمات فاخرة.",
+          aEn: "Seasonal direct flights are available from select Gulf hubs, alongside excellent, comfortable daily transit connections via Qatar Airways, Emirates, or Singapore Airlines with short layovers and premium service."
         },
         {
-          icon: "passport",
           q: "هل أحتاج إلى تأشيرة؟",
-          a: "يحصل مواطنو دول مجلس التعاون الخليجي والعديد من الدول العربية على تأشيرة سياحية فورية عند الوصول (Visa on Arrival - VoA) في المطار لمدة 30 يوماً قابلة للتمديد، أو التقديم المسبق عبر البوابة الإلكترونية الرسمية (e-VoA)."
+          qEn: "Do I need a visa for Bali?",
+          a: "يحصل مواطنو دول مجلس التعاون الخليجي والعديد من الدول العربية على تأشيرة سياحية فورية عند الوصول (Visa on Arrival - VoA) في المطار لمدة 30 يوماً قابلة للتمديد، أو التقديم المسبق عبر البوابة الإلكترونية الرسمية (e-VoA).",
+          aEn: "Citizens of GCC nations and numerous countries are eligible for a 30-day Visa on Arrival (VoA) at the airport (extendable), or can apply in advance via the official electronic visa portal (e-VoA)."
         },
         {
-          icon: "calendar",
           q: "ما أفضل وقت لزيارة بالي؟",
-          a: "الفترة من أبريل إلى أكتوبر تُعتبر الموسم الجاف والمثالي، حيث تتميز بأجواء مشمسة وممتعة ورطوبة معتدلة، وهي الأنسب للاستمتاع بالشواطئ والأنشطة والمنتجعات الفاخرة وحقول الأرز الخضراء."
+          qEn: "When is the best time to visit Bali?",
+          a: "الفترة من أبريل إلى أكتوبر تُعتبر الموسم الجاف والمثالي، حيث تتميز بأجواء مشمسة وممتعة ورطوبة معتدلة، وهي الأنسب للاستمتاع بالشواطئ والأنشطة والمنتجعات الفاخرة وحقول الأرز الخضراء.",
+          aEn: "April through October is the dry season and ideal period, offering sunny skies, pleasant temperatures, and moderate humidity—perfect for beaches, excursions, luxury resorts, and emerald rice terraces."
         },
         {
-          icon: "hotel",
           q: "ما الفنادق التي توفرها رويال للسياحة والسفر في بالي؟",
-          a: "نوفر اختيارات حصرية من أرقى المنتجعات العالمية والفلل الخاصة الفاخرة (5 نجوم) المجهزة بمسابح خاصة في أشهر مناطق بالي: أوبود (وسط الطبيعة والغابات)، وسيمينياك، ونوسا دوا، وأولواتو مع إطلالات المحيط البانورامية."
+          qEn: "What accommodations does Royal Travel offer in Bali?",
+          a: "نوفر اختيارات حصرية من أرقى المنتجعات العالمية والفلل الخاصة الفاخرة (5 نجوم) المجهزة بمسابح خاصة في أشهر مناطق بالي: أوبود (وسط الطبيعة والغابات)، وسيمينياك، ونوسا دوا، وأولواتو مع إطلالات المحيط البانورامية.",
+          aEn: "We provide exclusive selections of 5-star international luxury resorts and private pool villas in Bali's most coveted destinations: Ubud (lush nature and rainforests), Seminyak, Nusa Dua, and Uluwatu with panoramic ocean vistas."
         },
         {
-          icon: "car",
           q: "هل النقل من المطار مشمول؟",
-          a: "نعم، تتضمن جميع باقات رويال للسياحة والسفر استقبالاً VIP خاصاً في مطار نجوراه راي بسيارة حديثة فاخرة وسائق خاص يتولى نقلك مباشرة إلى مقر إقامتك بأعلى معايير الراحة والخصوصية."
+          qEn: "Are airport transfers included?",
+          a: "نعم، تتضمن جميع باقات رويال للسياحة والسفر استقبالاً VIP خاصاً في مطار نجوراه راي بسيارة حديثة فاخرة وسائق خاص يتولى نقلك مباشرة إلى مقر إقامتك بأعلى معايير الراحة والخصوصية.",
+          aEn: "Yes, all Royal Travel packages feature private VIP meet-and-greet at Ngurah Rai International Airport with a modern luxury vehicle and dedicated chauffeur transferring you directly to your accommodation."
         },
         {
-          icon: "activity",
           q: "هل يمكن إضافة برنامج رحلات إلى الباقة؟",
-          a: "بكل تأكيد، نصمم لك برنامج رحلات يومي مخصص يشمل معبد تانا لوت، مزارع أرز تيجالالانج، شلالات تيجينونجان، تجربة الأرجوحة الشهيرة (Bali Swing)، والرياضات المائية في نوسا دوا."
+          qEn: "Can guided tours and excursions be added to the package?",
+          a: "بكل تأكيد، نصمم لك برنامج رحلات يومي مخصص يشمل معبد تانا لوت، مزارع أرز تيجالالانج، شلالات تيجينونجان، تجربة الأرجوحة الشهيرة (Bali Swing)، والرياضات المائية في نوسا دوا.",
+          aEn: "Certainly. We curate personalized daily itineraries featuring iconic highlights like Tanah Lot Temple, Tegalalang Rice Terraces, Tegenungan Waterfall, the famous Bali Swing, and water sports in Nusa Dua."
         },
         {
-          icon: "currency",
           q: "ما العملة المستخدمة في بالي؟",
-          a: "الروبية الإندونيسية (IDR). وتُقبل بطاقات الائتمان الدولية (Visa و Mastercard) في غالبية الفنادق والمطاعم الكبرى، وننصح بحمل مبالغ نقدية للمشتريات من الأسواق الشعبية."
+          qEn: "What currency is used in Bali?",
+          a: "الروبية الإندونيسية (IDR). وتُقبل بطاقات الائتمان الدولية (Visa و Mastercard) في غالبية الفنادق والمطاعم الكبرى، وننصح بحمل مبالغ نقدية للمشتريات من الأسواق الشعبية.",
+          aEn: "The Indonesian Rupiah (IDR). Major international credit cards (Visa and Mastercard) are widely accepted across leading hotels and upscale restaurants. Carrying cash is advisable for traditional local markets."
         },
         {
-          icon: "cutlery",
           q: "هل السعر يشمل جميع الوجبات؟",
-          a: "تشمل الباقات الأساسية بوفيه إفطار يومي فاخر في الفندق. كما يمكننا ترقية الحجز ليشمل نصف إقامة أو إقامة كاملة، وترتيب تجارب عشاء رومانسية خاصة على شاطئ البحر أو وسط الطبيعة."
+          qEn: "Does the rate include all meals?",
+          a: "تشمل الباقات الأساسية بوفيه إفطار يومي فاخر في الفندق. كما يمكننا ترقية الحجز ليشمل نصف إقامة أو إقامة كاملة، وترتيب تجارب عشاء رومانسية خاصة على شاطئ البحر أو وسط الطبيعة.",
+          aEn: "Standard packages include a lavish daily breakfast buffet at your hotel. We can readily upgrade bookings to half board or full board, and arrange private romantic candlelight dinners on the beach."
         }
       ]
     },
-
     thailand: {
       id: "thailand",
       nameAr: "تايلند",
       nameEn: "Thailand",
       tagline: "جزر استوائية ومدن نابضة",
+      taglineEn: "Tropical islands and vibrant cities",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى تايلند",
-      image: "assets/faq/Thailand.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Thailand",
+      countryCode: "thailand",
+      ctaTitle: "هل تخطط لزيارة تايلند؟",
+      ctaTitleEn: "Planning a Visit to Thailand?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "passport",
           q: "ما شروط وتأشيرة السفر إلى تايلند؟",
-          a: "يحصل مواطنو المملكة العربية السعودية ومعظم دول الخليج على إعفاء كامل من التأشيرة لمدة تصل إلى 60 يوماً، مع اشتراط صلاحية الجواز لمدة لا تقل عن 6 أشهر وتذكرة عودة مؤكدة."
+          qEn: "What are the visa and travel requirements for Thailand?",
+          a: "يحصل مواطنو المملكة العربية السعودية ومعظم دول الخليج على إعفاء كامل من التأشيرة لمدة تصل إلى 60 يوماً، مع اشتراط صلاحية الجواز لمدة لا تقل عن 6 أشهر وتذكرة عودة مؤكدة.",
+          aEn: "Citizens of Saudi Arabia and most GCC nations enjoy visa exemption for up to 60 days, requiring only a passport valid for at least 6 months and a confirmed return flight ticket."
         },
         {
-          icon: "calendar",
           q: "ما أفضل وقت لزيارة تايلند؟",
-          a: "الفترة من نوفمبر إلى أوائل أبريل هي الفترة الذهبية؛ حيث الطقس جاف ومعتدل ودرجات الحرارة لطيفة، وهي الأنسب لزيارة الجزر والشواطئ الاستوائية."
+          qEn: "When is the best time to visit Thailand?",
+          a: "الفترة من نوفمبر إلى أوائل أبريل هي الفترة الذهبية؛ حيث الطقس جاف ومعتدل ودرجات الحرارة لطيفة، وهي الأنسب لزيارة الجزر والشواطئ الاستوائية.",
+          aEn: "November through early April is the prime season, featuring dry, pleasant weather and comfortable temperatures—ideal for exploring islands, marine national parks, and tropical beaches."
         },
         {
-          icon: "activity",
           q: "ما أفضل المدن والجزر التي تنصحون بدمجها في جدول الرحلة؟",
-          a: "نوصي ببرنامج سياحي متكامل يجمع بين جزيرة بوكيت (للشواطئ والجزر البحرية وجزر بي بي)، وكوه ساموي (للفخامة والاستجمام والهدوء)، والعاصمة بانكوك (للتسوق والمعالم العصرية الفخمة)."
+          qEn: "Which destinations and islands are best combined in an itinerary?",
+          a: "نوصي ببرنامج سياحي متكامل يجمع بين جزيرة بوكيت (للشواطئ والجزر البحرية وجزر بي بي)، وكوه ساموي (للفخامة والاستجمام والهدوء)، والعاصمة بانكوك (للتسوق والمعالم العصرية الفخمة).",
+          aEn: "We recommend an integrated itinerary combining Phuket (beaches, island-hopping, and Phi Phi Islands), Koh Samui (luxury, tranquil relaxation, and private villas), and Bangkok (world-class shopping and modern heritage)."
         },
         {
-          icon: "hotel",
           q: "ما هي مستويات الفنادق والمنتجعات التي توفرونها في تايلند؟",
-          a: "نختار لك نخبة من المنتجعات والفلل الشاطئية الخاصة 5 نجوم (مثل أنانتارا، فور سيزونز، وبانيان تري) ذات المسابح الخاصة والإطلالات المباشرة على بحر أندامان."
+          qEn: "What accommodation tiers do you provide in Thailand?",
+          a: "نختار لك نخبة من المنتجعات والفلل الشاطئية الخاصة 5 نجوم (مثل أنانتارا، فور سيزونز، وبانيان تري) ذات المسابح الخاصة والإطلالات المباشرة على بحر أندامان.",
+          aEn: "We handpick elite 5-star beachfront resorts and private pool villas (such as Anantara, Four Seasons, and Banyan Tree) offering private pools and unhindered Andaman Sea views."
         },
         {
-          icon: "car",
           q: "هل يتوفر سائق ومرشد خاص يتحدث العربية؟",
-          a: "نعم، نوفر أسطول سيارات VIP فاخرة مع سائقين محترفين ومرشدين سياحيين ذوي خبرة لمرافقتك طوال فترة الجولات والتنقلات بكل سلاسة وأمان."
+          qEn: "Are Arabic-speaking private drivers and guides available?",
+          a: "نعم، نوفر سيارات خاصة فارهة مع سائقين محترفين ومرشدين يتحدثون العربية لمرافقتك في الجولات وتسهيل كافة تنقلاتك بمنتهى الراحة والاطمئنان.",
+          aEn: "Yes, we arrange luxury private vehicles with seasoned professional chauffeurs and Arabic-speaking guides to accompany you on excursions and ensure effortless, comfortable transit."
         },
         {
-          icon: "cutlery",
-          q: "هل الطعام الحلال متوفر بسهولة في تايلند؟",
-          a: "نعم، يتوفر الطعام الحلال والمطاعم العربية والخليجية والعالمية بكثرة في بوكيت وبانكوك وساموي، ونزودك بدليل خاص بأرقى المطاعم الحلال المعتمدة."
+          q: "هل الأكل الحلال متوفر بسهولة؟",
+          qEn: "Is Halal food easily accessible?",
+          a: "نعم، يتوفر الطعام الحلال والمطاعم العربية والعالمية الراقية بكثرة في بوكيت وبانكوك وكوه ساموي، كما توفر غالبية المنتجعات الفاخرة خيارات طعام حلال معتمدة.",
+          aEn: "Yes, certified Halal cuisine, Arabic restaurants, and fine international dining are widely accessible in Phuket, Bangkok, and Koh Samui, with most luxury resorts providing certified Halal options."
+        },
+        {
+          q: "ما العملة الرسمية في تايلند؟",
+          qEn: "What is the official currency in Thailand?",
+          a: "البات التايلندي (THB). تتوفر أجهزة الصراف الآلي ومكاتب الصرافة الرسمية في كل مكان، وتُقبل البطاقات البنكية الدولية في أغلب المتاجر والمنتجعات.",
+          aEn: "The Thai Baht (THB). ATMs and authorized currency exchange booths are abundant, and major international credit cards are widely honored across hotels, malls, and restaurants."
         }
       ]
     },
-
     mauritius: {
       id: "mauritius",
       nameAr: "موريشيوس",
       nameEn: "Mauritius",
       tagline: "بحيرات فيروزية وهدوء راقٍ",
+      taglineEn: "Turquoise lagoons and upscale serenity",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى موريشيوس",
-      image: "assets/faq/Mauritius.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Mauritius",
+      countryCode: "mauritius",
+      ctaTitle: "هل تخطط لزيارة موريشيوس؟",
+      ctaTitleEn: "Planning a Visit to Mauritius?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "passport",
           q: "هل يحتاج مواطنو الخليج والدول العربية إلى تأشيرة لموريشيوس؟",
-          a: "يُعفى مواطنو دول الخليج والعديد من الدول العربية من تأشيرة الدخول المسبقة، ويُمنحون ختماً سياحياً مجانياً فورياً في المطار لمدة تصل إلى 90 يوماً."
+          qEn: "Do GCC and Arab citizens require a visa for Mauritius?",
+          a: "يُعفى مواطنو دول الخليج والعديد من الدول العربية من تأشيرة الدخول المسبقة، ويُمنحون ختماً سياحياً مجانياً فورياً في المطار لمدة تصل إلى 90 يوماً.",
+          aEn: "Citizens of GCC nations and numerous countries are exempt from pre-entry visas and receive a complimentary tourist entry stamp at the airport valid for up to 90 days."
         },
         {
-          icon: "calendar",
           q: "ما أفضل شهور السنة لزيارة موريشيوس؟",
-          a: "من مايو إلى ديسمبر تكون الأجواء معتدلة ولطيفة جداً، مع نسيم بحري عليل ومعدلات رطوبة منخفضة، وتعتبر وجهة استجمام راقية على مدار العام."
+          qEn: "What are the best months to visit Mauritius?",
+          a: "من مايو إلى ديسمبر تكون الأجواء معتدلة ولطيفة جداً، مع نسيم بحري عليل ومعدلات رطوبة منخفضة، وتعتبر وجهة استجمام راقية على مدار العام.",
+          aEn: "May through December delivers pleasant, mild weather with refreshing ocean breezes and low humidity. Mauritius remains a world-class luxury retreat year-round."
         },
         {
-          icon: "activity",
           q: "ما هي أبرز الأنشطة والتجارب السياحية في موريشيوس؟",
-          a: "السباحة مع الدلافين في خليج تامارين، رحلات اليخوت الخاصة إلى جزيرة إيل أو سيرف، زيارة أرض السبعة ألوان وشلالات تشاماريل، وجولات طائرات الهليكوبتر لمشاهدة الشلال الغارق تحت الماء."
+          qEn: "What are the signature excursions and experiences in Mauritius?",
+          a: "السباحة مع الدلافين في خليج تامارين، رحلات اليخوت الخاصة إلى جزيرة إيل أو سيرف، زيارة أرض السبعة ألوان وشلالات تشاماريل، وجولات طائرات الهليكوبتر لمشاهدة الشلال الغارق تحت الماء.",
+          aEn: "Swimming with dolphins in Tamarin Bay, private catamaran cruises to Île aux Cerfs, visiting the Seven Colored Earth and Chamarel Waterfalls, and scenic helicopter flights over the Underwater Waterfall."
         },
         {
-          icon: "hotel",
           q: "ما الذي يميز باقات شهر العسل والعائلات مع رويال في موريشيوس؟",
-          a: "نوفر مزايا ملكية حصرية تشمل ترقيات مجانية للغرف والفلل الشاطئية، جلسات مساج وسبا للأزواج، عشاء رومانسي خاص على الشاطئ، وسيارات مرسيدس خاصة للتنقلات."
+          qEn: "What distinguishes Royal Travel honeymoon and family packages in Mauritius?",
+          a: "نوفر مزايا ملكية حصرية تشمل ترقيات مجانية للغرف والفلل الشاطئية، جلسات مساج وسبا للأزواج، عشاء رومانسي خاص على الشاطئ، وسيارات مرسيدس خاصة للتنقلات.",
+          aEn: "We offer bespoke VIP privileges including complimentary room and beachfront villa upgrades, couple's spa rituals, private candlelit beach dining, and private Mercedes-Benz transfers."
         }
       ]
     },
-
     zanzibar: {
       id: "zanzibar",
       nameAr: "زنجبار",
       nameEn: "Zanzibar",
       tagline: "ستون تاون وشواطئ البهارات",
+      taglineEn: "Stone Town and spice beaches",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى زنجبار",
-      image: "assets/faq/Zanzibar.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Zanzibar",
+      countryCode: "tanzania",
+      ctaTitle: "هل تخطط لزيارة زنجبار؟",
+      ctaTitleEn: "Planning a Visit to Zanzibar?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "passport",
           q: "هل يحتاج المسافر إلى تأشيرة لدخول زنجبار وتنزانيا؟",
-          a: "يمكن استخراج التأشيرة السياحية بسهولة عبر البوابة الإلكترونية الرسمية، أو الحصول عليها فوراً عند الوصول في مطار زنجبار الدولي لمعظم الجنسيات العربية."
+          qEn: "Do travelers need a visa to enter Zanzibar and Tanzania?",
+          a: "يمكن استخراج التأشيرة السياحية بسهولة عبر البوابة الإلكترونية الرسمية، أو الحصول عليها فوراً عند الوصول في مطار زنجبار الدولي لمعظم الجنسيات العربية.",
+          aEn: "Tourist visas are conveniently obtained online through the official electronic visa portal, or granted upon arrival at Zanzibar International Airport for most nationalities."
         },
         {
-          icon: "calendar",
           q: "ما أفضل أوقات السفر إلى زنجبار؟",
-          a: "الفترة من يونيو إلى أكتوبر، وكذلك من ديسمبر إلى فبراير؛ حيث تتميز بأجواء مشمسة وجافة والشواطئ الفيروزية تكون في أبهى حالاتها الساحرة."
+          qEn: "When is the optimal time to travel to Zanzibar?",
+          a: "الفترة من يونيو إلى أكتوبر، وكذلك من ديسمبر إلى فبراير؛ حيث تتميز بأجواء مشمسة وجافة والشواطئ الفيروزية تكون في أبهى حالاتها الساحرة.",
+          aEn: "June through October and December through February offer brilliant sunshine, dry days, and crystal-clear turquoise waters at their most captivating."
         },
         {
-          icon: "hotel",
           q: "أين تقع أفضل شواطئ زنجبار للإقامة الفاخرة؟",
-          a: "تتركز أرقى المنتجعات العالمية في شواطئ نونغوي (Nungwi) وكينغوا (Kendwa) في شمال الجزيرة، حيث لا تتأثر بحركة المد والجزر ويتسنى للضيوف السباحة طوال اليوم."
+          qEn: "Where are the best beaches in Zanzibar for luxury accommodation?",
+          a: "تتركز أرقى المنتجعات العالمية في شواطئ نونغوي (Nungwi) وكينغوا (Kendwa) في شمال الجزيرة، حيث لا تتأثر بحركة المد والجزر ويتسنى للضيوف السباحة طوال اليوم.",
+          aEn: "The northern beaches of Nungwi and Kendwa host the premier luxury resorts, virtually immune to dramatic tidal shifts and allowing swimming throughout the entire day."
         },
         {
-          icon: "activity",
           q: "ما أهم المعالم التي يتضمنها البرنامج السياحي؟",
-          a: "زيارة المدينة التاريخية ستون تاون، جزيرة السلاحف العملاقة (Prison Island)، رحلات السنوركلينج في جزيرة منيمبا الخاصة، ومزارع التوابل والبهارات الزنجبارية الشهيرة."
+          qEn: "What are the key attractions included in the tour program?",
+          a: "زيارة المدينة التاريخية ستون تاون، جزيرة السلاحف العملاقة (Prison Island)، رحلات السنوركلينج في جزيرة منيمبا الخاصة، ومزارع التوابل والبهارات الزنجبارية الشهيرة.",
+          aEn: "Exploring historic UNESCO-listed Stone Town, the giant tortoise sanctuary at Prison Island, snorkeling excursions around Mnemba Atoll, and aromatic spice farm plantation tours."
         }
       ]
     },
-
     dubai: {
       id: "dubai",
       nameAr: "دبي",
       nameEn: "Dubai",
       tagline: "أفق حديث وصحراء ذهبية",
+      taglineEn: "Modern skyline and golden desert",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى دبي",
-      image: "assets/faq/Dubai.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Dubai",
+      countryCode: "uae",
+      ctaTitle: "هل تخطط لزيارة دبي؟",
+      ctaTitleEn: "Planning a Visit to Dubai?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "hotel",
           q: "ما الفنادق والمنتجعات التي توفرها رويال في دبي؟",
-          a: "نوفر حجوزات حصرية في أرقى أيقونات الضيافة: أتلانتس ذا رويال، برج العرب، منتجع ون آند أونلي رويال ميراج، وفنادق بولغري وبولمان ونخلة جميرا بأسعار ومزايا كونسيرج خاصة."
+          qEn: "What luxury stays does Royal Travel offer in Dubai?",
+          a: "نوفر حجوزات حصرية في أرقى أيقونات الضيافة: أتلانتس ذا رويال، برج العرب، منتجع ون آند أونلي رويال ميراج، وفنادق بولغري وبولمان ونخلة جميرا بأسعار ومزايا كونسيرج خاصة.",
+          aEn: "We arrange privileged bookings at hospitality icons including Atlantis The Royal, Burj Al Arab, One&Only Royal Mirage, Bvlgari Resort, and luxury Palm Jumeirah retreats with dedicated concierge perks."
         },
         {
-          icon: "calendar",
           q: "ما أفضل فترة لزيارة دبي؟",
-          a: "من أكتوبر إلى أبريل؛ حيث تكون درجات الحرارة معتدلة وممتعة للغاية ومناسبة للفعاليات المفتوحة، الشواطئ، رحلات السفاري الصحراوية، واليخوت الفاخرة."
+          qEn: "What is the best time of year to visit Dubai?",
+          a: "من أكتوبر إلى أبريل؛ حيث تكون درجات الحرارة معتدلة وممتعة للغاية ومناسبة للفعاليات المفتوحة، الشواطئ، رحلات السفاري الصحراوية، واليخوت الفاخرة.",
+          aEn: "October through April offers pleasant, balmy weather ideal for outdoor festivals, pristine beach clubs, desert adventures, and private yacht charters."
         },
         {
-          icon: "activity",
           q: "هل تنظمون رحلات وتجارب حصرية في دبي؟",
-          a: "نعم، ننظم رحلات سفاري صحراوية VIP بسيارات رنج روفر خاصة وعشاء ملكي تحت النجوم، وتأجير يخوت خاصة بجولات المارينا ونخلة جميرا، وتذاكر الصالات الخاصة لأبرز المعالم."
+          qEn: "Do you arrange private and exclusive VIP experiences in Dubai?",
+          a: "نعم، ننظم رحلات سفاري صحراوية VIP بسيارات رنج روفر خاصة وعشاء ملكي تحت النجوم، وتأجير يخوت خاصة بجولات المارينا ونخلة جميرا، وتذاكر الصالات الخاصة لأبرز المعالم.",
+          aEn: "Yes, we organize VIP desert safaris with private Range Rovers and starlit royal dinners, private yacht charters around Dubai Marina and Palm Jumeirah, and VIP lounge access to world landmarks."
         },
         {
-          icon: "car",
           q: "هل تشمل الباقة الاستقبال في صالات الطيران الخاص والمطار؟",
-          a: "نعم، نقدم خدمة الاستقبال والتوديع VIP من باب الطائرة (خدمة أهلاً ومرحباً)، والتنقل بسيارات فارهة (مرسيدس S-Class أو رولز رويس) مع سائق خاص على مدار الساعة."
+          qEn: "Does the package include VIP airport greeting and private aviation lounge transfers?",
+          a: "نعم، نقدم خدمة الاستقبال والتوديع VIP من باب الطائرة (خدمة أهلاً ومرحباً)، والتنقل بسيارات فارهة (مرسيدس S-Class أو رولز رويس) مع سائق خاص على مدار الساعة.",
+          aEn: "Yes, we provide curbside or tarmac VIP meet-and-assist (Ahlan Service) and private 24/7 transfers in flagship vehicles (Mercedes-Benz S-Class or Rolls-Royce) with private chauffeurs."
         }
       ]
     },
-
     srilanka: {
       id: "srilanka",
       nameAr: "سريلانكا",
       nameEn: "Sri Lanka",
       tagline: "شاي ومنارات وتراث عريق",
+      taglineEn: "Tea, lighthouses, and ancient heritage",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى سريلانكا",
-      image: "assets/faq/Sri Lanka.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1588598198321-9735fd52455b?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Sri Lanka",
+      countryCode: "srilanka",
+      ctaTitle: "هل تخطط لزيارة سريلانكا؟",
+      ctaTitleEn: "Planning a Visit to Sri Lanka?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "passport",
           q: "ما طريقة استخراج تأشيرة سريلانكا السياحية؟",
-          a: "التقديم يتم إلكترونياً وبكل سهولة عبر نظام التأشيرة الإلكترونية (ETA)، وتصدر الموافقة السريعة خلال فترة وجيزة لجميع الجنسيات."
+          qEn: "How do I obtain a tourist visa for Sri Lanka?",
+          a: "التقديم يتم إلكترونياً وبكل سهولة عبر نظام التأشيرة الإلكترونية (ETA)، وتصدر الموافقة السريعة خلال فترة وجيزة لجميع الجنسيات.",
+          aEn: "Applications are processed quickly and seamlessly online via the official Electronic Travel Authorization (ETA) system, with fast approvals granted for most nationalities."
         },
         {
-          icon: "activity",
           q: "ما أجمل الأماكن والمدن لزيارتها في سريلانكا؟",
-          a: "كاندي (بحيرتها وطبيعتها الجبلية)، ونوراليا (عاصمة الضباب ومزارع الشاي والشلالات)، وبينتوتة (الشواطئ والرياضات النهرية والبحرية)، وحديقة يالا الوطنية لرحلات السفاري."
+          qEn: "What are the most scenic cities and regions to visit in Sri Lanka?",
+          a: "كاندي (بحيرتها وطبيعتها الجبلية)، ونوراليا (عاصمة الضباب ومزارع الشاي والشلالات)، وبينتوتة (الشواطئ والرياضات النهرية والبحرية)، وحديقة يالا الوطنية لرحلات السفاري.",
+          aEn: "Kandy (scenic lakeside culture), Nuwara Eliya (misty hill capital, tea plantations, and waterfalls), Bentota (coastal beaches and water sports), and Yala National Park for wildlife safaris."
         },
         {
-          icon: "train",
           q: "كيف يتم التنقل بين المدن الجبلية والشاطئية في سريلانكا؟",
-          a: "نخصص لك سيارة حديثة ومريحة مع سائق خبير طوال الرحلة، بالإضافة إلى ترتيب مقاعد الدرجة الأولى في قطار الشاي الجبلي الشهير بين كاندي وإيلا الذي يُعد من أروع رحلات القطار في العالم."
+          qEn: "How are transfers arranged between mountain and coastal regions?",
+          a: "نخصص لك سيارة حديثة ومريحة مع سائق خبير طوال الرحلة، بالإضافة إلى ترتيب مقاعد الدرجة الأولى في قطار الشاي الجبلي الشهير بين كاندي وإيلا الذي يُعد من أروع رحلات القطار في العالم.",
+          aEn: "We assign a modern, air-conditioned vehicle with a dedicated chauffeur-guide for your entire trip, alongside first-class observation car seats on the iconic scenic hill-country train between Kandy and Ella."
         },
         {
-          icon: "hotel",
           q: "ما نوع المنتجعات والفنادق المتاحة؟",
-          a: "نختار لك منتجعات بوتيك فاخرة وسط مزارع الشاي التاريخية، وفنادق 5 نجوم شاطئية راقية على المحيط الهندي مع خدمات سبا متخصصة واستجمام استثنائي."
+          qEn: "What types of resorts and hotels are provided?",
+          a: "نختار لك منتجعات بوتيك فاخرة وسط مزارع الشاي التاريخية، وفنادق 5 نجوم شاطئية راقية على المحيط الهندي مع خدمات سبا متخصصة واستجمام استثنائي.",
+          aEn: "We curate luxury colonial tea planter bungalows, boutique rainforest sanctuaries, and 5-star beachfront resorts on the Indian Ocean with holistic Ayurvedic spas."
         }
       ]
     },
-
     azerbaijan: {
       id: "azerbaijan",
       nameAr: "أذربيجان",
       nameEn: "Azerbaijan",
       tagline: "باكو الحديثة وجبال القوقاز",
+      taglineEn: "Modern Baku and Caucasus mountains",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى أذربيجان",
-      image: "assets/faq/Azerbaijan.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1584880560604-fa73f3c3d52c?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Azerbaijan",
+      countryCode: "azerbaijan",
+      ctaTitle: "هل تخطط لزيارة أذربيجان؟",
+      ctaTitleEn: "Planning a Visit to Azerbaijan?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "passport",
           q: "كيف يتم استخراج تأشيرة أذربيجان؟",
-          a: "يحصل مواطنو دول مجلس التعاون الخليجي على تأشيرة فورية عند الوصول في مطار حيدر علييف الدولي، كما تتوفر التأشيرة الإلكترونية الميسرة (ASAN Visa) لبقية الجنسيات وتصدر خلال ساعات معدودة."
+          qEn: "How do I obtain a visa for Azerbaijan?",
+          a: "يحصل مواطنو دول مجلس التعاون الخليجي على تأشيرة فورية عند الوصول في مطار حيدر علييف الدولي، كما تتوفر التأشيرة الإلكترونية الميسرة (ASAN Visa) لبقية الجنسيات وتصدر خلال ساعات معدودة.",
+          aEn: "Citizens of GCC nations receive a visa on arrival at Heydar Aliyev International Airport. Other eligible nationalities can readily obtain the expedited electronic ASAN Visa online within hours."
         },
         {
-          icon: "calendar",
           q: "ما هي أفضل المدن التي ننصح بزيارتها في أذربيجان؟",
-          a: "العاصمة باكو (أبراج الشعلة، المدينة القديمة، البوليفارد البحري)، ومنتجع قبالا الجبلي الساحر (شلالات وتلفريك)، ومنطقة شاهداغ الجبلية المتميزة بالأنشطة الترفيهية والتزلج شتاءً."
+          qEn: "Which cities and mountain destinations do you recommend?",
+          a: "العاصمة باكو (أبراج الشعلة، المدينة القديمة، البوليفارد البحري)، ومنتجع قبالا الجبلي الساحر (شلالات وتلفريك)، ومنطقة شاهداغ الجبلية المتميزة بالأنشطة الترفيهية والتزلج شتاءً.",
+          aEn: "The capital Baku (Flame Towers, Old City Icherisheher, Caspian Boulevard), the picturesque mountain resort of Gabala (waterfalls and cable cars), and Shahdag Mountain Resort for year-round recreation and winter skiing."
         },
         {
-          icon: "cutlery",
           q: "هل الوجهة ملائمة للعائلات والأطفال؟",
-          a: "أذربيجان من أكثر الوجهات أماناً وملاءمة للعائلات؛ الطعام جميعه حلال وشهي ومتنوع، والأسعار مناسبة جداً، والشعب مضياف ودود يرحب بالزوار العرب بحفاوة."
+          qEn: "Is Azerbaijan family- and child-friendly?",
+          a: "أذربيجان من أكثر الوجهات أماناً وملاءمة للعائلات؛ الطعام جميعه حلال وشهي ومتنوع، والأسعار مناسبة جداً، والشعب مضياف ودود يرحب بالزوار العرب بحفاوة.",
+          aEn: "Azerbaijan is exceptionally safe, hospitable, and family-friendly. Certified Halal dining is ubiquitous, prices are highly reasonable, and locals welcome travelers with warmth."
         },
         {
-          icon: "car",
           q: "هل توفرون سيارات عائلية وسائقين يتحدثون العربية؟",
-          a: "نعم، نوفر فانات وسيارات VIP عائلية حديثة ومكيفة مع سائقين محترفين يتحدثون العربية ومرشدين سياحيين لمرافقتك في كافة الجولات والتنقلات الجبلية."
+          qEn: "Do you offer private family vans and Arabic-speaking drivers?",
+          a: "نعم، نوفر فانات وسيارات VIP عائلية حديثة ومكيفة مع سائقين محترفين يتحدثون العربية ومرشدين سياحيين لمرافقتك في كافة الجولات والتنقلات الجبلية.",
+          aEn: "Yes, we provide modern VIP Mercedes-Benz vans and luxury SUVs with professional Arabic-speaking chauffeurs and licensed tour guides for all city and mountain excursions."
         }
       ]
     },
-
     georgia: {
       id: "georgia",
       nameAr: "جورجيا",
       nameEn: "Georgia",
       tagline: "أديرة جبلية وطبيعة خضراء",
+      taglineEn: "Mountain monasteries and verdant nature",
       heroDesc: "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى جورجيا",
-      image: "assets/faq/Georgia.jpeg",
-      fallbackImage: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=1200&auto=format&fit=crop",
+      heroDescEn: "Essential questions and comprehensive answers to help you plan your journey to Georgia",
+      countryCode: "georgia",
+      ctaTitle: "هل تخطط لزيارة جورجيا؟",
+      ctaTitleEn: "Planning a Visit to Georgia?",
+      ctaDesc: "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.",
+      ctaDescEn: "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience.",
+      ctaWhatsapp: "972535950287",
       questions: [
         {
-          icon: "passport",
           q: "هل يتطلب السفر إلى جورجيا تأشيرة مسبقة؟",
-          a: "يدخل مواطنو دول الخليج ومقيمو الإقامات الخليجية السارية جورجيا بدون أي تأشيرة مسبقة لمدة تصل إلى 90 يوماً بكل سهولة ويسر."
+          qEn: "Does traveling to Georgia require a prior visa?",
+          a: "يدخل مواطنو دول الخليج ومقيمو الإقامات الخليجية السارية جورجيا بدون أي تأشيرة مسبقة لمدة تصل إلى 90 يوماً بكل سهولة ويسر.",
+          aEn: "Citizens of GCC countries and holders of valid GCC residency permits enter Georgia visa-free for stays of up to 90 days with straightforward entry procedures."
         },
         {
-          icon: "activity",
           q: "ما أفضل خطة لبرنامج سياحي متكامل في جورجيا؟",
-          a: "برنامج 8 إلى 10 أيام يجمع بين العاصمة تبليسي وتلفريك ناريكالا، جبال القوقاز الشامخة في كازبيجي وجوداوري، غابات ومنتجعات بورجومي العلاجية، وشواطئ باتومي على البحر الأسود."
+          qEn: "What is the recommended comprehensive itinerary for Georgia?",
+          a: "برنامج 8 إلى 10 أيام يجمع بين العاصمة تبليسي وتلفريك ناريكالا، جبال القوقاز الشامخة في كازبيجي وجوداوري، غابات ومنتجعات بورجومي العلاجية، وشواطئ باتومي على البحر الأسود.",
+          aEn: "An 8-to-10 day tour combining the capital Tbilisi and Narikala cable car, the soaring Greater Caucasus peaks of Kazbegi and Gudauri, the verdant spa retreats of Borjomi, and coastal Batumi on the Black Sea."
         },
         {
-          icon: "calendar",
           q: "ما هو أفضل وقت للزيارة؟",
-          a: "من مايو حتى سبتمبر للتمتع بالطبيعة الخضراء الخلابة والأجواء العائلية المعتدلة، بينما الفترة من ديسمبر إلى مارس لعشاق الثلوج والرياضات الشتوية في منتجعات جوداوري وبكورياني."
+          qEn: "When is the best season to visit Georgia?",
+          a: "من مايو حتى سبتمبر للتمتع بالطبيعة الخضراء الخلابة والأجواء العائلية المعتدلة، بينما الفترة من ديسمبر إلى مارس لعشاق الثلوج والرياضات الشتوية في منتجعات جوداوري وبكورياني.",
+          aEn: "May through September offers emerald green valleys and pleasant mountain weather for families. December through March is ideal for skiing and winter sports in Gudauri and Bakuriani."
         },
         {
-          icon: "car",
           q: "هل السيارات مجهزة للمناطق الجبلية والعائلات؟",
-          a: "نعم، نوفر سيارات دفع رباعي وفانات مرسيدس فيتو وسبرنتر حديثة ومجهزة بأعلى درجات الأمان والراحة للرحلات الجبلية، مع سائقين أمناء ومرشدين يتحدثون العربية."
+          qEn: "Are vehicles equipped for mountain routes and family travel?",
+          a: "نعم، نوفر سيارات دفع رباعي وفانات مرسيدس فيتو وسبرنتر حديثة ومجهزة بأعلى درجات الأمان والراحة للرحلات الجبلية، مع سائقين أمناء ومرشدين يتحدثون العربية.",
+          aEn: "Yes, we provide modern 4x4 vehicles, Mercedes Vito, and Sprinter vans equipped with top-tier safety specifications for alpine roads, driven by trusted chauffeurs and Arabic-speaking guides."
         }
       ]
     }
   };
+  */
+
+  // State
+  let destinationData = {};
+  let currentCountryId = null;
 
   // =========================================================================
-  // 2. ICON GENERATOR
+  // 2. DATABASE SYNC (Direct from MySQL Database)
   // =========================================================================
-  function getIconSvg(type) {
-    switch (type) {
-      case 'passport':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-          <circle cx="12" cy="10" r="3"></circle>
-          <path d="M7 17h10"></path>
+  async function loadAllDataFromDatabase() {
+    try {
+      const response = await fetch('api/faq.php', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`FAQ request failed: ${response.status}`);
+      const parsed = await response.json();
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('Invalid FAQ response');
+      }
+      destinationData = parsed;
+      renderCountriesGrid();
+      checkUrlRoute();
+    } catch (error) {
+      console.warn('تعذر تحميل الأسئلة الشائعة من قاعدة البيانات:', error);
+      destinationData = {};
+      renderCountriesGrid();
+      checkUrlRoute();
+    }
+  }
+
+  // Helper: HTML Escaper
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+  }
+
+  // Helper: Get Clean Region or Country Name (Direct from database fields with Arabic fallback)
+  function getDestRegionOrCountryName(dest, key) {
+    const isEn = typeof window.RoyalI18n !== 'undefined' && window.RoyalI18n.lang === 'en';
+    if (!dest) return "";
+    if (isEn) {
+      const enRegion = (dest.regionEn && dest.regionEn.trim()) || 
+                       (dest.taglineEn && dest.taglineEn.trim()) || 
+                       (dest.region_en && dest.region_en.trim()) || 
+                       (dest.tagline_en && dest.tagline_en.trim());
+      if (enRegion) return enRegion;
+      // Fallback to Arabic field until English is filled
+      return (dest.region && dest.region.trim()) || (dest.tagline && dest.tagline.trim()) || (dest.nameAr || "");
+    }
+    return (dest.region && dest.region.trim()) || (dest.tagline && dest.tagline.trim()) || (dest.nameAr || "");
+  }
+
+  // =========================================================================
+  // 3. FLAG SVG / IMAGE GENERATOR (High-fidelity vector flags & custom uploaded flags)
+  // =========================================================================
+  function getCountryFlagSvg(destOrCode, name = '') {
+    let c = '';
+    let customFlag = '';
+    let label = '';
+
+    if (destOrCode && typeof destOrCode === 'object') {
+      customFlag = destOrCode.customFlag || destOrCode.flag || destOrCode.flagImage || '';
+      c = String(destOrCode.countryCode || destOrCode.id || '').toLowerCase().trim();
+      label = escapeHtml(name || destOrCode.nameAr || destOrCode.id || '');
+    } else {
+      c = String(destOrCode || '').toLowerCase().trim();
+      label = escapeHtml(name || destOrCode || '');
+      if (c.startsWith('data:image/') || c.startsWith('http://') || c.startsWith('https://') || c.includes('/') || c.endsWith('.png') || c.endsWith('.svg') || c.endsWith('.jpg') || c.endsWith('.webp')) {
+        customFlag = destOrCode;
+      }
+    }
+
+    if (customFlag) {
+      if (customFlag.startsWith('<svg')) return customFlag;
+      if (!customFlag.includes('/') && !customFlag.includes('.') && !customFlag.includes(':') && customFlag.length <= 8) {
+        return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;" aria-label="علم ${label}">${escapeHtml(customFlag)}</div>`;
+      }
+      return `<img src="${escapeHtml(customFlag)}" alt="علم ${label}" class="country-flag-svg" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+    }
+
+    switch (c) {
+      case 'indonesia':
+      case 'bali':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم إندونيسيا">
+          <rect width="36" height="12" fill="#CE1126"/>
+          <rect y="12" width="36" height="12" fill="#FFFFFF"/>
         </svg>`;
-      case 'document':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
+
+      case 'thailand':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم تايلاند">
+          <rect width="36" height="24" fill="#A51931"/>
+          <rect y="4" width="36" height="16" fill="#FFFFFF"/>
+          <rect y="8" width="36" height="8" fill="#2D2A4A"/>
         </svg>`;
-      case 'plane':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+
+      case 'mauritius':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم موريشيوس">
+          <rect y="0" width="36" height="6" fill="#EA2839"/>
+          <rect y="6" width="36" height="6" fill="#1A206D"/>
+          <rect y="12" width="36" height="6" fill="#FFD500"/>
+          <rect y="18" width="36" height="6" fill="#00A551"/>
         </svg>`;
-      case 'calendar':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
+
+      case 'tanzania':
+      case 'zanzibar':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم زنجبار وتنزانيا">
+          <polygon points="0,0 36,0 0,24" fill="#1EB53A"/>
+          <polygon points="36,0 36,24 0,24" fill="#00A3DD"/>
+          <polygon points="0,24 0,15.5 36,0 36,8.5" fill="#FFD500"/>
+          <polygon points="0,22 0,17.5 36,2 36,6.5" fill="#000000"/>
         </svg>`;
-      case 'hotel':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 21h18"></path>
-          <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
-          <line x1="9" y1="9" x2="9.01" y2="9"></line>
-          <line x1="15" y1="9" x2="15.01" y2="9"></line>
-          <line x1="9" y1="13" x2="9.01" y2="13"></line>
-          <line x1="15" y1="13" x2="15.01" y2="13"></line>
-          <line x1="9" y1="17" x2="9.01" y2="17"></line>
-          <line x1="15" y1="17" x2="15.01" y2="17"></line>
+
+      case 'uae':
+      case 'dubai':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم الإمارات">
+          <rect x="9" y="0" width="27" height="8" fill="#00732F"/>
+          <rect x="9" y="8" width="27" height="8" fill="#FFFFFF"/>
+          <rect x="9" y="16" width="27" height="8" fill="#000000"/>
+          <rect x="0" y="0" width="9" height="24" fill="#FF0000"/>
         </svg>`;
-      case 'car':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C2.1 10.7 2 10.9 2 11v5c0 .6.4 1 1 1h2"></path>
-          <circle cx="7" cy="17" r="2"></circle>
-          <path d="M9 17h6"></path>
-          <circle cx="17" cy="17" r="2"></circle>
+
+      case 'srilanka':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم سريلانكا">
+          <rect width="36" height="24" fill="#FFBE29"/>
+          <rect x="1" y="1" width="34" height="22" fill="#000000" opacity="0.1"/>
+          <rect x="3.2" y="2.2" width="3" height="19.6" rx="0.5" fill="#005F41"/>
+          <rect x="6.8" y="2.2" width="3" height="19.6" rx="0.5" fill="#EB7A28"/>
+          <rect x="10.8" y="2.2" width="22" height="19.6" rx="0.5" fill="#8D153A"/>
+          <circle cx="12.5" cy="4" r="0.9" fill="#FFBE29"/>
+          <circle cx="31" cy="4" r="0.9" fill="#FFBE29"/>
+          <circle cx="12.5" cy="20" r="0.9" fill="#FFBE29"/>
+          <circle cx="31" cy="20" r="0.9" fill="#FFBE29"/>
+          <path fill="#FFBE29" d="M20 14.5c-.6-1.5 0-3 1.5-3.5 1-.3 2.5.2 3.5 1 .8-.8 1.5-1.8 2-2.5.5.8.5 2-.2 2.8.8.5 1.7 1.2 2.2 2.2.3 0 .7-.3 1-.7v2c-.7.5-1.5.7-2.5.7l.5 1.5-1 .5-.5-1.5c-1.5.2-3-.3-4.5-1l-1 1-1-.5.5-1.5zm7-4.5v-3h1v3h-1z"/>
         </svg>`;
-      case 'activity':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+
+      case 'azerbaijan':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم أذربيجان">
+          <rect y="0" width="36" height="8" fill="#00B9E4"/>
+          <rect y="8" width="36" height="8" fill="#ED1B34"/>
+          <rect y="16" width="36" height="8" fill="#3F9C35"/>
+          <circle cx="16.5" cy="12" r="3.2" fill="#FFFFFF"/>
+          <circle cx="17.3" cy="12" r="2.6" fill="#ED1B34"/>
+          <polygon fill="#FFFFFF" points="20.5,10.2 21.1,11.3 22.3,11.3 21.4,12 21.8,13.1 20.5,12.5 19.2,13.1 19.6,12 18.7,11.3 19.9,11.3"/>
         </svg>`;
-      case 'currency':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="1" x2="12" y2="23"></line>
-          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+
+      case 'georgia':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم جورجيا">
+          <rect width="36" height="24" fill="#FFFFFF"/>
+          <rect x="15" y="0" width="6" height="24" fill="#DA291C"/>
+          <rect x="0" y="9" width="36" height="6" fill="#DA291C"/>
+          <path d="M7.5 2.5v4M5.5 4.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
+          <path d="M28.5 2.5v4M26.5 4.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
+          <path d="M7.5 17.5v4M5.5 19.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
+          <path d="M28.5 17.5v4M26.5 19.5h4" stroke="#DA291C" stroke-width="1.8" stroke-linecap="square"/>
         </svg>`;
-      case 'cutlery':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 2v6a3 3 0 0 1-3 3 3 3 0 0 1-3-3V2"></path>
-          <path d="M15 11v11"></path>
-          <path d="M6 2v20"></path>
-          <path d="M4 2v4a2 2 0 0 0 2 2 2 2 0 0 0 2-2V2"></path>
+
+      case 'maldives':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم المالديف">
+          <rect width="36" height="24" fill="#D21034"/>
+          <rect x="6" y="4" width="24" height="16" fill="#007E3A"/>
+          <path d="M19.5 7.5a4.5 4.5 0 0 0 0 9 4.8 4.8 0 0 1-2.2-4.5 4.8 4.8 0 0 1 2.2-4.5z" fill="#FFFFFF"/>
         </svg>`;
-      case 'train':
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="3" width="16" height="16" rx="2"></rect>
-          <path d="M4 11h16"></path>
-          <path d="M12 3v8"></path>
-          <path d="m8 19-2 3"></path>
-          <path d="m16 19 2 3"></path>
-          <circle cx="8" cy="15" r="1"></circle>
-          <circle cx="16" cy="15" r="1"></circle>
+
+      case 'turkey':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم تركيا">
+          <rect width="36" height="24" fill="#E30A17"/>
+          <circle cx="14" cy="12" r="6" fill="#FFFFFF"/>
+          <circle cx="15.5" cy="12" r="4.8" fill="#E30A17"/>
+          <polygon fill="#FFFFFF" points="19.5,12 23,10.8 21,13.8 21,10.2 23,13.2"/>
         </svg>`;
+
+      case 'italy':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم إيطاليا">
+          <rect width="12" height="24" fill="#009246"/>
+          <rect x="12" width="12" height="24" fill="#FFFFFF"/>
+          <rect x="24" width="12" height="24" fill="#CE2B37"/>
+        </svg>`;
+
+      case 'spain':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم إسبانيا">
+          <rect width="36" height="6" fill="#AA151B"/>
+          <rect y="6" width="36" height="12" fill="#F1BF00"/>
+          <rect y="18" width="36" height="6" fill="#AA151B"/>
+        </svg>`;
+
+      case 'greece':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم اليونان">
+          <rect width="36" height="24" fill="#0D5EAF"/>
+          <rect y="2.67" width="36" height="2.67" fill="#FFFFFF"/>
+          <rect y="8" width="36" height="2.67" fill="#FFFFFF"/>
+          <rect y="13.33" width="36" height="2.67" fill="#FFFFFF"/>
+          <rect y="18.67" width="36" height="2.67" fill="#FFFFFF"/>
+          <rect width="13.33" height="13.33" fill="#0D5EAF"/>
+          <rect x="5.33" width="2.67" height="13.33" fill="#FFFFFF"/>
+          <rect y="5.33" width="13.33" height="2.67" fill="#FFFFFF"/>
+        </svg>`;
+
+      case 'switzerland':
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="علم سويسرا">
+          <rect width="36" height="24" fill="#DA291C"/>
+          <rect x="15" y="5" width="6" height="14" fill="#FFFFFF"/>
+          <rect x="11" y="9" width="14" height="6" fill="#FFFFFF"/>
+        </svg>`;
+
       default:
-        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        // Elegant travel globe emblem for custom or other destinations
+        return `<svg class="country-flag-svg" viewBox="0 0 36 24" aria-label="${label}">
+          <rect width="36" height="24" fill="#0e1f33"/>
+          <circle cx="18" cy="12" r="7.5" fill="none" stroke="#dfb46e" stroke-width="1.4"/>
+          <ellipse cx="18" cy="12" rx="3.5" ry="7.5" fill="none" stroke="#dfb46e" stroke-width="1.2"/>
+          <line x1="10.5" y1="12" x2="25.5" y2="12" stroke="#dfb46e" stroke-width="1.2"/>
         </svg>`;
     }
   }
@@ -390,123 +614,126 @@ document.addEventListener('DOMContentLoaded', () => {
   </svg>`;
 
   // =========================================================================
-  // 3. DOM ELEMENTS
+  // 4. DOM ELEMENTS
   // =========================================================================
   const gridView = document.getElementById('destinationsGridView');
   const detailView = document.getElementById('countryDetailView');
+  const countriesGrid = document.getElementById('countriesGrid');
   const heroMainHeading = document.getElementById('heroMainHeading');
   const heroCountryBadge = document.getElementById('heroCountryBadge');
   const heroSubheading = document.getElementById('heroSubheading');
   const heroBgLayer = document.getElementById('heroBgLayer');
   const btnBackCountries = document.getElementById('btnBackCountries');
+  const btnHomeLink = document.querySelector('.btn-home-link');
   const countryAccordionList = document.getElementById('countryAccordionList');
-  const btnStartPlanning = document.getElementById('btnStartPlanning');
   const btnOtherDestinations = document.getElementById('btnOtherDestinations');
-
-  // Default Hero State (Overview)
-  const defaultHeroBg = "assets/faq/faq-hero.avif";
-  const defaultHeroTitle = "الأسئلة الشائعة";
-  const defaultHeroSub = "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك قبل الانطلاق";
-
-  let currentCountryId = null;
+  const ctaCountryTitle = document.getElementById('ctaCountryTitle');
+  const ctaCountryDesc = document.getElementById('ctaCountryDesc');
+  const ctaWhatsappBtn = document.getElementById('ctaWhatsappBtn');
 
   // =========================================================================
-  // 4. VIEW CONTROLLER FUNCTIONS
+  // 5. RENDER FUNCTIONS
   // =========================================================================
-  function showOverview(smoothScroll = true) {
-    currentCountryId = null;
-    
-    // Toggle views
-    detailView.classList.add('hidden');
-    gridView.classList.remove('hidden');
 
-    // Update Top Nav
-    if (btnBackCountries) {
-      btnBackCountries.style.display = 'none';
-    }
+  // Render Horizontal Destination Cards Grid (View 1)
+  function renderCountriesGrid() {
+    if (!countriesGrid) return;
+    const isEn = typeof window.RoyalI18n !== 'undefined' && window.RoyalI18n.lang === 'en';
 
-    // Reset Hero Content
-    heroMainHeading.textContent = defaultHeroTitle;
-    heroCountryBadge.textContent = "";
-    heroCountryBadge.style.display = "none";
-    heroSubheading.textContent = defaultHeroSub;
-    heroBgLayer.style.backgroundImage = `url('${defaultHeroBg}')`;
-
-    // Clear hash without reload
-    if (window.location.hash) {
-      history.pushState(null, null, ' ');
-    }
-
-    if (smoothScroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
-  function showCountry(countryId, smoothScroll = true) {
-    const data = destinationData[countryId];
-    if (!data) {
-      showOverview();
+    const destKeys = Object.keys(destinationData);
+    if (destKeys.length === 0) {
+      countriesGrid.innerHTML = `
+        <div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--text-dark-muted); font-size: 1.05rem;">
+          ${isEn ? 'No destinations currently registered in the FAQ section.' : 'لا توجد وجهات مسجلة حالياً في قسم الأسئلة الشائعة.'}
+        </div>
+      `;
       return;
     }
 
-    currentCountryId = countryId;
+    countriesGrid.innerHTML = destKeys.map(key => {
+      const dest = destinationData[key] || {};
+      const name = (isEn && dest.nameEn && dest.nameEn.trim()) ? dest.nameEn.trim() : (dest.nameAr || key);
+      const flagSvg = getCountryFlagSvg(dest, name);
+      const regionText = getDestRegionOrCountryName(dest, key);
+      const ariaLabel = isEn ? `View FAQ for ${escapeHtml(name)}` : `عرض الأسئلة الشائعة لوجهة ${escapeHtml(dest.nameAr || key)}`;
+      const title = isEn ? 'View FAQ' : 'عرض الأسئلة';
 
-    // Toggle views
-    gridView.classList.add('hidden');
-    detailView.classList.remove('hidden');
+      return `
+        <article class="dest-card-box banner-card card-theme-clean-white" data-dest="${key}" tabindex="0" role="button" aria-label="${ariaLabel}">
+          <div class="card-content">
+            <div class="faq-dest-row-right">
+              <div class="faq-dest-circle-flag" title="${isEn ? 'Flag of ' + escapeHtml(name) : 'علم ' + escapeHtml(dest.nameAr || key)}">
+                ${flagSvg}
+              </div>
+              <div class="faq-dest-row-info">
+                <h2 class="faq-dest-row-name">${escapeHtml(name)}</h2>
+                <p class="faq-dest-row-sub">${escapeHtml(regionText)}</p>
+              </div>
+            </div>
 
-    // Update Top Nav
-    if (btnBackCountries) {
-      btnBackCountries.style.display = 'inline-flex';
-    }
+            <div class="faq-dest-circle-btn" aria-hidden="true" title="${title}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
 
-    // Update Hero Content
-    heroMainHeading.textContent = "الأسئلة الشائعة";
-    heroCountryBadge.textContent = data.nameAr;
-    heroCountryBadge.style.display = "block";
-    heroSubheading.textContent = data.heroDesc;
-
-    // Update Hero Background Image with local asset and fallback
-    heroBgLayer.style.backgroundImage = `url('${data.image}'), url('${data.fallbackImage}')`;
-
-    // Render Country Questions
-    renderCountryQuestions(data);
-
-    if (btnStartPlanning) {
-      btnStartPlanning.onclick = (e) => {
+    // Attach click and keyboard listeners to newly rendered cards
+    countriesGrid.querySelectorAll('[data-dest]').forEach(card => {
+      card.addEventListener('click', (e) => {
         e.preventDefault();
-      };
-    }
-
-    // Update URL hash
-    window.location.hash = countryId;
-
-    if (smoothScroll) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+        const destId = card.getAttribute('data-dest');
+        showCountry(destId);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const destId = card.getAttribute('data-dest');
+          showCountry(destId);
+        }
+      });
+    });
   }
 
-  // =========================================================================
-  // 5. RENDER ACCORDIONS
-  // =========================================================================
+  // Render Destination Specific Questions (View 2)
   function renderCountryQuestions(data) {
+    if (!countryAccordionList) return;
     countryAccordionList.innerHTML = '';
+    const isEn = typeof window.RoyalI18n !== 'undefined' && window.RoyalI18n.lang === 'en';
 
-    data.questions.forEach((item, index) => {
+    const qList = Array.isArray(data.questions) ? data.questions : [];
+
+    if (qList.length === 0) {
+      countryAccordionList.innerHTML = `
+        <div style="padding: 32px; text-align: center; background: #ffffff; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); color: var(--text-dark-muted); font-size: 0.95rem;">
+          ${isEn ? 'No FAQs are currently registered for this destination. They will be updated shortly by the Royal concierge.' : 'لا توجد أسئلة شائعة مسجلة لهذه الوجهة حالياً. سيتم تحديثها قريباً من قبل إدارة رويال.'}
+        </div>
+      `;
+      return;
+    }
+
+    qList.forEach((item, index) => {
       const card = document.createElement('div');
       card.className = 'faq-acc-card';
+      const questionNum = String(index + 1).padStart(2, '0');
+      // When English: display English text if present; if not present, display Arabic text until English is written
+      const qText = (isEn && item.qEn && item.qEn.trim()) ? item.qEn.trim() : (item.q || '');
+      const aText = (isEn && item.aEn && item.aEn.trim()) ? item.aEn.trim() : (item.a || '');
 
       card.innerHTML = `
         <button type="button" class="faq-acc-header" aria-expanded="false">
           <div class="faq-acc-header-left">
-            <span class="faq-square-icon">${getIconSvg(item.icon)}</span>
-            <span class="faq-acc-title">${item.q}</span>
+            <span class="faq-number-badge">${questionNum}</span>
+            <span class="faq-acc-title">${escapeHtml(qText)}</span>
           </div>
           <span class="faq-acc-chevron">${chevronSvg}</span>
         </button>
         <div class="faq-acc-body">
           <div class="faq-acc-content-box">
-            <p>${item.a}</p>
+            <p>${escapeHtml(aText)}</p>
           </div>
         </div>
       `;
@@ -516,7 +743,7 @@ document.addEventListener('DOMContentLoaded', () => {
       headerBtn.addEventListener('click', () => {
         const isOpen = card.classList.contains('open');
         
-        // Close others in same list if desired
+        // Close other questions in this view
         countryAccordionList.querySelectorAll('.faq-acc-card').forEach(c => {
           c.classList.remove('open');
           c.querySelector('.faq-acc-header')?.setAttribute('aria-expanded', 'false');
@@ -533,37 +760,122 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 6. GENERAL ROYAL QUESTIONS ACCORDION INTERACTIVITY
+  // 6. VIEW CONTROLLER (Overview vs Country Detail)
   // =========================================================================
-  const generalCards = document.querySelectorAll('#generalAccordionList .faq-acc-card');
-  generalCards.forEach(card => {
-    const headerBtn = card.querySelector('.faq-acc-header');
-    if (headerBtn) {
-      headerBtn.addEventListener('click', () => {
-        const isOpen = card.classList.contains('open');
-        generalCards.forEach(c => {
-          c.classList.remove('open');
-          c.querySelector('.faq-acc-header')?.setAttribute('aria-expanded', 'false');
-        });
-        if (!isOpen) {
-          card.classList.add('open');
-          headerBtn.setAttribute('aria-expanded', 'true');
-        }
-      });
+  function showOverview(smoothScroll = true) {
+    currentCountryId = null;
+    const isEn = typeof window.RoyalI18n !== 'undefined' && window.RoyalI18n.lang === 'en';
+
+    // Toggle views
+    if (detailView) detailView.classList.add('hidden');
+    if (gridView) gridView.classList.remove('hidden');
+
+    // Update Top Nav
+    if (btnBackCountries) {
+      btnBackCountries.style.display = 'none';
     }
-  });
+    if (btnHomeLink) {
+      btnHomeLink.style.display = 'inline-flex';
+    }
+
+    // Reset Hero Content (Static Header)
+    if (heroMainHeading) heroMainHeading.textContent = isEn ? "Frequently Asked Questions" : "الأسئلة الشائعة";
+    if (heroCountryBadge) {
+      heroCountryBadge.textContent = "";
+      heroCountryBadge.style.display = "none";
+    }
+    if (heroSubheading) heroSubheading.textContent = isEn ? "Essential questions and comprehensive answers to assist you before embarking" : "أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك قبل الانطلاق";
+    if (heroBgLayer) heroBgLayer.style.backgroundImage = "url('assets/index/faq-section.jpeg')";
+
+    // Clear hash without page reload
+    if (window.location.hash) {
+      history.pushState(null, null, ' ');
+    }
+
+    if (smoothScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function showCountry(countryId, smoothScroll = true) {
+    const data = destinationData[countryId];
+    if (!data) {
+      showOverview(false);
+      return;
+    }
+
+    currentCountryId = countryId;
+    const isEn = typeof window.RoyalI18n !== 'undefined' && window.RoyalI18n.lang === 'en';
+    const cName = (isEn && data.nameEn && data.nameEn.trim()) ? data.nameEn.trim() : (data.nameAr || countryId);
+
+    // Toggle views
+    if (gridView) gridView.classList.add('hidden');
+    if (detailView) detailView.classList.remove('hidden');
+
+    // Update Top Nav
+    if (btnBackCountries) {
+      btnBackCountries.style.display = 'inline-flex';
+    }
+    if (btnHomeLink) {
+      btnHomeLink.style.display = 'none';
+    }
+
+    // Update Hero Content
+    if (heroMainHeading) heroMainHeading.textContent = isEn ? "Frequently Asked Questions" : "الأسئلة الشائعة";
+    if (heroCountryBadge) {
+      heroCountryBadge.textContent = cName;
+      heroCountryBadge.style.display = "block";
+    }
+    const defaultSub = isEn ? `Essential questions and answers to help plan your trip to ${cName}` : `أهم الأسئلة والإجابات لمساعدتك في التخطيط لرحلتك إلى ${data.nameAr || countryId}`;
+    if (heroSubheading) {
+      const heroDesc = isEn 
+        ? ((data.heroDescEn && data.heroDescEn.trim()) || defaultSub) 
+        : ((data.heroDesc && data.heroDesc.trim()) || defaultSub);
+      heroSubheading.textContent = heroDesc;
+    }
+
+    // Update Hero Background
+    const coverImg = data.image || 'assets/index/faq-section.jpeg';
+    if (heroBgLayer) {
+      heroBgLayer.style.backgroundImage = `url('${coverImg}')`;
+    }
+
+    // Render Country Questions
+    renderCountryQuestions(data);
+
+    // Fixed / Static WhatsApp CTA Banner
+    if (ctaCountryTitle) {
+      const defaultTitle = isEn ? `Planning a Visit to ${cName}?` : `هل تخطط لزيارة ${data.nameAr || ''}؟`;
+      const customTitle = isEn 
+        ? ((data.ctaTitleEn && data.ctaTitleEn.trim()) || defaultTitle) 
+        : ((data.ctaTitle && data.ctaTitle.trim()) || defaultTitle);
+      ctaCountryTitle.textContent = customTitle;
+    }
+    if (ctaCountryDesc) {
+      const defaultDesc = isEn 
+        ? "Let the Royal Travel team help design your itinerary and select premier hotels, villas, and activities for a seamless royal experience." 
+        : "دع فريق رويال ترافل يساعدك في تصميم رحلتك واختيار أفضل الفنادق والفلل والأنشطة، لتستمتع بتجربة سياحية متكاملة دون عناء التخطيط.";
+      const customDesc = isEn 
+        ? ((data.ctaDescEn && data.ctaDescEn.trim()) || defaultDesc) 
+        : ((data.ctaDesc && data.ctaDesc.trim()) || defaultDesc);
+      ctaCountryDesc.textContent = customDesc;
+    }
+    if (ctaWhatsappBtn) {
+      const waMsg = isEn ? `Hello Royal Travel, I would like assistance planning my trip to ${cName}` : `مرحباً رويال ترافل، أود المساعدة في تصميم رحلتي إلى ${data.nameAr || ''}`;
+      ctaWhatsappBtn.href = `https://wa.me/972535950287?text=${encodeURIComponent(waMsg)}`;
+    }
+
+    // Update URL hash
+    window.location.hash = countryId;
+
+    if (smoothScroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   // =========================================================================
-  // 7. EVENT LISTENERS & DESTINATION CARD CLICKS
+  // 7. EVENT LISTENERS & URL ROUTING
   // =========================================================================
-  document.querySelectorAll('[data-dest]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      const destId = el.getAttribute('data-dest');
-      showCountry(destId);
-    });
-  });
-
   if (btnBackCountries) {
     btnBackCountries.addEventListener('click', (e) => {
       e.preventDefault();
@@ -578,9 +890,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // =========================================================================
-  // 8. INITIAL ROUTING (Hash & Query parameters)
-  // =========================================================================
+  const heroScrollDown = document.getElementById('heroScrollDown');
+  if (heroScrollDown) {
+    heroScrollDown.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector('.faq-content-container') || document.getElementById('destinationsGridView');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  // Listen to Language Change from i18n switcher
+  window.addEventListener('royal:lang-change', () => {
+    if (currentCountryId) {
+      showCountry(currentCountryId, false);
+    } else {
+      showOverview(false);
+      renderCountriesGrid();
+    }
+  });
+
+  // Check URL Route (Param & Hash support)
   function checkUrlRoute() {
     const urlParams = new URLSearchParams(window.location.search);
     const queryDest = urlParams.get('dest') || urlParams.get('country');
@@ -595,12 +926,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Listen to popstate (back/forward in browser)
+  // Handle browser back/forward buttons
   window.addEventListener('popstate', () => {
     checkUrlRoute();
   });
 
-  // Initial load
-  checkUrlRoute();
+  // =========================================================================
+  // 8. INITIALIZE PAGE
+  // =========================================================================
+  loadAllDataFromDatabase();
 
 });

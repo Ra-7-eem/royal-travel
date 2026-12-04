@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>آراء وتجارب العملاء | رويال للسياحة والسفر</title>
+  <meta name="description" content="اقرأ أصدق رسائل وتجارب عملاء رويال للسياحة والسفر الموثقة عبر واتساب. تقييمات حقيقية تعكس جودة التنظيم، الفخامة، والمصداقية.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/index/logo2.png">
+  <link rel="apple-touch-icon" href="assets/index/logo2.png">
+  <link rel="stylesheet" href="reviews.css?v=4.0">
+  <link rel="stylesheet" href="i18n.css?v=2.0">
+</head>
+<body>
+
+  <div class="page-container">
+
+    <!-- ==================== HERO SECTION & NAVBAR (CINEMATIC PANORAMIC HERO) ==================== -->
+    <header class="reviews-hero" id="reviewsHero">
+      <!-- Background Layers -->
+      <div class="hero-overlay"></div>
+      <div class="hero-bg-layer" id="heroBgLayer"></div>
+
+      <!-- Top Navbar Inside Hero -->
+      <nav class="reviews-top-navbar" aria-label="شريط التنقل العلوي">
+        <!-- Brand Logo with Golden Halo Glow (Right side in RTL) -->
+        <a href="index.html" class="brand-logo-wrap" title="العودة للصفحة الرئيسية">
+          <img src="assets/index/logo2.png" alt="شعار رويال للسياحة والسفر" class="header-logo-img">
+        </a>
+
+        <!-- Nav Action Buttons: Language Switch + الرئيسية (Left side in RTL) -->
+        <div class="nav-actions-wrap">
+          <button type="button" class="lang-switch-btn" aria-label="Switch Language / تغيير اللغة" title="Switch Language / تغيير اللغة">
+            <svg class="lang-switch-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-switch-code">AR</span>
+          </button>
+          <a href="index.html" class="btn-nav-pill">
+            <span data-i18n="nav.home">الرئيسية</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Centered Hero Content -->
+      <div class="hero-inner-content">
+        <span class="hero-category-badge" data-i18n="reviews.heroBadge">آراء وتجارب العملاء</span>
+        <h1 class="hero-main-heading" data-i18n="reviews.heroTitle">آراء العملاء</h1>
+        <p class="hero-subheading" data-i18n="reviews.heroSub">تجارب حقيقية ورسائل صادقة شاركنا إياها مسافرونا بعد عودتهم من رحلاتهم</p>
+      </div>
+    </header>
+
+    <!-- ==================== 3. WHATSAPP CHAT FEED SECTION ==================== -->
+    <main class="whatsapp-chat-section">
+      <div class="whatsapp-chat-window">
+
+        <!-- WhatsApp Chat Window Top Bar -->
+        <div class="chat-top-header">
+          <div class="chat-partner-info">
+            <div class="chat-avatar-wrap">
+              <img src="assets/index/logo2.png" alt="رويال للسياحة والسفر" class="chat-avatar-img">
+              <span class="chat-online-dot" title="متصل الآن"></span>
+            </div>
+            <div class="chat-details-text">
+              <div class="chat-partner-name">
+                <span data-i18n="reviews.chatHeaderTitle">رويال للسياحة والسفر</span>
+                <svg class="verified-check" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+              </div>
+              <span class="chat-partner-status" data-i18n="reviews.chatHeaderSub">متصل الآن • آراء المسافرين بعد الرحلة</span>
+            </div>
+          </div>
+
+          <div class="chat-top-actions">
+            <button type="button" class="chat-top-btn" title="مكالمة واتساب">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </button>
+            <button type="button" class="chat-top-btn" title="خيارات المحادثة">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="2"></circle>
+                <circle cx="12" cy="12" r="2"></circle>
+                <circle cx="12" cy="19" r="2"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Feed Messages Body -->
+        <div class="chat-messages-body">
+
+          <!-- Date Separator Pill -->
+          <div class="chat-date-pill-wrap">
+            <div class="chat-date-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+              <span data-i18n="reviews.datePill">رسائل وتجارب العملاء الموثقة عبر واتساب</span>
+            </div>
+          </div>
+
+          <!-- Message 1 -->
+          <div class="chat-bubble-row">
+            <div class="chat-bubble">
+              <div class="bubble-header">
+                <div class="bubble-sender-info">
+                  <div class="bubble-avatar-mini">هـ</div>
+                  <span class="bubble-sender-name" data-i18n="reviews.r1.sender">هوديا وعائلتها</span>
+                  <div class="bubble-stars" aria-label="5 نجوم">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                </div>
+                <span class="bubble-tag" data-i18n="reviews.r1.tag">رحلة عائلية مثالية</span>
+              </div>
+
+              <div class="bubble-text" data-i18n="reviews.r1.text">يسلم إيديك خيا، بارك الله فيك ع كل شي، الله يرزقك يا رب.
+عنجد كل إشي كان مثالي وروعة، الطقس، الأوتيل وكل الفعاليات، والناس اللي بتشتغل معهم هي وأولادها.
+أحلى عن هيك منلاقيش.
+هوديا بتشكرك كتير كتير. ❤</div>
+
+              <div class="bubble-meta-footer">
+                <span>10:42 ص</span>
+                <!-- WhatsApp Double Blue Checkmarks -->
+                <svg class="double-ticks-svg" viewBox="0 0 16 15" fill="none">
+                  <path d="M15.01 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L3.6 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                  <path d="M11.5 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L.09 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message 2 -->
+          <div class="chat-bubble-row">
+            <div class="chat-bubble">
+              <div class="bubble-header">
+                <div class="bubble-sender-info">
+                  <div class="bubble-avatar-mini">ع</div>
+                  <span class="bubble-sender-name" data-i18n="reviews.r2.sender">أحد مسافري رويال</span>
+                  <div class="bubble-stars" aria-label="5 نجوم">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                </div>
+                <span class="bubble-tag" data-i18n="reviews.r2.tag">مصداقية وأمانة</span>
+              </div>
+
+              <div class="bubble-text" data-i18n="reviews.r2.text">الحمدلله اشي كان بيجنن الله يباركلك بكل قرش اخدتو شكرا كتير على المصداقية وعلى الخدمة.</div>
+
+              <div class="bubble-meta-footer">
+                <span>12:15 م</span>
+                <svg class="double-ticks-svg" viewBox="0 0 16 15" fill="none">
+                  <path d="M15.01 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L3.6 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                  <path d="M11.5 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L.09 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message 3 -->
+          <div class="chat-bubble-row">
+            <div class="chat-bubble">
+              <div class="bubble-header">
+                <div class="bubble-sender-info">
+                  <div class="bubble-avatar-mini">س</div>
+                  <span class="bubble-sender-name" data-i18n="reviews.r3.sender">إحدى عميلات رويال</span>
+                  <div class="bubble-stars" aria-label="5 نجوم">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                </div>
+                <span class="bubble-tag" data-i18n="reviews.r3.tag">خدمة VIP وأوتيل وفيلا</span>
+              </div>
+
+              <div class="bubble-text" data-i18n="reviews.r3.text">حابه أحكيلكم يسلمو إيديكم جدا، الرحله كتير حلوه ومميزه وانتو كتير متعاونين، وكل اشي كان حلو وتنظيم مرتب، وأكيد إذا راح نسافر بس معكم. جدا رحله حلوه ومميزه بكل اشي فيها أوتيل وفيلا والخدمه VIP كانت 🌸</div>
+
+              <div class="bubble-meta-footer">
+                <span>02:30 م</span>
+                <svg class="double-ticks-svg" viewBox="0 0 16 15" fill="none">
+                  <path d="M15.01 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L3.6 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                  <path d="M11.5 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L.09 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message 4 -->
+          <div class="chat-bubble-row">
+            <div class="chat-bubble">
+              <div class="bubble-header">
+                <div class="bubble-sender-info">
+                  <div class="bubble-avatar-mini">م</div>
+                  <span class="bubble-sender-name" data-i18n="reviews.r4.sender">أحد مسافري رويال</span>
+                  <div class="bubble-stars" aria-label="5 نجوم">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                </div>
+                <span class="bubble-tag" data-i18n="reviews.r4.tag">راحة ورضا كامل</span>
+              </div>
+
+              <div class="bubble-text" data-i18n="reviews.r4.text">الحمدلله الصراحة، كلو كان تمام الحمدلله.
+بارك الله فيك على كلشي يا غالي، بتستاهل كل شيكل حلال زلال عليك ❤️</div>
+
+              <div class="bubble-meta-footer">
+                <span>04:18 م</span>
+                <svg class="double-ticks-svg" viewBox="0 0 16 15" fill="none">
+                  <path d="M15.01 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L3.6 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                  <path d="M11.5 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L.09 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message 5 -->
+          <div class="chat-bubble-row">
+            <div class="chat-bubble">
+              <div class="bubble-header">
+                <div class="bubble-sender-info">
+                  <div class="bubble-avatar-mini">أ</div>
+                  <span class="bubble-sender-name" data-i18n="reviews.r5.sender">أحد مسافري رويال</span>
+                  <div class="bubble-stars" aria-label="5 نجوم">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                </div>
+                <span class="bubble-tag" data-i18n="reviews.r5.tag">فنادق فاخرة وسائق خاص</span>
+              </div>
+
+              <div class="bubble-text" data-i18n="reviews.r5.text">الرحلة كانت بتجنّن
+كل إشي كان منظم ومرتب وعلى أعلى مستوى! انبسطنا كثير وكانت تجربة بتفوق التوقعات.
+وشكر خاص للشوفير على لطفه وتعاونه 🙏🏻🙏🏻🙏🏻
+والفنادق اللي أخدناها كانت واو وبالذات الـ Riu بهبل وكلشي بيرفكت فيه.
+عنجد فوق التوقعات مش كلمة.</div>
+
+              <div class="bubble-meta-footer">
+                <span>06:05 م</span>
+                <svg class="double-ticks-svg" viewBox="0 0 16 15" fill="none">
+                  <path d="M15.01 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L3.6 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                  <path d="M11.5 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L.09 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message 6 -->
+          <div class="chat-bubble-row">
+            <div class="chat-bubble">
+              <div class="bubble-header">
+                <div class="bubble-sender-info">
+                  <div class="bubble-avatar-mini">ن</div>
+                  <span class="bubble-sender-name" data-i18n="reviews.r6.sender">أحد مسافري رويال</span>
+                  <div class="bubble-stars" aria-label="5 نجوم">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </div>
+                </div>
+                <span class="bubble-tag" data-i18n="reviews.r6.tag">تنظيم طيران وفنادق وإرشاد</span>
+              </div>
+
+              <div class="bubble-text" data-i18n="reviews.r6.text">لاااا تعليق صراحة، أول إشي حجز طيران مرتب، لأنه مكاتب تانية بحجزوا بدون حجز كرسي عند بعض.
+والمرشد صراحة عنجد هيك معاملة واحترام فش.
+وبالنسبة إلك عنجد شكراً عالترتيب والاهتمام لآخر نقطة.
+اختيار الفندق، نظافة والأكل، احترام العمال، النا، كل إشي مرتب. كان الرحلات ما عليها تعليق سلبي بالمرة، عنجد تسلم ❤️</div>
+
+              <div class="bubble-meta-footer">
+                <span>08:50 م</span>
+                <svg class="double-ticks-svg" viewBox="0 0 16 15" fill="none">
+                  <path d="M15.01 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L3.6 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                  <path d="M11.5 3.316l-7.234 8.784a.65.65 0 01-.482.235.649.649 0 01-.482-.235L.09 8.353a.65.65 0 01.964-.872l2.73 3.314 6.752-8.2a.65.65 0 11.964.721z" fill="currentColor"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 4. CALL TO ACTION SECTION (WHITE) ==================== -->
+    <section class="reviews-cta-section">
+      <div class="cta-box-card">
+        <h2 class="cta-heading" data-i18n="reviews.ctaTitle">أعجبتك تجارب عملائنا؟ <span>خطط لرحلتك القادمة معنا</span></h2>
+        <p class="cta-subtext" data-i18n="reviews.ctaDesc">تواصل مع مستشار السفر في رويال مباشرة لمناقشة وجهتك وتصميم برنامج سياحي خاص يلبي رغباتك بأعلى معايير الراحة والاهتمام.</p>
+        
+        <div class="cta-buttons-wrap">
+          <a href="https://wa.me/972502400674?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D8%AA%D8%AC%D8%A7%D8%B1%D8%A8%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7%20%D8%B1%D8%AD%D9%84%D8%A9" class="btn-cta-whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.23-.19-.48-.31z"/>
+            </svg>
+            <span data-i18n="reviews.ctaWhatsapp">تواصل عبر واتساب</span>
+          </a>
+
+          <a href="custom-trip.html" class="btn-cta-plan">
+            <span data-i18n="reviews.ctaPlan">صمّم رحلتك الخاصة</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER (CLEAN WHITE) ==================== -->
+    <footer class="reviews-footer">
+      <div class="footer-sig-brand" data-i18n="brand.sub">ROYAL TRAVEL</div>
+      <div class="footer-sig-ar" data-i18n="brand.signatureAr">رويال للسياحة والسفر — رحلتك، بصمتنا الخاصة.</div>
+      <div class="footer-copyright" data-i18n="index.copyright">© جميع الحقوق محفوظة لـ رويال للسياحة والسفر</div>
+      <div class="footer-dev-credit" data-i18n="brand.devCredit">تصميم وتطوير Growth Upsell</div>
+    </footer>
+
+    <!-- ==================== 6. FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/972502400674?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%81%D8%B1" 
+       class="floating-whatsapp" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="تواصل مع مستشار السفر الملكي عبر واتساب">
+      <svg class="whatsapp-icon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.23-.19-.48-.31z"/>
+      </svg>
+      <span data-i18n="common.contactUs">تواصل معنا</span>
+    </a>
+
+  </div>
+
+  <script src="i18n.js?v=3.0"></script>
+</body>
+</html>

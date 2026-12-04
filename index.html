@@ -7,8 +7,11 @@
   <meta name="description" content="رويال للسياحة والسفر - نصنع من السفر تجربة استثنائية. رحلات سياحية فاخرة، تصميم رحلتك الخاصة، باقات وعروض حصرية تلبي أعلى معايير الفخامة والراحة.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1.3">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/index/logo2.png">
+  <link rel="apple-touch-icon" href="assets/index/logo2.png">
+  <link rel="stylesheet" href="style.css?v=101.0">
+  <link rel="stylesheet" href="i18n.css?v=101.0">
 </head>
 <body>
 
@@ -37,19 +40,19 @@
       <nav class="navbar" aria-label="القائمة الرئيسية">
         <div class="nav-right">
           <a href="#home" class="logo-link">
-            <span class="logo-text">رويال للسياحة والسفر</span>
+            <img src="assets/index/logo2.png" alt="شعار رويال للسياحة والسفر" class="header-logo-img">
           </a>
         </div>
 
         <ul class="nav-menu" id="navMenu">
-          <li class="nav-item"><a href="#home" class="nav-link active">الرئيسية</a></li>
-          <li class="nav-item"><a href="custom-trip.html" class="nav-link" id="navTripLink">رحلتك الخاصة</a></li>
-          <li class="nav-item"><a href="#destinations" class="nav-link" id="navDestLink">الوجهات</a></li>
-          <li class="nav-item"><a href="packages.html" class="nav-link" id="navPackagesLink">باقات وعروض</a></li>
-          <li class="nav-item"><a href="faq.html" class="nav-link" id="navFaqLink">الأسئلة الشائعة</a></li>
+          <li class="nav-item"><a href="#home" class="nav-link active" data-i18n="nav.home">الرئيسية</a></li>
+          <li class="nav-item"><a href="custom-trip.html" class="nav-link" id="navTripLink" data-i18n="nav.customTrip">رحلتك الخاصة</a></li>
+          <li class="nav-item"><a href="packages.html" class="nav-link" id="navPackagesLink" data-i18n="nav.packages">باقات وعروض</a></li>
+          <li class="nav-item"><a href="faq.html" class="nav-link" id="navFaqLink" data-i18n="nav.faq">الأسئلة الشائعة</a></li>
+          <li class="nav-item"><a href="reviews.html" class="nav-link" id="navReviewsLink" data-i18n="nav.reviews">آراء العملاء</a></li>
           <li class="nav-item nav-item-cta">
             <a href="custom-trip.html" class="btn-planning btn-planning-menu" id="openPlannerBtnMobile" aria-label="ابدأ التخطيط لرحلتك">
-              <span>ابدأ التخطيط</span>
+              <span data-i18n="nav.startPlanning">ابدأ التخطيط</span>
               <svg class="planning-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="7" y1="17" x2="17" y2="7"></line>
                 <polyline points="7 7 17 7 17 17"></polyline>
@@ -59,8 +62,16 @@
         </ul>
 
         <div class="nav-left">
+          <button type="button" class="lang-switch-btn" aria-label="Switch Language / تغيير اللغة" title="Switch Language / تغيير اللغة">
+            <svg class="lang-switch-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-switch-code">AR</span>
+          </button>
           <a href="custom-trip.html" class="btn-planning" id="openPlannerBtn" aria-label="ابدأ التخطيط لرحلتك">
-            <span>ابدأ التخطيط</span>
+            <span data-i18n="nav.startPlanning">ابدأ التخطيط</span>
             <svg class="planning-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
@@ -78,25 +89,24 @@
       <!-- Hero Main Content -->
       <div class="hero-content-wrapper">
         <div class="hero-tagline-wrap">
-          <span class="tagline-text">سفر يليق بك، من أول تفصيل</span>
+          <span class="tagline-line"></span>
+          <span class="tagline-text" id="heroTagline">Royal Travel</span>
           <span class="tagline-line"></span>
         </div>
 
         <div class="hero-headings" id="heroTitles">
           <h1 class="hero-main-title">
-            <span class="title-white title-brand">رويال للسياحة والسفر</span>
-            <span class="title-gold title-accent">نصنع من السفر تجربة</span>
-            <span class="title-white title-sub">استثنائية</span>
+            <span class="title-gold title-accent" id="heroMainHeading" data-i18n="index.slide1.title">من نحن؟</span>
           </h1>
         </div>
 
-        <p class="hero-description" id="heroDesc">
-          في رويال للسياحة والسفر نؤمن أن السفر ليس مجرد وجهة، بل تجربة تبدأ من اللحظة التي تقرر فيها الانطلاق. نختار لك الوجهات بعناية، ونصمم رحلتك وفق احتياجاتك، لنمنحك تجربة تجمع بين الراحة، الفخامة، والدقة في كل التفاصيل. من الرحلات السياحية الفاخرة والعطلات الخاصة، إلى حجوزات الطيران والفنادق وتنظيم برامج السفر المتكاملة، نرافقك بخبرة واهتمام يليقان بك. وجهتك علينا... وتجربتك رويال.
+        <p class="hero-description" id="heroDesc" data-i18n="index.slide1.desc">
+          نحن محمد دويك ومحمد شويكي، مؤسسين Royal Travel، جمعنا شغفنا بالسفر واكتشاف العالم لنقدم لكم تجارب استثنائية. بخبرة شخصية في زيارة أكثر من 18 دولة، وشهادة وكيل سياحة معتمدة، نعمل على تحويل أحلام السفر إلى واقع. نمنحكم حرية تصميم رحلاتكم يوماً بيوم، واختيار وجهاتكم ومغامراتكم وتجاربكم الخاصة. معنا، لا تكتفي باختيار وجهتك، بل تصنع رحلتك بأسلوبك الخاص.
         </p>
 
         <div class="hero-actions">
           <a href="custom-trip.html" class="btn-hero-primary" id="heroPrimaryBtn">
-            <span>اكتشف رحلتك الخاصة</span>
+            <span data-i18n="index.heroBtnPlan">اكتشف رحلتك الخاصة</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
@@ -104,7 +114,7 @@
           </a>
 
           <button type="button" class="btn-hero-outline" id="heroSecondaryBtn">
-            <span>تصفح الوجهات</span>
+            <span data-i18n="index.heroBtnExplore">تصفح الوجهات</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="19" y1="12" x2="5" y2="12"></line>
               <polyline points="12 19 5 12 12 5"></polyline>
@@ -116,7 +126,8 @@
       <!-- Hero Footer Controls (RTL: Tag on Right, Counter on Left) -->
       <div class="hero-bottom-bar">
         <div class="hero-bottom-tag">
-          <span class="bottom-tag-text">اكتشف عالماً من التفاصيل</span>
+          <span class="bottom-tag-line"></span>
+          <span class="bottom-tag-text" data-i18n="index.heroBottomTag">اكتشف عالماً من التفاصيل</span>
           <span class="bottom-tag-line"></span>
         </div>
 
@@ -141,7 +152,7 @@
             <!-- Right side: Text & Buttons -->
             <div class="card-info">
               <div class="card-title-row">
-                <h2 class="card-title">صمّم رحلتك الخاصة</h2>
+                <h2 class="card-title" data-i18n="index.card1.title">صمّم رحلتك الخاصة</h2>
                 <div class="circle-arrow-btn" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -150,10 +161,10 @@
                 </div>
               </div>
 
-              <p class="card-desc">اختر وجهتك، وخصص تفاصيل رحلتك كما تحب.</p>
+              <p class="card-desc" data-i18n="index.card1.desc">اختر وجهتك، وخصص تفاصيل رحلتك كما تحب.</p>
 
               <a href="custom-trip.html" class="card-action-btn" id="openTripModalBtn">
-                <span>اكتشف المزيد</span>
+                <span data-i18n="common.exploreMore">اكتشف المزيد</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="19" y1="12" x2="5" y2="12"></line>
                   <polyline points="12 19 5 12 12 5"></polyline>
@@ -180,7 +191,7 @@
             <!-- Right side: Text & Buttons -->
             <div class="card-info">
               <div class="card-title-row">
-                <h2 class="card-title">باقات وعروض</h2>
+                <h2 class="card-title" data-i18n="index.card2.title">باقات وعروض</h2>
                 <div class="circle-arrow-btn" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -189,10 +200,10 @@
                 </div>
               </div>
 
-              <p class="card-desc">اكتشف أفضل الباقات والعروض الحصرية لرحلاتك حول العالم.</p>
+              <p class="card-desc" data-i18n="index.card2.desc">اكتشف أفضل الباقات والعروض الحصرية لرحلاتك حول العالم.</p>
 
               <a href="packages.html" class="card-action-btn" id="openOffersModalBtn">
-                <span>اكتشف المزيد</span>
+                <span data-i18n="common.exploreMore">اكتشف المزيد</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="19" y1="12" x2="5" y2="12"></line>
                   <polyline points="12 19 5 12 12 5"></polyline>
@@ -220,7 +231,7 @@
             <!-- Right side: Text & Buttons -->
             <div class="card-info">
               <div class="card-title-row">
-                <h2 class="card-title">أسئلة شائعة</h2>
+                <h2 class="card-title" data-i18n="index.card3.title">أسئلة شائعة</h2>
                 <div class="circle-arrow-btn" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -229,10 +240,10 @@
                 </div>
               </div>
 
-              <p class="card-desc">كل ما تحتاج إلى معرفته عن رحلتك، في مكان واحد.</p>
+              <p class="card-desc" data-i18n="index.card3.desc">كل ما تحتاج إلى معرفته عن رحلتك، في مكان واحد.</p>
 
               <a href="faq.html" class="card-action-btn" id="openFaqModalBtn">
-                <span>اكتشف المزيد</span>
+                <span data-i18n="common.exploreMore">اكتشف المزيد</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="19" y1="12" x2="5" y2="12"></line>
                   <polyline points="12 19 5 12 12 5"></polyline>
@@ -246,6 +257,44 @@
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Banner Card 4: آراء العملاء -->
+        <article class="banner-card banner-reviews" id="cardReviews" tabindex="0">
+          <div class="card-bg-overlay"></div>
+          <div class="card-bg-image reviews-img"></div>
+          
+          <div class="card-content">
+            <!-- Right side: Text & Buttons -->
+            <div class="card-info">
+              <div class="card-title-row">
+                <h2 class="card-title" data-i18n="index.card4.title">آراء العملاء</h2>
+                <div class="circle-arrow-btn" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="card-desc" data-i18n="index.card4.desc">تجارب حقيقية وانطباعات استثنائية من مسافري رويال للسياحة والسفر.</p>
+
+              <a href="reviews.html" class="card-action-btn" id="openReviewsModalBtn">
+                <span data-i18n="common.exploreMore">اكتشف المزيد</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Left side: Gold framed icon (5-Star luxury badge) -->
+            <div class="card-icon-box">
+              <svg class="gold-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#dfb46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
             </div>
           </div>
@@ -266,66 +315,126 @@
                 <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
                 <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
               </svg>
-              <span>تواصل معنا — الدعم والمساعدة</span>
+              <span data-i18n="index.support.badge">تواصل معنا — الدعم والمساعدة</span>
             </div>
 
-            <h2 class="support-main-heading">
-              عندك سؤال؟ نحن هنا<br>
-              <span class="heading-gold">لمساعدتك.</span>
+            <h2 class="support-main-heading" data-i18n="index.support.heading">
+              استفساراتك واستشاراتك<br>
+              <span class="heading-gold">السياحية</span>
             </h2>
 
-            <p class="support-desc-text">
-              إذا كانت لديك أي استفسارات حول باقاتنا السياحية، أو ترغب في تصميم رحلة مخصصة تليق بك، أو احتجت لأي مساعدة، اكتب لنا وسيتواصل معك مستشار رويال مباشرة لمساعدتك في كل التفاصيل.
+            <p class="support-desc-text" data-i18n="index.support.desc">
+              هل ترغب بمعرفة المزيد عن إحدى وجهاتنا السياحية أو باقاتنا؟ أو تود حجز استشارة خاصة لمناقشة تفاصيل رحلتك القادمة؟<br><br>
+              يسعد فريق Royal Travel بالإجابة عن استفساراتك، وتقديم المشورة المناسبة، ومساعدتك في اختيار التجربة السياحية التي تلبي تطلعاتك.
             </p>
 
-            <div class="support-feature-list">
-              <div class="support-feature-item">
-                <div class="feature-icon-circle">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                  </svg>
+            <!-- Contact Info: Location & Email -->
+              <div class="support-contact-details">
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/>
+                      <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                  </div>
+                  <div class="contact-detail-text">
+                    <span class="detail-label" data-i18n="index.support.locationLabel">مقر الشركة</span>
+                    <span class="detail-value" data-i18n="index.support.locationVal">القدس - الاصفهاني 15 - طابق 3</span>
+                  </div>
                 </div>
-                <span class="feature-text">أسئلة واستفسارات عامة</span>
+
+                <div class="contact-detail-item">
+                  <div class="contact-detail-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                      <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                  </div>
+                  <div class="contact-detail-text">
+                    <span class="detail-label" data-i18n="index.support.emailLabel">البريد الإلكتروني</span>
+                    <a href="mailto:royaltravel808@gmail.com" class="detail-value detail-link" dir="ltr">royaltravel808@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Column 2: Social Media Simple Circular Icons (No Text) -->
+              <div class="support-social-wrap">
+                <div class="support-social-links">
+                  <!-- Instagram -->
+                  <a href="https://www.instagram.com/royaltravel.25?evlk=MWNoc2lyeWk3bGFmaA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="Instagram" title="Instagram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                  </a>
+
+                  <!-- Facebook -->
+                  <a href="https://www.facebook.com/share/1F1nRX7LW7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="Facebook" title="Facebook">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                  </a>
+
+                  <!-- TikTok -->
+                  <a href="https://www.tiktok.com/@royal.travel25" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="TikTok" title="TikTok">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 0 0-.85-.06A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.81-.06c-.13-.02-.26-.06-.38-.1z"/>
+                    </svg>
+                  </a>
+
+                  <!-- WhatsApp -->
+                  <a href="https://wa.me/972535950287" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="WhatsApp" title="WhatsApp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.23-.19-.48-.31z"/>
+                    </svg>
+                  </a>
+                </div>
               </div>
             </div>
-
-            <div class="support-nav-divider"></div>
-
-            <nav class="support-nav-bar" aria-label="روابط سريعة">
-              <ul class="support-nav-list">
-                <li><a href="#home" class="support-nav-link">الرئيسية</a></li>
-                <li><a href="#custom-trip" class="support-nav-link">صمّم رحلتك</a></li>
-                <li><a href="packages.html" class="support-nav-link">باقات وعروض</a></li>
-                <li><a href="faq.html" class="support-nav-link">الأسئلة الشائعة</a></li>
-              </ul>
-            </nav>
-          </div>
 
           <!-- Left Side: Interactive Contact Form (RTL left column) -->
           <div class="support-form-col">
             <div class="support-form-wrapper">
+              <div class="form-header-intro">
+                <div class="feature-icon-circle">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <span class="form-intro-text" data-i18n="index.support.formIntro">تواصل مع مستشارينا، ودعنا نساعدك في التخطيط لرحلتك القادمة.</span>
+              </div>
               <form id="supportWhatsappForm" class="support-contact-form" novalidate>
                 <div class="form-row-two-cols">
                   <div class="form-group">
-                    <label for="supportName" class="support-label">الاسم</label>
-                    <input type="text" id="supportName" name="name" class="support-input" placeholder="اسمك الكريم" required autocomplete="name">
+                    <label for="supportName" class="support-label" data-i18n="index.support.name">الاسم</label>
+                    <input type="text" id="supportName" name="name" class="support-input" placeholder="اسمك الكريم" data-i18n-placeholder="index.support.namePlh" required autocomplete="name">
                   </div>
                   <div class="form-group">
-                    <label for="supportPhone" class="support-label">رقم الهاتف</label>
-                    <input type="tel" id="supportPhone" name="phone" class="support-input" placeholder="رقم هاتفك أو الواتساب" dir="ltr" style="text-align: right;" autocomplete="tel">
+                    <label for="supportPhone" class="support-label" data-i18n="index.support.phone">رقم الهاتف</label>
+                    <input type="tel" id="supportPhone" name="phone" class="support-input" placeholder="رقم هاتفك أو الواتساب" data-i18n-placeholder="index.support.phonePlh" dir="ltr" style="text-align: right;" autocomplete="tel">
+                  </div>
+                </div>
+
+                <div class="form-row-two-cols">
+                  <div class="form-group">
+                    <label for="supportVisitDate" class="support-label" data-i18n="index.support.date">اليوم المفضل للزيارة / الاستشارة</label>
+                    <input type="date" id="supportVisitDate" name="visitDate" class="support-input">
+                  </div>
+                  <div class="form-group">
+                    <label for="supportVisitTime" class="support-label" data-i18n="index.support.time">الوقت المفضل</label>
+                    <input type="time" id="supportVisitTime" name="visitTime" class="support-input">
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="supportMessage" class="support-label">كيف نقدر نساعدك؟</label>
-                  <textarea id="supportMessage" name="message" class="support-textarea" rows="4" placeholder="اكتب سؤالك أو تفاصيل استفسارك حول وجهتك ورحلتك..." required></textarea>
+                  <label for="supportMessage" class="support-label" data-i18n="index.support.msg">كيف نقدر نساعدك؟</label>
+                  <textarea id="supportMessage" name="message" class="support-textarea" rows="4" placeholder="اكتب سؤالك أو تفاصيل استفسارك حول وجهتك ورحلتك..." data-i18n-placeholder="index.support.msgPlh" required></textarea>
                 </div>
 
                 <div class="form-action-row">
                   <button type="submit" class="btn-support-whatsapp" id="btnSubmitSupport">
-                    <span>تواصل مع الدعم عبر واتساب</span>
+                    <span data-i18n="index.support.submitBtn">تواصل مع الدعم عبر واتساب</span>
                     <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="19" y1="12" x2="5" y2="12"></line>
                       <polyline points="12 19 5 12 12 5"></polyline>
@@ -343,9 +452,10 @@
 
         <!-- Bottom Footer Branding Bar -->
         <div class="support-bottom-bar">
-          <div class="bottom-brand-name">رويال للسياحة والسفر</div>
-          <div class="bottom-brand-tagline">وجهتك علينا... وتجربتك رويال.</div>
-          <div class="bottom-copyright">© رويال للسياحة والسفر</div>
+          <div class="footer-sig-brand" data-i18n="brand.sub">ROYAL TRAVEL</div>
+          <div class="footer-sig-en" data-i18n="brand.signature">Your Journey, Our Signature</div>
+          <div class="footer-sig-ar" data-i18n="brand.signatureAr">رحلتك، بصمتنا الخاصة.</div>
+          <div class="footer-dev-credit" data-i18n="brand.devCredit">تصميم وتطوير Growth Upsell</div>
         </div>
       </div>
     </footer>
@@ -355,7 +465,7 @@
 
 
   <!-- FLOATING CONCIERGE WHATSAPP BUTTON -->
-  <a href="https://wa.me/972502400674?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%81%D8%B1" 
+  <a href="https://wa.me/972535950287?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%B1%D9%88%D9%8A%D8%A7%D9%84%20%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%81%D8%B1" 
      class="floating-whatsapp" 
      target="_blank" 
      rel="noopener noreferrer" 
@@ -364,11 +474,12 @@
     <svg class="whatsapp-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.25-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.69 8.23-8.23 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.78 2.71 4.3 3.8.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.23-.19-.48-.31z"/>
     </svg>
-    <span class="whatsapp-label">تواصل معنا</span>
+    <span class="whatsapp-label" data-i18n="common.contactUs">تواصل معنا</span>
   </a>
 
 
 
-  <script src="script.js?v=1.3"></script>
+  <script src="i18n.js?v=100.0"></script>
+  <script src="script.js?v=100.0"></script>
 </body>
 </html>

@@ -1,0 +1,815 @@
+/* ==========================================================================
+   ROYAL TRAVEL & TOURISM (رويال للسياحة والسفر)
+   Customer Reviews & WhatsApp Chat Theme (reviews.css)
+   ========================================================================== */
+
+:root {
+  --font-primary: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-secondary: 'Tajawal', sans-serif;
+
+  /* WhatsApp Light Theme Colors */
+  --wa-bg: #efeae2;
+  --wa-bg-white: #ffffff;
+  --wa-header-bg: #f0f2f5;
+  --wa-bubble-bg: #ffffff;
+  --wa-bubble-reply: #f0f2f5;
+  --wa-green-primary: #008069;
+  --wa-green-dark: #075e54;
+  --wa-green-light: #25d366;
+  --wa-blue-ticks: #53bdeb;
+  --wa-text-primary: #111b21;
+  --wa-text-secondary: #667781;
+  --wa-text-muted: #8696a0;
+  --wa-border: #e9edef;
+  --wa-border-light: rgba(0, 0, 0, 0.08);
+
+  /* Royal Luxury Gold Accents */
+  --gold-primary: #c5974c;
+  --gold-dark: #a2742d;
+  --gold-light: #dfb46e;
+  --gold-soft: rgba(197, 151, 76, 0.12);
+  --gold-border: rgba(197, 151, 76, 0.3);
+
+  --radius-bubble: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-bubble: 0 1px 3px rgba(11, 20, 26, 0.12), 0 1px 2px rgba(11, 20, 26, 0.08);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.12);
+
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  direction: rtl;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: #ffffff;
+  color: var(--wa-text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* ==================== 1. HERO SECTION & TOP NAVBAR (CINEMATIC PANORAMIC) ==================== */
+.reviews-hero {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 520px;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 85px 24px;
+  border-bottom: 1px solid rgba(223, 180, 110, 0.25);
+  transition: background-image 0.5s ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .reviews-hero {
+    min-height: 400px;
+    padding: 65px 16px;
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 900px 420px at center, rgba(6, 13, 22, 0.18) 0%, transparent 80%),
+    linear-gradient(
+      180deg,
+      rgba(6, 13, 22, 0.42) 0%,
+      rgba(8, 16, 26, 0.12) 35%,
+      rgba(6, 12, 20, 0.25) 65%,
+      rgba(6, 12, 20, 0.55) 88%,
+      rgba(6, 12, 20, 0.75) 100%
+    );
+  z-index: 1;
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/index/reviews.avif');
+  background-size: cover;
+  background-position: center center;
+  transform: scale(1.02);
+  transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 0;
+}
+
+.reviews-hero:hover .hero-bg-layer {
+  transform: scale(1.06);
+}
+
+/* Top Navbar inside Hero */
+.reviews-top-navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px max(32px, calc((100% - 1380px) / 2)) 18px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+@media (max-width: 768px) {
+  .reviews-top-navbar {
+    padding: 16px 20px 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  .reviews-top-navbar {
+    padding: 14px 14px;
+  }
+}
+
+.brand-logo-wrap {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Enlarged Logo with Golden Halo Glow Lighting */
+.header-logo-img {
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px rgba(255, 220, 130, 0.9)) drop-shadow(0 0 18px rgba(223, 180, 110, 0.65));
+  transition: transform var(--transition-fast);
+}
+
+.brand-logo-wrap:hover .header-logo-img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .header-logo-img {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+.nav-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Home Button Pill */
+.btn-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 22px;
+  border-radius: var(--radius-pill);
+  background: rgba(10, 20, 30, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-nav-pill:hover {
+  background: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #0b141e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 540px) {
+  .btn-nav-pill {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+}
+
+/* Hero Center Content */
+.hero-inner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+/* Hero Category Badge */
+.hero-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 20px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 16, 26, 0.72);
+  border: 1px solid rgba(223, 180, 110, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.92rem;
+  color: #f1cf88;
+  font-weight: 800;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 16px rgba(223, 180, 110, 0.5);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 18px rgba(223, 180, 110, 0.25);
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Main Heading Matching other sections */
+.hero-main-heading {
+  font-size: clamp(2.5rem, 5.2vw, 3.8rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.25;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  letter-spacing: -0.5px;
+  -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.35);
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 5px 14px rgba(0, 0, 0, 0.95),
+    0 10px 28px rgba(0, 0, 0, 0.9),
+    0 18px 45px rgba(0, 0, 0, 0.85);
+  animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (max-width: 768px) {
+  .hero-main-heading {
+    font-size: clamp(1.95rem, 6.8vw, 2.35rem);
+    margin-top: 10px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+  }
+}
+
+/* Subheading Matching other sections */
+.hero-subheading {
+  font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.65;
+  max-width: 720px;
+  margin: 0 auto;
+  text-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 4px 14px rgba(0, 0, 0, 0.95),
+    0 8px 26px rgba(0, 0, 0, 0.85);
+  animation: heroFadeUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+@media (max-width: 768px) {
+  .hero-subheading {
+    font-size: 1rem;
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== 3. WHATSAPP CHAT FEED SECTION ==================== */
+.whatsapp-chat-section {
+  position: relative;
+  width: 100%;
+  padding: 30px 20px 60px;
+  /* Authentic WhatsApp Doodle Chat Background on White/Soft Cream */
+  background-color: var(--wa-bg);
+  background-image: 
+    radial-gradient(#d1c7b7 0.75px, transparent 0.75px),
+    radial-gradient(#d1c7b7 0.75px, #efeae2 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Authentic WhatsApp Chat Container Card */
+.whatsapp-chat-window {
+  max-width: 980px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: rgba(239, 234, 226, 0.75);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* WhatsApp Chat Window Top Bar */
+.chat-top-header {
+  background: var(--wa-header-bg);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--wa-border);
+}
+
+.chat-partner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-avatar-wrap {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chat-avatar-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.chat-online-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 13px;
+  height: 13px;
+  background: #25d366;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.chat-details-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-partner-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--wa-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-partner-name .verified-check {
+  width: 16px;
+  height: 16px;
+  color: #25d366;
+}
+
+.chat-partner-status {
+  font-size: 0.82rem;
+  color: var(--wa-text-secondary);
+  font-weight: 600;
+}
+
+.chat-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--wa-text-secondary);
+}
+
+.chat-top-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--wa-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.chat-top-btn:hover {
+  background: #e2e8f0;
+  color: var(--wa-text-primary);
+}
+
+/* Chat Messages Feed Body */
+.chat-messages-body {
+  padding: 24px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* WhatsApp Date Separator Pill */
+.chat-date-pill-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.chat-date-pill {
+  background: #ffffff;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--wa-text-secondary);
+  box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* WhatsApp Message Bubble */
+.chat-bubble-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  width: 100%;
+}
+
+.chat-bubble {
+  position: relative;
+  max-width: 820px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px 16px 16px 4px;
+  padding: 16px 20px 14px;
+  box-shadow: var(--shadow-bubble);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-fast);
+}
+
+.chat-bubble:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(197, 151, 76, 0.3);
+}
+
+/* WhatsApp Chat Bubble Tail in RTL (Left-bottom / right-bottom) */
+.chat-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-bottom: 12px solid #ffffff;
+  border-right: 10px solid transparent;
+}
+
+/* Bubble Header (Sender & Tag) */
+.bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bubble-sender-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bubble-avatar-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  color: #1b5e20;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bubble-sender-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--wa-green-primary);
+}
+
+.bubble-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #eab308;
+}
+
+.bubble-stars svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.bubble-tag {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Bubble Message Text */
+.bubble-text {
+  font-size: 1.02rem;
+  color: var(--wa-text-primary);
+  line-height: 1.8;
+  font-family: var(--font-secondary);
+  white-space: pre-line;
+  margin-bottom: 8px;
+}
+
+/* Bubble Meta (Time & Blue Double Ticks) */
+.bubble-meta-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--wa-text-muted);
+  font-weight: 600;
+  user-select: none;
+}
+
+.double-ticks-svg {
+  width: 18px;
+  height: 18px;
+  color: var(--wa-blue-ticks);
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ==================== 4. CALL TO ACTION SECTION (CLEAN WHITE) ==================== */
+.reviews-cta-section {
+  background: #ffffff;
+  padding: 50px 24px;
+  border-top: 1px solid var(--wa-border);
+  text-align: center;
+}
+
+.cta-box-card {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 30px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cta-heading {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  font-weight: 900;
+  color: #0b141e;
+}
+
+.cta-heading span {
+  color: var(--gold-primary);
+}
+
+.cta-subtext {
+  font-size: 1rem;
+  color: var(--wa-text-secondary);
+  max-width: 620px;
+  line-height: 1.7;
+  font-family: var(--font-secondary);
+}
+
+.cta-buttons-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.btn-cta-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.btn-cta-whatsapp:hover {
+  background: #20bd5a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+.btn-cta-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  background: #0b141e;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(11, 20, 30, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.btn-cta-plan:hover {
+  background: #1c2e42;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(11, 20, 30, 0.35);
+}
+
+/* ==================== 5. FOOTER (CLEAN WHITE) ==================== */
+.reviews-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--wa-border);
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.footer-sig-brand {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--gold-primary);
+  margin-bottom: 4px;
+}
+
+.footer-sig-ar {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0b141e;
+  margin-bottom: 8px;
+}
+
+.footer-copyright {
+  font-size: 0.8rem;
+  color: var(--wa-text-secondary);
+}
+
+/* ==================== 6. FLOATING WHATSAPP BUTTON ==================== */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #25d366;
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.45);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.92rem;
+  transition: all var(--transition-fast);
+}
+
+.floating-whatsapp:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+  .reviews-top-nav {
+    padding: 10px 16px;
+  }
+  .brand-logo-wrap img {
+    height: 38px;
+  }
+  .btn-nav-pill {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+  .reviews-page-header {
+    padding: 30px 16px 20px;
+  }
+  .whatsapp-chat-section {
+    padding: 20px 12px 40px;
+  }
+  .chat-messages-body {
+    padding: 18px 12px 24px;
+    gap: 16px;
+  }
+  .chat-bubble {
+    padding: 14px 16px 12px;
+  }
+  .bubble-text {
+    font-size: 0.95rem;
+  }
+  .chat-top-header {
+    padding: 10px 14px;
+  }
+  .chat-partner-info {
+    gap: 10px;
+  }
+  .chat-avatar-wrap {
+    width: 40px;
+    height: 40px;
+  }
+  .chat-avatar-img {
+    width: 26px;
+    height: 26px;
+  }
+  .floating-whatsapp span {
+    display: none;
+  }
+  .floating-whatsapp {
+    padding: 14px;
+    border-radius: 50%;
+    bottom: 20px;
+    left: 20px;
+  }
+  .cta-buttons-wrap {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-cta-whatsapp,
+  .btn-cta-plan {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 11px 18px;
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+  .btn-cta-whatsapp svg,
+  .btn-cta-plan svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+}

@@ -1,0 +1,339 @@
+/* ==========================================================================
+   ROYAL TRAVEL & TOURISM (رويال للسياحة والسفر)
+   Internationalization & LTR Styles (i18n.css)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* --- Language Switcher Button (Shared Luxury Icon + 2-Letter Code Component) --- */
+.lang-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  background: rgba(8, 16, 26, 0.55);
+  border: 1px solid rgba(223, 180, 110, 0.45);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  user-select: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.lang-switch-btn:hover {
+  background: rgba(223, 180, 110, 0.2);
+  border-color: #dfb46e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(223, 180, 110, 0.35);
+}
+
+.lang-switch-btn:active {
+  transform: scale(0.96);
+}
+
+.lang-switch-icon {
+  width: 17px;
+  height: 17px;
+  display: block;
+  stroke: #dfb46e;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.lang-switch-code {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.lang-switch-btn:hover .lang-switch-icon {
+  transform: rotate(18deg);
+}
+
+.lang-switch-btn:hover .lang-switch-code {
+  color: #fce7b8;
+}
+
+/* Light theme navbar variation for language switch */
+.navbar-light .lang-switch-btn,
+.reviews-top-nav .lang-switch-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(223, 180, 110, 0.45);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+
+.navbar-light .lang-switch-btn .lang-switch-code,
+.reviews-top-nav .lang-switch-btn .lang-switch-code {
+  color: #0f172a;
+}
+
+.navbar-light .lang-switch-btn:hover,
+.reviews-top-nav .lang-switch-btn:hover {
+  background: #ffffff;
+  border-color: #dfb46e;
+}
+
+.navbar-light .lang-switch-btn:hover .lang-switch-code,
+.reviews-top-nav .lang-switch-btn:hover .lang-switch-code {
+  color: #b8862d;
+}
+
+/* Custom Trip Top Nav Button */
+.custom-trip-top-nav .lang-switch-btn,
+.faq-top-navbar .lang-switch-btn,
+.packages-top-nav .lang-switch-btn,
+.reviews-top-navbar .lang-switch-btn {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 13px;
+}
+
+/* --- Global LTR Mode Overrides --- */
+html[dir="ltr"],
+html[dir="ltr"] body,
+html[dir="ltr"] body.packages-dark-theme,
+body.royal-ltr,
+body.packages-dark-theme.royal-ltr {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html[dir="ltr"] body,
+html[dir="ltr"] body.packages-dark-theme,
+body.royal-ltr,
+html[dir="ltr"] input,
+html[dir="ltr"] select,
+html[dir="ltr"] textarea,
+html[dir="ltr"] button {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Flip directional arrows in LTR */
+html[dir="ltr"] .circle-arrow-btn svg,
+html[dir="ltr"] .card-action-btn svg,
+html[dir="ltr"] .planning-arrow,
+html[dir="ltr"] .btn-arrow-icon,
+html[dir="ltr"] .btn-hero-primary svg,
+html[dir="ltr"] .btn-hero-outline svg,
+html[dir="ltr"] .btn-nav-pill svg,
+html[dir="ltr"] .btn-cta-plan svg {
+  transform: scaleX(-1);
+}
+
+html[dir="ltr"] .btn-hero-primary:hover svg,
+html[dir="ltr"] .btn-hero-outline:hover svg {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+html[dir="ltr"] .banner-card:hover .circle-arrow-btn {
+  transform: translateX(3px);
+}
+
+/* Cards layout adjustments for LTR */
+html[dir="ltr"] .card-title-row {
+  flex-direction: row;
+}
+
+/* Support Form alignment in LTR */
+html[dir="ltr"] #supportPhone {
+  text-align: left !important;
+}
+
+/* WhatsApp chat bubble tail flip in LTR */
+html[dir="ltr"] .chat-bubble::after {
+  right: auto;
+  left: -8px;
+  border-right: 0;
+  border-left: 10px solid transparent;
+}
+
+/* Floating WhatsApp position in LTR stays comfortable on right or left */
+html[dir="ltr"] .floating-whatsapp {
+  left: auto;
+  right: calc(30px + env(safe-area-inset-right, 0px));
+}
+
+@media (max-width: 600px) {
+  html[dir="ltr"] .floating-whatsapp {
+    left: auto;
+    right: calc(20px + env(safe-area-inset-right, 0px));
+  }
+}
+
+html[dir="ltr"] .footer-dev-credit {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.4px;
+}
+
+html[dir="ltr"] .brand-ar {
+  direction: ltr !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PACKAGES PAGE & TRIP DETAILS ACCORDION MODAL LTR OVERRIDES
+   ========================================================================== */
+
+/* Header Row in Offers Section: Heading on Left, Counter on Right */
+html[dir="ltr"] .offers-header-row,
+body.royal-ltr .offers-header-row {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+}
+
+html[dir="ltr"] .offers-main-heading,
+body.royal-ltr .offers-main-heading {
+  text-align: left !important;
+}
+
+html[dir="ltr"] .offers-counter,
+body.royal-ltr .offers-counter {
+  text-align: right !important;
+  direction: ltr !important;
+}
+
+/* Disclaimer at bottom: strictly LTR so leading dot stays at end */
+html[dir="ltr"] .offers-disclaimer,
+body.royal-ltr .offers-disclaimer {
+  direction: ltr !important;
+  text-align: center !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Trip Details Modal */
+html[dir="ltr"] #tripDetailsModal .modal-card-accordion,
+body.royal-ltr #tripDetailsModal .modal-card-accordion,
+html[dir="ltr"] #cancellationModal .modal-card-accordion,
+body.royal-ltr #cancellationModal .modal-card-accordion {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html[dir="ltr"] .modal-header-top-row,
+body.royal-ltr .modal-header-top-row {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+html[dir="ltr"] .modal-title-acc,
+body.royal-ltr .modal-title-acc,
+html[dir="ltr"] .modal-subtitle-acc,
+body.royal-ltr .modal-subtitle-acc {
+  text-align: left !important;
+}
+
+/* Accordion Header in LTR: Number & Title on left, Chevron on right */
+html[dir="ltr"] .acc-header-btn,
+body.royal-ltr .acc-header-btn {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+html[dir="ltr"] .acc-header-right,
+body.royal-ltr .acc-header-right {
+  direction: ltr !important;
+  flex-direction: row !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+html[dir="ltr"] .acc-info-row,
+body.royal-ltr .acc-info-row {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+html[dir="ltr"] .acc-info-label,
+body.royal-ltr .acc-info-label {
+  text-align: left !important;
+}
+
+html[dir="ltr"] .acc-info-val,
+body.royal-ltr .acc-info-val {
+  text-align: right !important;
+  direction: ltr !important;
+}
+
+/* Services list in LTR */
+html[dir="ltr"] .acc-service-row,
+body.royal-ltr .acc-service-row {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+}
+
+html[dir="ltr"] .service-row-text,
+body.royal-ltr .service-row-text {
+  text-align: left !important;
+}
+
+/* Fixed Bottom Bar in Modal: Price on left, Book Now button on right */
+html[dir="ltr"] .modal-fixed-bottom-bar,
+body.royal-ltr .modal-fixed-bottom-bar {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+html[dir="ltr"] .modal-fixed-price-wrap,
+body.royal-ltr .modal-fixed-price-wrap {
+  text-align: left !important;
+}
+
+html[dir="ltr"] .modal-fixed-price-row,
+body.royal-ltr .modal-fixed-price-row {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: baseline !important;
+}
+
+html[dir="ltr"] .flight-card-route,
+body.royal-ltr .flight-card-route,
+html[dir="ltr"] .flight-route-row,
+body.royal-ltr .flight-route-row {
+  direction: ltr !important;
+  flex-direction: row !important;
+}
+
+html[dir="ltr"] .flight-card-tag,
+body.royal-ltr .flight-card-tag {
+  left: auto !important;
+  right: 14px !important;
+}
+
+/* Multi-hotel switcher in LTR */
+html[dir="ltr"] .hotels-switcher-header,
+body.royal-ltr .hotels-switcher-header {
+  direction: ltr !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+}
+
+html[dir="ltr"] .hotel-nav-pill-btn,
+body.royal-ltr .hotel-nav-pill-btn {
+  direction: ltr !important;
+  flex-direction: row !important;
+}
