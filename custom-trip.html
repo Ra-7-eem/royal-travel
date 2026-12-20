@@ -3666,12 +3666,29 @@ function syncSuggestedHotels() {
     return;
   }
 
+  const prevList = Array.isArray(S.hotels) ? S.hotels : [];
+  const sameSelection =
+    prevList.length === validList.length &&
+    validList.every(h => prevList.some(x => x.id === h.id && x.nights >= 1));
+
+  if (sameSelection) {
+    S.hotels = validList.map(h => {
+      const prev = prevList.find(x => x.id === h.id);
+      return {
+        id: h.id,
+        nights: Math.max(1, prev.nights),
+        room: (prev && prev.room) || (h.rooms && h.rooms[0]) || 'غرفة قياسية'
+      };
+    });
+    return;
+  }
+
   const k = validList.length;
   const base = Math.max(1, Math.floor(n / k));
   let rem = n - (base * k);
 
   S.hotels = validList.map((h, idx) => {
-    const prev = (S.hotels || []).find(x => x.id === h.id);
+    const prev = prevList.find(x => x.id === h.id);
     let hNights = base;
     if (idx === k - 1) {
       hNights += rem;
@@ -4458,10 +4475,17 @@ function vSuggested() {
               <small class="sarea">${ICON.pinSm}${h.area || ''} · ${isSel ? nightsWord(hotelNights) : nightsWord(n - 1)}</small>
             </span>
             <span class="achips">${(h.feats || []).map(f => `<span>${f}</span>`).join('')}</span>
-            <div class="stay-actions">
+            <div class="stay-actions" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
               <button type="button" class="btn-stay-details" data-a="hotel-details" data-id="${h.id}">
                 ${isEn ? 'View Details' : 'عرض التفاصيل'}
               </button>
+              ${(isSel && chosenCount > 1) ? `
+                <div class="stepper sm" title="${isEn ? 'Adjust nights for this accommodation' : 'تعديل عدد الليالي لهذا المكان'}">
+                  <button type="button" class="rnd plus" data-a="hn+" data-v="${h.id}">+</button>
+                  <output>${nightsWord(hotelNights)}</output>
+                  <button type="button" class="rnd" data-a="hn-" data-v="${h.id}" ${hotelNights <= 1 ? 'disabled' : ''}>−</button>
+                </div>
+              ` : ''}
             </div>
           </span>
         </div>`;
