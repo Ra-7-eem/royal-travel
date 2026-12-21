@@ -3648,19 +3648,32 @@ function sugStaysList() {
   return (d.hotels && d.hotels.length) ? d.hotels.filter(h => !h.placeholder).slice(0, 3) : [];
 }
 
+function sugHotelDays(hotelId) {
+  const d = D();
+  if (!d || !d.packages || !S.tier) return null;
+  const pkg = d.packages[S.tier] || d.packages[S.tier.id];
+  if (!pkg) return null;
+  const curDaysKey = String(days());
+  if (pkg.hotelDaysByDuration && pkg.hotelDaysByDuration[curDaysKey] && pkg.hotelDaysByDuration[curDaysKey][hotelId] != null) {
+    const val = parseInt(pkg.hotelDaysByDuration[curDaysKey][hotelId], 10);
+    if (val > 0) return val;
+  }
+  if (pkg.hotelDays && typeof pkg.hotelDays === 'object' && pkg.hotelDays[hotelId] != null) {
+    const val = parseInt(pkg.hotelDays[hotelId], 10);
+    if (val > 0) return val;
+  }
+  return null;
+}
+
 function syncSuggestedHotels() {
   const n = stayNights();
-  if (!Array.isArray(S.sstays)) S.sstays = [];
   const currentStays = sugStaysList();
 
-  if (S.sstays.length === 0 && S.sstay && currentStays.some(h => h.id === S.sstay)) {
-    S.sstays = [S.sstay];
-  }
+  // In suggested program, all configured hotels are fixed (not user-selectable).
+  S.sstays = currentStays.map(h => h.id);
+  S.sstay = S.sstays[0] || '';
 
-  // Filter out any stays not in currentStays
-  S.sstays = S.sstays.filter(id => currentStays.some(h => h.id === id));
-
-  const validList = S.sstays.map(id => hotel(id)).filter(Boolean);
+  const validList = currentStays.filter(Boolean);
   if (validList.length === 0) {
     S.hotels = [];
     return;
@@ -3672,8 +3685,9 @@ function syncSuggestedHotels() {
 
   S.hotels = validList.map((h, idx) => {
     const prev = (S.hotels || []).find(x => x.id === h.id);
-    let hNights = base;
-    if (idx === k - 1) {
+    const configuredDays = sugHotelDays(h.id);
+    let hNights = configuredDays !== null ? configuredDays : base;
+    if (configuredDays === null && idx === k - 1) {
       hNights += rem;
     }
     return {
@@ -4435,27 +4449,24 @@ function vSuggested() {
 
   const stays = `<section class="fs" id="sg-stay">${H(stayHeadTitle, ICON.bed)}
       <p class="sub" style="margin-top:-4px;margin-bottom:12px;color:var(--gold-ink);font-size:0.86rem;font-weight:600;">
-        ${isEn ? 'You can choose more than one hotel or resort to split your stay across the trip.' : 'يمكنك اختيار أكثر من فندق أو منتجع لتوزيع إقامتك أثناء الرحلة.'}
+        ${isEn ? 'The accommodations and number of days below are fixed as part of this suggested program.' : 'أماكن الإقامة وعدد الأيام التالية ثابتة ضمن هذا البرنامج المقترح.'}
       </p>
-      <div class="stays" role="group" aria-label="${isEn ? 'Accommodation' : 'الإقامة'}">${currentStays.length ? currentStays.map(h => {
-        const isSel = (S.sstays || []).includes(h.id);
+      <div class="stays" role="list" aria-label="${isEn ? 'Accommodation' : 'الإقامة'}">${currentStays.length ? currentStays.map(h => {
         const curHotelObj = S.hotels.find(x => x.id === h.id);
-        const hotelNights = curHotelObj ? curHotelObj.nights : Math.max(1, Math.round((n - 1) / Math.max(1, chosenCount)));
+        const hotelDays = curHotelObj ? curHotelObj.nights : (sugHotelDays(h.id) || Math.max(1, Math.round((n - 1) / Math.max(1, chosenCount))));
         const hotelDisplayName = hName(h);
         return `
-        <div role="checkbox" tabindex="0" class="stay ${isSel ? 'sel' : ''}" data-a="sstay" data-v="${h.id}" aria-checked="${isSel}">
-          <span class="chk-box">${isSel ? '✓' : ''}</span>
+        <div role="listitem" class="stay sel" style="cursor:default;">
           <span class="sbody">
             <span class="shead">
               <b class="sname"><bdi dir="ltr">${esc(hotelDisplayName)}</bdi></b>
               <div class="stay-badges-wrap">
-                ${isSel ? `<span class="stay-multi-badge"><span class="badge-check">✓</span> ${isEn ? 'Selected' : 'مختار'}</span>` : ''}
                 <span class="stype">${TYPES[h.type] || h.type || (isEn ? 'Hotel' : 'إقامة')}</span>
               </div>
             </span>
             <span class="sline">
               <span class="srate"><span class="stars">${starsTxt(h.stars || 5)}</span><span>${isEn ? `${h.stars || 5} Stars` : `${h.stars || 5} نجوم`}</span></span>
-              <small class="sarea">${ICON.pinSm}${h.area || ''} · ${isSel ? nightsWord(hotelNights) : nightsWord(n - 1)}</small>
+              <small class="sarea">${ICON.pinSm}${h.area || ''} · ${daysWord(hotelDays)}</small>
             </span>
             <span class="achips">${(h.feats || []).map(f => `<span>${f}</span>`).join('')}</span>
             <div class="stay-actions">
@@ -4986,7 +4997,7 @@ function next() {
     const datesTxt = `${S.from} ⟵ ${S.to} (${days()} أيام / ${nightsWord(nights())})${S.flex ? ' (التواريخ مرنة)' : ''}`;
     const tierTxt = tierPriceRange ? `${tierName} (${tierPriceRange} للفرد)` : tierName;
     const hotelsWaTxt = resolvedHotels.length > 0 
-      ? resolvedHotels.map((h, i) => `• ${resolvedHotels.length > 1 ? `مكان الإقامة (${i + 1}): ` : ''}${h.name} (${h.stars}★) - ${nightsWord(h.nights)} [${h.room}]${h.area ? ` - ${h.area}` : ''}`).join('\n')
+      ? resolvedHotels.map((h, i) => `• ${resolvedHotels.length > 1 ? `مكان الإقامة (${i + 1}): ` : ''}${h.name} (${h.stars}★) - ${S.mode === 'suggested' ? daysWord(h.nights) : nightsWord(h.nights)} [${h.room}]${h.area ? ` - ${h.area}` : ''}`).join('\n')
       : '• فندق معتمد من رويال للسياحة';
     const planWaTxt = detailedPlan.map(p => `اليوم ${p.day}: ${p.title}`).join('\n');
 

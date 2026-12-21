@@ -7090,12 +7090,82 @@ document.addEventListener('DOMContentLoaded', () => {
     return [...new Set([data.hotel, data.altHotel].filter(Boolean))];
   }
 
+  function getSuggestedTierHotelDays(tierId, tierIndex, hotelId) {
+    const data = modalSuggestedHotelMap[tierId] || modalSuggestedHotelMap[`tier_${tierIndex}`] || {};
+    if (data.hotelDays && typeof data.hotelDays === 'object' && data.hotelDays[hotelId] != null) {
+      const val = parseInt(data.hotelDays[hotelId], 10);
+      return val > 0 ? val : 1;
+    }
+    return 1;
+  }
+
+  function setSuggestedTierHotelDays(tierId, tierIndex, hotelId, days) {
+    const data = modalSuggestedHotelMap[tierId] || modalSuggestedHotelMap[`tier_${tierIndex}`] || {};
+    if (!data.hotelDays || typeof data.hotelDays !== 'object') data.hotelDays = {};
+    const val = Math.max(1, parseInt(days, 10) || 1);
+    data.hotelDays[hotelId] = val;
+    modalSuggestedHotelMap[tierId] = data;
+    modalSuggestedHotelMap[`tier_${tierIndex}`] = data;
+  }
+
+  function getSuggestedTierHotelDaysForDuration(tierId, tierIndex, durDays, durNights, hotelId, hotelCount, hotelIdx) {
+    const data = modalSuggestedHotelMap[tierId] || modalSuggestedHotelMap[`tier_${tierIndex}`] || {};
+    const dKey = String(durDays);
+    if (data.hotelDaysByDuration && data.hotelDaysByDuration[dKey] && data.hotelDaysByDuration[dKey][hotelId] != null) {
+      const val = parseInt(data.hotelDaysByDuration[dKey][hotelId], 10);
+      if (val > 0) return val;
+    }
+    if (data.hotelDays && typeof data.hotelDays === 'object' && data.hotelDays[hotelId] != null) {
+      const val = parseInt(data.hotelDays[hotelId], 10);
+      if (val > 0) return val;
+    }
+    const targetNights = Math.max(1, parseInt(durNights, 10) || (parseInt(durDays, 10) - 1) || 1);
+    const k = Math.max(1, hotelCount || 1);
+    const base = Math.max(1, Math.floor(targetNights / k));
+    const rem = targetNights - (base * k);
+    return Math.max(1, base + (hotelIdx === k - 1 ? Math.max(0, rem) : 0));
+  }
+
+  function setSuggestedTierHotelDaysForDuration(tierId, tierIndex, durDays, hotelId, days) {
+    const data = modalSuggestedHotelMap[tierId] || modalSuggestedHotelMap[`tier_${tierIndex}`] || {};
+    if (!data.hotelDaysByDuration || typeof data.hotelDaysByDuration !== 'object') {
+      data.hotelDaysByDuration = {};
+    }
+    const dKey = String(durDays);
+    if (!data.hotelDaysByDuration[dKey] || typeof data.hotelDaysByDuration[dKey] !== 'object') {
+      data.hotelDaysByDuration[dKey] = {};
+    }
+    const val = Math.max(1, parseInt(days, 10) || 1);
+    data.hotelDaysByDuration[dKey][hotelId] = val;
+    modalSuggestedHotelMap[tierId] = data;
+    modalSuggestedHotelMap[`tier_${tierIndex}`] = data;
+  }
+
   function setSuggestedTierHotelIds(tierId, tierIndex, ids) {
     const uniqueIds = [...new Set(ids.filter(Boolean))];
-    const data = modalSuggestedHotelMap[tierId] || {};
+    const data = modalSuggestedHotelMap[tierId] || modalSuggestedHotelMap[`tier_${tierIndex}`] || {};
+    const prevDays = (data.hotelDays && typeof data.hotelDays === 'object') ? data.hotelDays : {};
+    const nextDays = {};
+    uniqueIds.forEach(id => {
+      const val = parseInt(prevDays[id], 10);
+      nextDays[id] = val > 0 ? val : 1;
+    });
+    const prevByDur = (data.hotelDaysByDuration && typeof data.hotelDaysByDuration === 'object') ? data.hotelDaysByDuration : {};
+    const nextByDur = {};
+    Object.entries(prevByDur).forEach(([dKey, map]) => {
+      if (map && typeof map === 'object') {
+        const cleanMap = {};
+        uniqueIds.forEach(id => {
+          if (map[id] != null) cleanMap[id] = Math.max(1, parseInt(map[id], 10) || 1);
+        });
+        nextByDur[dKey] = cleanMap;
+      }
+    });
     data.hotels = uniqueIds;
     data.hotel = uniqueIds[0] || '';
     data.altHotel = uniqueIds[1] || '';
+    data.hotelDays = nextDays;
+    data.hotelDaysByDuration = nextByDur;
     modalSuggestedHotelMap[tierId] = data;
     modalSuggestedHotelMap[`tier_${tierIndex}`] = data;
     const first = modalHotelsState.find(h => h.id === data.hotel);
@@ -7249,7 +7319,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="suggested-tier-hotels">
                   ${selectedHotels.length > 0 ? selectedHotels.map(h => `
                     <span class="suggested-tier-hotel-chip">
-                      ${escapeHtml(h.name)}
+                      <span>${escapeHtml(h.name)}</span>
                       <button type="button" class="btn-remove-suggested-hotel" data-tier-id="${tierId}" data-tier-index="${idx}" data-hotel-id="${h.id}" aria-label="إزالة ${escapeHtml(h.name)}">×</button>
                     </span>
                   `).join('') : '<span class="suggested-select-label">لم يتم اختيار أماكن بعد.</span>'}
@@ -7257,6 +7327,41 @@ document.addEventListener('DOMContentLoaded', () => {
                     + إضافة مكان
                   </button>
                 </div>
+                ${(selectedHotels.length > 0 && Array.isArray(extraModalDurations) && extraModalDurations.length > 0) ? `
+                  <div class="suggested-duration-matrix" style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">توزيع عدد الأيام/الليالي حسب مدة الرحلة:</div>
+                    ${[...extraModalDurations].sort((a, b) => a.days - b.days).map(dur => {
+                      const dNum = parseInt(dur.days, 10) || 0;
+                      const nNum = parseInt(dur.nights, 10) || Math.max(1, dNum - 1);
+                      let sumNights = 0;
+                      const inputsHtml = selectedHotels.map((h, hIdx) => {
+                        const hVal = getSuggestedTierHotelDaysForDuration(tierId, idx, dNum, nNum, h.id, selectedHotels.length, hIdx);
+                        sumNights += hVal;
+                        return `
+                          <label style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:4px 8px;margin:0;font-size:0.78rem;color:#e2e8f0;">
+                            <span>${escapeHtml(h.name)}</span>
+                            <input type="number" value="${hVal}" class="suggested-hotel-dur-days-input" data-tier-id="${tierId}" data-tier-index="${idx}" data-dur-days="${dNum}" data-dur-nights="${nNum}" data-hotel-id="${h.id}" style="width:52px;padding:3px 6px;border-radius:6px;border:1px solid rgba(223,180,110,0.45);background:rgba(8,16,26,0.85);color:#fff;font-size:0.8rem;text-align:center;">
+                          </label>
+                        `;
+                      }).join('');
+                      const isMatch = (sumNights === nNum);
+                      const statusColor = isMatch ? '#34d399' : '#fbbf24';
+                      const statusBg = isMatch ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.12)';
+                      const statusBorder = isMatch ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.35)';
+                      return `
+                        <div class="suggested-duration-row" data-dur-row="${tierId}-${dNum}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(8,16,26,0.45);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:8px 12px;">
+                          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <span style="font-size:0.8rem;font-weight:700;color:var(--gold-light, #dfb46e);min-width:98px;">${dNum} أيام · ${nNum} ليالٍ</span>
+                            ${inputsHtml}
+                          </div>
+                          <span class="suggested-dur-total-badge" data-total-for="${tierId}-${dNum}" style="font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:999px;color:${statusColor};background:${statusBg};border:1px solid ${statusBorder};white-space:nowrap;">
+                            الموزّع: ${sumNights} / ${nNum}
+                          </span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : ''}
               </div>
             </div>
           `;
@@ -7277,6 +7382,33 @@ document.addEventListener('DOMContentLoaded', () => {
             setSuggestedTierHotelIds(tierId, idx, getSuggestedTierHotelIds(tierId, idx).filter(id => id !== hotelId));
             renderModalSuggestedProgramSettings();
           });
+        });
+
+        modalSuggestedTiersHotelsContainer.querySelectorAll('.suggested-hotel-dur-days-input').forEach(inp => {
+          const onChange = () => {
+            const tierId = inp.getAttribute('data-tier-id');
+            const idx = parseInt(inp.getAttribute('data-tier-index'), 10);
+            const durDays = parseInt(inp.getAttribute('data-dur-days'), 10) || 0;
+            const durNights = parseInt(inp.getAttribute('data-dur-nights'), 10) || Math.max(1, durDays - 1);
+            const hotelId = inp.getAttribute('data-hotel-id');
+            setSuggestedTierHotelDaysForDuration(tierId, idx, durDays, hotelId, inp.value);
+
+            const row = modalSuggestedTiersHotelsContainer.querySelector(`[data-dur-row="${tierId}-${durDays}"]`);
+            const badge = modalSuggestedTiersHotelsContainer.querySelector(`[data-total-for="${tierId}-${durDays}"]`);
+            if (row && badge) {
+              let sum = 0;
+              row.querySelectorAll('.suggested-hotel-dur-days-input').forEach(i => {
+                sum += Math.max(1, parseInt(i.value, 10) || 1);
+              });
+              const isMatch = (sum === durNights);
+              badge.textContent = `الموزّع: ${sum} / ${durNights}`;
+              badge.style.color = isMatch ? '#34d399' : '#fbbf24';
+              badge.style.background = isMatch ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.12)';
+              badge.style.borderColor = isMatch ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.35)';
+            }
+          };
+          inp.addEventListener('input', onChange);
+          inp.addEventListener('change', onChange);
         });
       }
     }
@@ -7673,10 +7805,14 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.entries(dest.packages).forEach(([tId, pObj]) => {
           if (pObj && typeof pObj === 'object') {
             const savedHotels = Array.isArray(pObj.hotels) ? pObj.hotels.filter(Boolean) : [];
+            const savedHotelDays = (pObj.hotelDays && typeof pObj.hotelDays === 'object') ? { ...pObj.hotelDays } : {};
+            const savedByDur = (pObj.hotelDaysByDuration && typeof pObj.hotelDaysByDuration === 'object') ? JSON.parse(JSON.stringify(pObj.hotelDaysByDuration)) : {};
             modalSuggestedHotelMap[tId] = {
               hotels: [...new Set(savedHotels.length > 0 ? savedHotels : [pObj.hotel, pObj.altHotel].filter(Boolean))],
               hotel: pObj.hotel || savedHotels[0] || '',
-              altHotel: pObj.altHotel || savedHotels[1] || ''
+              altHotel: pObj.altHotel || savedHotels[1] || '',
+              hotelDays: savedHotelDays,
+              hotelDaysByDuration: savedByDur
             };
           }
         });
@@ -8010,16 +8146,37 @@ document.addEventListener('DOMContentLoaded', () => {
         const hotelId = hotelList[0] || '';
         const altHotelId = hotelList[1] || '';
 
+        const hotelDaysMap = {};
+        hotelList.forEach(hid => {
+          const rawVal = mapped.hotelDays && mapped.hotelDays[hid] != null ? parseInt(mapped.hotelDays[hid], 10) : 1;
+          hotelDaysMap[hid] = rawVal > 0 ? rawVal : 1;
+        });
+
+        const hotelDaysByDur = {};
+        if (Array.isArray(extraModalDurations) && extraModalDurations.length > 0) {
+          extraModalDurations.forEach(dur => {
+            const dNum = parseInt(dur.days, 10) || 0;
+            const nNum = parseInt(dur.nights, 10) || Math.max(1, dNum - 1);
+            if (!dNum) return;
+            hotelDaysByDur[String(dNum)] = {};
+            hotelList.forEach((hid, hIdx) => {
+              hotelDaysByDur[String(dNum)][hid] = getSuggestedTierHotelDaysForDuration(tierId, trIdx, dNum, nNum, hid, hotelList.length, hIdx);
+            });
+          });
+        }
+
         packagesData[tierId] = {
           hotel: hotelId,
           hotels: hotelList,
+          hotelDays: hotelDaysMap,
+          hotelDaysByDuration: hotelDaysByDur,
           altHotel: altHotelId,
           acts: [...modalSuggestedTrips]
         };
         packagesData[`tier_${trIdx}`] = packagesData[tierId];
 
         // Keep the full manual selection while preserving legacy first/alternate fields.
-        modalSuggestedHotelMap[tierId] = { ...mapped, hotels: hotelList, hotel: hotelId, altHotel: altHotelId };
+        modalSuggestedHotelMap[tierId] = { ...mapped, hotels: hotelList, hotelDays: hotelDaysMap, hotelDaysByDuration: hotelDaysByDur, hotel: hotelId, altHotel: altHotelId };
         modalSuggestedHotelMap[`tier_${trIdx}`] = modalSuggestedHotelMap[tierId];
 
         hotelList.forEach(hid => {
